@@ -239,6 +239,24 @@ Distribution packages install:
 - `dcal` to `/usr/bin/dcal` (the Quickshell UI is embedded in the binary)
 - Desktop entry, icon, shell completions, and `dcal.service` under `/usr/lib/systemd/user/`
 
+### NixOS
+
+NixOS 26.11 installs Dux Calendar 2.1 through the [native NixOS module](/docs/dcal/nixos). To install 2.0, add the pinned input to your flake.
+
+```nix title="flake.nix"
+inputs.dux-calendar = {
+  url = "github:duxlabs-dev/dux-calendar/v2.0.0";
+  inputs.nixpkgs.follows = "nixpkgs";
+};
+```
+
+Import the upstream module in your NixOS configuration and enable it.
+
+```nix
+imports = [ inputs.dux-calendar.nixosModules.default ];
+programs.dank-calendar.enable = true;
+```
+
 ### From Source
 
 The Quickshell UI is embedded into the `dcal` binary at build time, and part of it lives in the [dux-qml-common](https://github.com/duxlabs-dev/dux-qml-common) submodule — clone with `--recurse-submodules` (or run `git submodule update --init` in an existing clone):

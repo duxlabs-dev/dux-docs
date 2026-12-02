@@ -27,10 +27,10 @@ Add the Dux Files flake to your `flake.nix`:
 ```nix
 {
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
 
     dfiles = {
-      url = "github:duxlabs-dev/dux-files";
+      url = "github:duxlabs-dev/dux-files/v2.0.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
@@ -47,12 +47,13 @@ imports = [
 ];
 ```
 
-For a system-wide install, import the NixOS module instead:
+For a system-wide install of version 2.0 on NixOS 26.11, import the upstream NixOS module and disable the nixpkgs module. Both modules declare `programs.dux-files`.
 
 ```nix
 imports = [
   inputs.dfiles.nixosModules.dux-files
 ];
+disabledModules = [ "programs/dux-files.nix" ];
 ```
 
 `homeModules.default` and `nixosModules.default` are aliases.

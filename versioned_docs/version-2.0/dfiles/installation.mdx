@@ -243,9 +243,10 @@ sudo install -Dm755 dfiles-linux-amd64 /usr/local/bin/dfiles
 
 The binary alone gives you the app and the CLI. The desktop entry, D-Bus activation, polkit policy and portal files come from `make install` in a source checkout.
 
-### NixOS and home-manager
+### NixOS
 
-The repository is a flake with a package, a NixOS module and a home-manager module. See [NixOS Installation](nixos-flake).
+- [Native nixpkgs installation](/docs/dfiles/nixos) installs Dux Files 2.1 on NixOS 26.11.
+- [Flake-based installation](./nixos-flake.mdx) pins Dux Files to version 2.0 for NixOS or home-manager.
 
 ### Flatpak
 

@@ -16,16 +16,16 @@ import Hero from '@site/src/components/Hero';
   hideTitle={true}
 />
 
-Dux Greeter can be installed on NixOS using the native nixpkgs module. This is the recommended installation method for users on NixOS 26.05+.
+NixOS 26.11 provides the `services.displayManager.dux-greeter` module in nixpkgs. On 26.05, the module is named `services.displayManager.dms-greeter`. The old name remains a deprecated alias on 26.11.
 
 ## Installation
 
 ### 1. Enable Dux Greeter
 
-Enable and configure the greeter in your NixOS configuration:
+Enable Dux Greeter in your NixOS configuration:
 
 ```nix
-services.displayManager.dms-greeter = {
+services.displayManager.dux-greeter = {
   enable = true;
   compositor.name = "niri";  # Or "hyprland" or "sway"
 };
@@ -40,7 +40,7 @@ Compositors must be installed via NixOS configuration to appear in Dux Greeter, 
 ## Configuration Options
 
 ```nix
-services.displayManager.dms-greeter = {
+services.displayManager.dux-greeter = {
   compositor = {
     name = "niri"; # Required. Can be also "hyprland" or "sway"
     customConfig = ''
@@ -48,7 +48,7 @@ services.displayManager.dms-greeter = {
     '';
   };
 
-  # Sync your user's Dux Modular Shell theme with the greeter. You'll probably want this
+  # Copy your DMS settings, session, and theme colors at greeter startup
   configHome = "/home/yourusername";
 
   # Custom config files for non-standard config locations
@@ -62,10 +62,20 @@ services.displayManager.dms-greeter = {
     path = "/tmp/dms-greeter.log";
   };
 
-  # Custom Quickshell Package    
+  # Optional Quickshell override
   quickshell.package = pkgs.quickshell;
 };
 ```
+
+With `configHome` set, the greeter copies these files into `/var/lib/dms-greeter` when it starts:
+
+- `~/.config/dms/settings.json`
+- `~/.local/state/dms/session.json`
+- `~/.cache/dms/dms-colors.json`
+
+It also reads the legacy `DankMaterialShell` directories, with files from the current `dms` directories taking precedence. For files in custom locations, use `configFiles`.
+
+The greeter defaults to the shell's `programs.dux-shell.quickshell.package` when the shell module is enabled, and to `pkgs.quickshell` otherwise.
 
 ### Using Flake Package with NixOS Module
 
@@ -76,7 +86,7 @@ First, add the flake input to your `flake.nix`:
 ```nix title="flake.nix"
 {
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
 
     dux-greeter = {
       url = "github:duxlabs-dev/dux-greeter";
@@ -89,7 +99,7 @@ First, add the flake input to your `flake.nix`:
 Then use the flake package with the native module:
 
 ```nix
-services.displayManager.dms-greeter = {
+services.displayManager.dux-greeter = {
   enable = true;
   compositor.name = "niri";
   package = inputs.dux-greeter.packages.${pkgs.stdenv.hostPlatform.system}.default;
@@ -98,7 +108,7 @@ services.displayManager.dms-greeter = {
 
 :::warning[Flake package differences]
 
-When using the flake package with the native nixpkgs module, some dependencies may not be automatically enabled by default, and certain configurations might be missing. You may need to manually install optional dependencies or adjust settings to match your needs.
+`package` selects the Greeter build. The nixpkgs module supplies the greetd configuration, fonts, and libinput settings. For options specific to the upstream module, such as `compositor.package`, use the [flake installation guide](./nixos-flake.mdx).
 
 :::
 

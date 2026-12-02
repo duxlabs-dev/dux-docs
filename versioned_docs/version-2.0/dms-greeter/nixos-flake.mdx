@@ -18,10 +18,8 @@ import Hero from '@site/src/components/Hero';
 
 Dux Greeter can be installed on NixOS using the NixOS module. This guide covers the flake-based installation method.
 
-:::info[Native NixOS module Available]
-Dux Greeter is available in nixpkgs stable (26.05). If you're on NixOS 26.05+, the [Installation - NixOS](nixos) method is recommended and doesn't require flakes.
-Use the Flake option if you want quicker updates.
-
+:::info[Native NixOS module]
+NixOS 26.11 installs Dux Greeter 2.1 through its [native module](./nixos.mdx). The flake examples below pin Dux Greeter to version 2.0.
 :::
 
 ## Installation
@@ -33,10 +31,10 @@ Add the required flake inputs to your `flake.nix` if you haven't yet:
 ```nix
 {
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
 
     dux-greeter = {
-      url = "github:duxlabs-dev/dux-greeter";
+      url = "github:duxlabs-dev/dux-greeter/v2.0.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };

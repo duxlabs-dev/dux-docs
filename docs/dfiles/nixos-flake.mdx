@@ -18,6 +18,10 @@ import Hero from '@site/src/components/Hero';
 
 Dux Files ships a flake with a package, a NixOS module and a home-manager module. Both modules expose the same `programs.dux-files` options; the home-manager module adds `settings`.
 
+:::info[Native NixOS module]
+NixOS 26.11 includes a [native system module](./nixos.mdx). Use the flake for the upstream NixOS module or a per-user home-manager installation.
+:::
+
 ## Installation
 
 ### 1. Add the Flake Input
@@ -53,6 +57,12 @@ For a system-wide install, import the NixOS module instead:
 imports = [
   inputs.dfiles.nixosModules.dux-files
 ];
+```
+
+On NixOS 26.11 or newer, disable the nixpkgs module when importing the upstream NixOS module. Both declare `programs.dux-files`:
+
+```nix
+disabledModules = [ "programs/dux-files.nix" ];
 ```
 
 `homeModules.default` and `nixosModules.default` are aliases.
