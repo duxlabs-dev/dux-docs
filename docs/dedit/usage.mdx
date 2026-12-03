@@ -30,11 +30,21 @@ dux-edit a.go:12 b.go:3:9         # each file at its own line and column
 dux-edit +42 main.go              # same as --line for the first file
 dux-edit --simple notes.md        # open in Simple mode
 dux-edit --new-instance           # a separate app instead of tabs in the running one
+dux-edit --ignore-session         # start without reopening the last tabs
 ```
 
 `--line` and `--column` are 1-based and apply to the first file. A file whose name really ends in `:LINE` is opened as named. A file named like a command (`run`, `kill`, `ipc`, `qs`, `version`, `helper`, `import-dms-notes`, and so on) needs a path: `dux-edit ./run`.
 
-`--new-instance` starts an ephemeral app: it neither restores nor writes the session.
+`--new-instance` starts an ephemeral app: it neither restores nor writes the session. `--ignore-session` only applies when the app starts, and the skipped tabs' unsaved changes stay recoverable.
+
+## The Window
+
+- **Toolbar**: Undo, open, save, word wrap, the Markdown view, recent files and the window menu, under the tabs. Toggle it with `Ctrl+Shift+B`. With it hidden, the window menu moves to the end of the tab row.
+- **Formatting Toolbar**: Shown in Markdown files, untitled notes and plain text files. Toggle it with `Ctrl+Alt+B`, and pick its edge in [Settings](./settings.mdx#editor). Enter continues a bullet, numbered, task or quote line; empty items continue too, so remove the marker or press the list button again to stop.
+- **Title Bar**: Turned off, a slim handle replaces it. Drag the handle to move the window, and hold or right-click it for Full Screen, Close and Scratchpad.
+- **Scratchpad**: Moves the window to the compositor's scratchpad. It shows on niri with Dux Modular Shell, sway, Hyprland and mango, and only moves Dux Edit's own window.
+
+Notes whose lines are mostly shell commands (`git`, `cd`, `sudo`, and so on) are highlighted as Bash. Set the language from the status bar to override it.
 
 ## Commands
 

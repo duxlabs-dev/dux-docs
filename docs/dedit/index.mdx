@@ -46,10 +46,10 @@ Built with [dux-qt-base](https://github.com/duxlabs-dev/dux-qt-base) and [Go](ht
 <figure style={{ textAlign: 'center' }}>
   <img
     src={useBaseUrl('/img/dedit.png')}
-    alt="Dux Edit editing a Go file with syntax highlighting, four open tabs and the status bar"
+    alt="Dux Edit editing a Markdown file with four open tabs, the toolbar, the formatting toolbar and the status bar"
     style={{ maxWidth: '640px', width: '100%', borderRadius: '12px' }}
   />
-  <figcaption>Dux Edit editing a Go file.</figcaption>
+  <figcaption>Dux Edit editing a Markdown file.</figcaption>
 </figure>
 
 ## Features
@@ -57,13 +57,16 @@ Built with [dux-qt-base](https://github.com/duxlabs-dev/dux-qt-base) and [Go](ht
 - **Tabs and Drafts**: Reorder tabs, reopen closed ones, and keep untitled drafts across restarts. Closing the window never loses work.
 - **Crash Recovery**: Unsaved edits live in a swap file and come back after a crash or a restart.
 - **Syntax Highlighting**: [Chroma](https://github.com/alecthomas/chroma) lexers, with colors derived from the desktop theme and editable per role.
-- **Markdown Preview**: Side by side or preview only. Task boxes in the preview toggle the source line.
+- **Markdown Preview**: Side by side, top and bottom, or preview only. Task boxes in the preview toggle the source line.
+- **Formatting Toolbar**: Bold, italic, headings, lists, quotes, code, links and images in Markdown files, notes and plain text. Lists continue when you press Enter.
 - **Spellcheck**: Uses `hunspell` and its dictionaries when installed. Code is checked in comments, and optionally in strings.
 - **Find and Replace**: Regular expressions (RE2), whole word and case options, and replace all as one undo step.
 - **Byte-for-Byte Editing**: Encodings, byte order marks and line endings are kept as they are. A save only differs from what was read where you edited, or converted.
 - **Save as Administrator**: Root-owned files save through polkit, with a confined helper.
 - **Line Commands**: Duplicate, delete, move, join and sort lines, and change case.
-- **Simple and Advanced Modes**: Simple hides the status details, line numbers and a lone tab.
+- **Simple and Advanced Modes**: Simple hides the status details and a lone tab.
+- **Minimap and Vim Keys**: A scaled overview beside the text, and Vim normal mode for those who want it.
+- **Scratchpad**: Send the window to the compositor's scratchpad on niri with DMS, sway, Hyprland and mango.
 - **Plugins**: QML plugins with the same manifest format as DMS plugins. See [Plugins](./plugins.mdx).
 - **DMS Notes Import**: Copy your DMS notepad tabs and settings in one command.
 - **Light on Resources**: Nothing polls and a hidden window holds no editors. See [Usage](./usage.mdx#running-in-the-background).

@@ -157,7 +157,15 @@ Shortcuts inside the window are in [Keyboard](./keyboard.mdx).
 | `dialog.saveFile` | `title`, `dir`, `name`: portal save dialog |
 | `system.colorScheme.get` | Desktop light/dark preference |
 | `system.elevation` | Whether saving as administrator can be offered |
+| `system.blur` | Whether the compositor offers background blur |
 | `import.dms` | `dryRun`, `apply` (also send the result to the UI): copy DMS notepad tabs and settings |
+
+## Window
+
+| Method | Params |
+| --- | --- |
+| `window.scratchpadSupported` | Whether the compositor serving this display has a scratchpad (niri with DMS (Dux Modular Shell), sway, Hyprland, mango) |
+| `window.scratchpad` | Move the Dux Edit window to the scratchpad. `UNSUPPORTED` or `FAILED` otherwise |
 
 ## Live Updates
 

@@ -26,11 +26,36 @@ Colors follow the theme: Dux Edit uses Dux Modular Shell colors when the shell p
 
 | Setting | Key | What it does |
 | --- | --- | --- |
-| Mode | `viewMode` | `advanced` or `simple`. Simple hides the status details, line numbers and a lone tab |
+| Style | `interfaceStyle` | `expressive` or `classic`. Classic keeps one corner radius on controls, drops the change of shape on press and uses plain settings categories |
+| Mode | `viewMode` | `advanced` or `simple`. Simple hides the status details and a lone tab |
 | Theme | `themeMode` | **Follow System** (`auto`, from the desktop portal), `light` or `dark` |
 | Colors | `colorSource` | **Dux Shell** (`auto`) uses shell colors when published, **Preset** (`preset`) always uses the preset |
 | Preset | `presetTheme` | `purple`, `blue`, `green`, `orange`, `red`, `cyan`, `pink`, `amber`, `coral` or `monochrome`. Also used when shell colors are not available |
 | Language | `language` | Empty follows the system language |
+| Interface Font | `fontSource` | `auto` follows the Dux Shell fonts when it publishes them, `system` or `custom` (built-in) |
+| Font Weight | `fontWeight` | 100 to 900, default 400. Not shown for `auto` |
+| Font Scale | `fontScale` | 0.75 to 1.5, default 1.0. Not shown for `auto` |
+| Corner Rounding | `radiusStrength` | 0 to 100, default 50 |
+| Interface Density | `density` | `spacious`, `comfortable`, `compact` or `dense`. Room around controls and rows |
+| Text Rendering | `textRenderType`, `textRenderQuality` | How interface text is drawn. Document text is not affected |
+
+## Window and Motion
+
+| Setting | Key | What it does |
+| --- | --- | --- |
+| Title Bar | `titleBar` | Off shows a slim handle instead. Drag it to move the window; hold or right-click it for the menu |
+| Toolbar | `actionBarAdvanced` | Undo, files, word wrap and the window menu under the tabs, in Advanced mode. `Ctrl+Shift+B` |
+| Toolbar in Simple Mode | `actionBarSimple` | The same in Simple mode. Off by default |
+| Opacity | `floatingWindowTransparency` | 0 to 1, default 1. Lets the desktop show through the window |
+| Foreground Layers | `floatingWindowForegroundLayers` | Keeps the document and panels solid when the window is see-through. `floatingWindowForegroundTransparency` sets their opacity |
+| Background Blur | `blurEnabled` | Blurs what shows through the window. Needs an opacity below 100% and compositor support |
+| Duration | `motionDuration` | `-1` (off) to `4` (longer), default `2` |
+| Spring | `springBounce` | `0` smooth, `1` balanced or `2` playful |
+| Ripple Effects | `enableRippleEffects` | A ripple where you press a control |
+| Reduce Motion | `reduceMotion` | Turns off movement animations |
+| Focus Ring | `focusRingEnabled`, `focusRingWidth`, `focusRingColor` | Outlines the control that has keyboard focus. Color is `primary`, `secondary`, `outline` or `surfaceText` |
+| Scrollbars | `scrollbarsEnabled` | Show scrollbars |
+| Scroll Shadows | `scrollShadowsEnabled` | Fades the edges of lists that scroll |
 
 ## Editor
 
@@ -41,10 +66,16 @@ Colors follow the theme: Dux Edit uses Dux Modular Shell colors when the shell p
 | Font Size | `fontSize` | 8 to 48, default 14. Zoom with `Ctrl++` and `Ctrl+-` |
 | Line Numbers | `showLineNumbers` | Show the gutter |
 | Highlight Current Line | `highlightCurrentLine` | Band behind the cursor line |
+| Minimap | `showMinimap` | A scaled overview of the text beside the editor |
 | Wrap Lines | `wrapMode` | `auto` wraps prose and Markdown and leaves code unwrapped, `on` or `off` |
 | Tab Width | `tabWidth` | 1 to 8, default 4. `.editorconfig` and Vim modelines override it per file |
 | Insert Spaces | `insertSpaces` | The Tab key inserts spaces instead of a tab |
-| Markdown Preview | `markdownPreviewMode` | How a Markdown document opens: `off`, `split` (side by side) or `full` (preview only) |
+| Vim Keys | `vimKeys` | Vim normal mode. See [Keyboard](./keyboard.mdx#vim-normal-mode) |
+| Markdown Preview | `markdownPreviewMode` | How a Markdown document opens: `off`, `split` (side by side), `stack` (top and bottom) or `full` (preview only) |
+| Formatting Toolbar | `formatToolbarAdvanced` | Buttons for bold, lists, links and more in Markdown files, notes and plain text, in Advanced mode. `Ctrl+Alt+B` |
+| Formatting Toolbar in Simple Mode | `formatToolbarSimple` | The same in Simple mode. Off by default |
+| Toolbar Position | `formatToolbar` | `top`, `bottom`, `left` or `right` |
+| Search Button | `formatToolbarSearch` | Shows a find button beside the formatting toolbar |
 
 ## Files
 
@@ -62,7 +93,7 @@ Colors follow the theme: Dux Edit uses Dux Modular Shell colors when the shell p
 | Syntax Highlighting | `highlightEnabled` | Turn highlighting on or off |
 | Custom Colors | `syntaxColors` | Per-role colors (`#rrggbb`) applied over the theme-derived palette. Roles: text, keyword, type, constant, function, tag, attribute, preprocessor, variable, string, escape sequence, regular expression, number, operator, punctuation, comment, heading, emphasis, strong emphasis, inserted line, deleted line, error, link and inline code. **Reset All** drops every custom color |
 
-Highlighting is exact up to 2 MiB, 50,000 lines and 10,000-character lines. Above that, a document opens without highlighting. The language is detected from the file, and can be overridden from the status bar.
+Highlighting is exact up to 2 MiB, 50,000 lines and 10,000-character lines. Above that, a document opens without highlighting. The language is detected from the file name, a shebang or the content. Notes made mostly of shell commands are read as Bash. It can be overridden from the status bar.
 
 ## Spellcheck
 

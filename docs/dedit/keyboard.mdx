@@ -64,7 +64,20 @@ Open **Settings → Keyboard Shortcuts** (`Ctrl+,`) for this list with a search 
 | Select line | `Ctrl+L` |
 | Join lines | `Ctrl+J` |
 
+Enter continues a list or quote line in Markdown files, notes and plain text.
+
 Sort lines and the case commands (UPPERCASE, lowercase, Title Case) are in the window menu under **Lines and Case**. Line commands act on the selected lines, or on the current line.
+
+## Markdown Formatting
+
+In Markdown files, untitled notes and plain text files. The formatting toolbar has the rest.
+
+| Action | Keys |
+| --- | --- |
+| Bold | `Ctrl+B` |
+| Italic | `Ctrl+I` |
+| Underline | `Ctrl+U` |
+| Insert a link | `Ctrl+K` |
 
 ## Find and Navigate
 
@@ -82,8 +95,34 @@ Sort lines and the case commands (UPPERCASE, lowercase, Title Case) are in the w
 | --- | --- |
 | Toggle word wrap for this document | `Alt+W` |
 | Cycle the Markdown preview | `Ctrl+P` |
+| Show or hide the toolbar | `Ctrl+Shift+B` |
+| Show or hide the formatting toolbar | `Ctrl+Alt+B` |
 | Full screen | `F11` |
 | Zoom in | `Ctrl++`, `Ctrl+=` |
 | Zoom out | `Ctrl+-` |
 | Reset zoom | `Ctrl+0` |
 | Settings | `Ctrl+,` |
+
+## Vim Normal Mode
+
+Turn on **Vim keys** in **Settings → Editor** or **Settings → Keyboard Shortcuts**. `Esc` leaves typing for normal mode.
+
+| Action | Keys |
+| --- | --- |
+| Type at or after the cursor, or at the line's start or end | `i`, `a`, `I`, `A` |
+| Start a new line below or above and type | `o`, `O` |
+| Move left, down, up or right | `h`, `j`, `k`, `l` |
+| Next word, previous word or end of the word | `w`, `b`, `e` |
+| Start, first character or end of the line | `0`, `^`, `$` |
+| First or last line, or the line numbered before it | `gg`, `G` |
+| Repeat the next motion or command | `1`-`9` |
+| Delete the character | `x` |
+| Delete, copy or select the line | `dd`, `yy`, `V` |
+| Paste after or before the cursor | `p`, `P` |
+| Indent or unindent the line | `>>`, `<<` |
+| Join lines | `J` |
+| Select from the cursor; motions extend the selection | `v` |
+| Copy, delete, change or indent the selection | `y`, `d`, `c`, `>`, `<` |
+| Undo, redo | `u`, `Ctrl+R` |
+| Find, next, previous | `/`, `n`, `N` |
+| Next tab, previous tab | `gt`, `gT` |
