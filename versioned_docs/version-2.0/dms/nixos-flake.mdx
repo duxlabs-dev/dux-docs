@@ -18,8 +18,8 @@ import Hero from '@site/src/components/Hero';
 
 Dux Shell can be installed on NixOS either system-wide using the NixOS module or per-user using home-manager. This guide covers both flake-based installation methods.
 
-:::info[Native nixpkgs Available]
-Dux Shell is available in nixpkgs stable (26.05). If you're on NixOS 26.05+, the [Installation - NixOS](nixos) method is recommended and doesn't require flakes.
+:::info[Native NixOS module]
+NixOS 26.11 installs Dux Shell 2.1 through its [native module](./nixos.mdx). The flake examples below pin Dux Shell to version 2.0.
 :::
 
 ## Installation Methods
@@ -38,23 +38,15 @@ First, add the required flake inputs to your `flake.nix`:
 ```nix
 {
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
 
     dms = {
-      url = "github:duxlabs-dev/dux-shell/stable";
+      url = "github:duxlabs-dev/dux-shell/v2.0.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
 }
 ```
-
-:::tip[Using the -git Version]
-If you want to use the -git version from the master branch, you can use:
-```nix
-dms.url = "github:duxlabs-dev/dux-shell";
-```
-However, be aware that the documentation here may not be updated for the latest changes. You're advised to check the Nix modules source code in the repository directly, and keep in mind that it may not work properly.
-:::
 
 ### 2. Import the NixOS or home-manager Module
 
@@ -229,11 +221,7 @@ programs.dank-material-shell = {
 
 ### Custom Quickshell Package
 
-:::info[Quickshell from Source]
-
-The Dux Shell flake already uses Quickshell built from source by default, as many features rely on unreleased Quickshell features. No additional configuration is needed.
-
-:::
+Dux Shell 2.0 uses `pkgs.quickshell` from the flake's nixpkgs input by default.
 
 If you need to override the Quickshell package:
 
@@ -302,10 +290,10 @@ First, add the plugin registry as a flake input:
 ```nix
 {
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
 
     dms = {
-      url = "github:duxlabs-dev/dux-shell/stable";
+      url = "github:duxlabs-dev/dux-shell/v2.0.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 

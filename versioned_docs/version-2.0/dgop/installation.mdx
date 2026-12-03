@@ -222,6 +222,16 @@ echo "dux-desktop/dux-gop ~amd64" | sudo tee -a /etc/portage/package.accept_keyw
 
 :::
 
+### NixOS
+
+NixOS 26.11 provides Dux GOP 2.1 as `pkgs.dux-gop`. See [NixOS installation](/docs/dgop/installation#nixos) for how to install the standalone command.
+
+To run Dux GOP 2.0 from its upstream flake:
+
+```bash
+nix run github:duxlabs-dev/dux-gop/v2.0.0 -- version
+```
+
 ### Pre-built Binaries
 
 Download the latest release for your architecture:

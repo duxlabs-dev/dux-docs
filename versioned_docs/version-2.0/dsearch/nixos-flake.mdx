@@ -18,8 +18,8 @@ import Hero from '@site/src/components/Hero';
 
 Dux Search can be installed on NixOS using home-manager with flakes. This guide covers the flake-based installation method for per-user installation.
 
-:::info[Native nixpkgs Available]
-Dux Search is available in nixpkgs stable (26.05). If you're on NixOS 26.05+, the [Installation - NixOS](nixos) method is recommended and doesn't require flakes.
+:::info[Native NixOS module]
+NixOS 26.11 installs Dux Search 2.1 through its [native module](./nixos.mdx). The flake examples below pin Dux Search to version 2.0.
 :::
 
 ## Installation
@@ -31,10 +31,10 @@ First, add the Dux Search flake to your `flake.nix`:
 ```nix
 {
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
 
     dsearch = {
-      url = "github:duxlabs-dev/dux-search";
+      url = "github:duxlabs-dev/dux-search/v2.0.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };

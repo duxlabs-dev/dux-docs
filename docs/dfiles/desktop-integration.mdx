@@ -102,7 +102,7 @@ In 2.1.2 and older the dialogs share `dev.duxlabs.files` with the file manager a
 
 ### Packaging and Nix
 
-Packagers install `dfiles.portal` under `share/xdg-desktop-portal/portals/` and the service file under `share/dbus-1/services/` with the binary path substituted, and do not ship a `portals.conf` that prefers it. On NixOS and home-manager, `programs.dux-files.portal.enable` registers the backend and `portal.preferred` writes the preference. See [NixOS Installation](./nixos-flake.mdx).
+Packagers install `dfiles.portal` under `share/xdg-desktop-portal/portals/` and the service file under `share/dbus-1/services/` with the binary path substituted, and do not ship a `portals.conf` that prefers it. In the [native NixOS module](./nixos.mdx#use-dux-files-for-open-and-save-dialogs), enable `programs.dux-files.portal.enable` to register the backend and set the file-chooser preference in `xdg.portal.config`. The [upstream flake modules](./nixos-flake.mdx) expose `portal.preferred` for that preference.
 
 The Flatpak cannot register the backend: Flatpak exports no `share/xdg-desktop-portal` files.
 

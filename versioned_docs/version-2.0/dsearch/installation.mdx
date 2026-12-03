@@ -21,20 +21,9 @@ import TabItem from '@theme/TabItem';
 
 `dsearch` has zero dependencies and compiles to a single static binary.
 
-:::tip[NixOS Users]
-If you're using NixOS, see the dedicated [NixOS Installation guides](nixos-flake) for declarative installation with flakes or native nixpkgs modules.
-:::
-
 ## Installation Methods
 
 Choose the installation method that best fits your system:
-
-### NixOS
-
-For NixOS users, we recommend using the declarative installation methods:
-
-- **[NixOS Module](nixos)** - **Recommended** for NixOS 26.05+ using nixpkgs stable
-- **[Flake Installation (home-manager)](nixos-flake)** - Use for per-user installs or quicker updates
 
 ### Distribution Packages
 
@@ -238,6 +227,13 @@ Distribution packages include the systemd user service. Enable it for automatic 
 ```bash
 systemctl --user enable --now dsearch
 ```
+
+### NixOS
+
+For NixOS users, we recommend using the declarative installation methods:
+
+- **[NixOS Module](nixos)** - Installs Dux Search 2.1 on NixOS 26.11
+- **[Flake Installation (home-manager)](nixos-flake)** - Pins Dux Search to version 2.0
 
 ### Pre-built Binaries
 
