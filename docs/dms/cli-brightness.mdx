@@ -261,9 +261,9 @@ Pin a single device to lock the controls to that monitor, which is useful in mul
 
 Without a pin, the slider and the brightness keys/IPC match the focused monitor: the internal panel, the software output matching it, or the sole external DDC monitor. This is the same device bar scroll uses.
 
-Clicking an unpinned device row temporarily switches the Control Center slider to that device without removing saved pins. Closing the Control Center, switching screens, or clicking back onto a pinned device restores the pinned device or group.
+Clicking an unpinned device row temporarily switches only that Control Center slider to that device without removing saved pins or changing its configured target. Closing the Control Center, switching screens, toggling edit mode, or clicking back onto a configured or pinned device restores the slider.
 
-When several brightness slider widgets are added, a slider assigned to a specific device keeps that device instead of being overridden by screen pins.
+By default, each Control Center brightness slider uses **Screen / Pinned** in edit mode, following the screen's pinned devices or matching the current monitor automatically. Selecting a specific device in edit mode binds that slider to that device instead of screen pins.
 
 The **Clear All** button next to the close button in the page header clears every pin of that screen. Passing a device to the IPC call still changes only that device.
 
