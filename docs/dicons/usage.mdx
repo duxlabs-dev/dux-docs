@@ -24,13 +24,13 @@ import Hero from '@site/src/components/Hero';
 dux-icons --from-dms              # colors from the running DMS theme
 dux-icons --from-dms --mode light # use the light scheme
 dux-icons --from-dms --app-style themed
-dux-icons --from-dms --shape squircle --gradient
+dux-icons --from-dms --shape squircle --gradient --shadow
 dux-icons --from-dms --files-style color
 dux-icons --palette colors.json   # colors from a file
 dux-icons --out DIR --name NAME   # build somewhere else, under another name
 ```
 
-From a checkout without installing, `python3 scripts/build.py` takes the same options.
+From a checkout without installing, `go run ./cmd/dux-icons` takes the same options.
 
 ## Options
 
@@ -41,12 +41,23 @@ From a checkout without installing, `python3 scripts/build.py` takes the same op
 | `--tile HEX` | Tile and folder front color |
 | `--glyph HEX` | Color of marks drawn on the tile |
 | `--back HEX` | Folder back color, default is a darker `--tile` |
-| `--app-style NAME` | How app icons are drawn: `color` keeps each app's own icon, `tinted` repaints it in tones between its tile and glyph colors, `themed` and `monochrome` draw each app as a one-color glyph on its tile |
+| `--app-style NAME` | How app icons are drawn: `color` keeps each app's own icon, `tinted` repaints it in tones between its tile and glyph colors, `themed` and `monochrome` draw each app as a one-color glyph on its tile, `glass` draws that glyph on a see-through glass tile |
 | `--shape NAME` | Tile shape: `circle`, `squircle`, `rounded`, `square`, `hexagon`, `cookie` or `clover` |
 | `--gradient`, `--no-gradient` | Shade the tile from lighter at the top to darker at the bottom, or keep it flat |
 | `--files-style NAME` | `standard` puts files and folders on the tile like every other icon. `color` draws colored folders and gives each file type its own color |
 | `--tiles FILE` | JSON file that gives app icons their own tile colors, see [Tiles File](#tiles-file) |
-| `--own-tone L` | Lightness 0 to 100 for the art of the Dux Labs apps |
+| `--own-tone L` | Lightness 0 to 100 for the art of the Dux Labs apps. DMS no longer offers it |
+| `--own-tile auto\|deep\|theme` | Tile of the Dux Labs apps in `color`: `theme` (the default) keeps the tile every other app gets and retones their art to read on it, `deep` moves it to a deep tone below their light art. `auto` uses `deep` when `--tiles` sets app or `dux` tiles, else `theme` |
+| `--highlight`, `--no-highlight` | A thin rim just inside the tile edge, lit at the top |
+| `--shadow`, `--no-shadow` | The 3D finish: draws each tile a little smaller over a soft drop shadow. A glass tile shows only the part of the shadow outside it |
+| `--finish-strength N` | 0 to 100, how strong the gradient, highlight and shadow are. 50, the default, draws them as designed, 0 turns them off and 100 doubles them. Also sets how frosted glass tiles are, from clear at 0 to frosted at 100 |
+| `--initials`, `--no-initials` | An app whose icon is found nowhere gets the first letter of its name on its tile |
+| `--optical-size`, `--no-optical-size` | Size app art by its visual weight instead of its bounding box, so a solid disc and a thin wordmark look the same size |
+| `--plate-bleed`, `--no-plate-bleed` | With `--tiles`, grow art drawn on its own plate past the tile edge so the plate becomes the tile, or, where that would crop the logo, draw the logo alone on a tile of the plate's color |
+| `--min-raster N` | Use a scalable icon from `vendorThemes` instead of an app's raster smaller than `N` pixels. Off by default |
+| `--small-sizes`, `--no-small-sizes` | Also write app icons for 16, 22 and 24 pixel panels, flat and with the logo filling more of the tile |
+| `--symbolic`, `--no-symbolic` | Also write `<app>-symbolic` icons that panels recolor |
+| `--folder-colors`, `--no-folder-colors` | Also write `folder-red`, `folder-blue` and the other names file managers use for colored folders |
 | `--palette FILE` | JSON file with `tile` and `glyph` |
 | `--out DIR` | Where to write the theme |
 | `--name NAME` | Theme name written to `index.theme` |
@@ -59,11 +70,11 @@ The build only writes to a directory it created itself, and refuses a symlink or
 
 ### Fingerprint
 
-`--fingerprint` covers the generator and its `src` folder, the desktop entries, the MIME database, the icon folders the build searches, the file of every app's icon, and the symbolic icons Themed and Monochrome would draw each app from. A file edited in place or reached through a changed symlink counts as a change. Options and the files they name are not part of it: colors, `--palette`, `--tiles` and the cut-outs it lists, and the DMS colors `--from-dms` reads. Compare those yourself. DMS does, and skips a rebuild only when both match.
+`--fingerprint` covers the generator binary and its embedded `src` assets, the desktop entries, the MIME database, the icon folders the build searches, the file of every app's icon, and the symbolic icons Themed, Monochrome and Glass would draw each app from. A file edited in place or reached through a changed symlink counts as a change. Options and the files they name are not part of it: colors, `--palette`, `--tiles` and the cut-outs it lists, and the DMS colors `--from-dms` reads. Compare those yourself. DMS does, and skips a rebuild only when both match.
 
-### Themed and Monochrome
+### Themed, Monochrome and Glass
 
-In `themed` and `monochrome`, each app's glyph comes from the first of these that it has:
+In `themed`, `monochrome` and `glass`, each app's glyph comes from the first of these that it has:
 
 1. A glyph Dux Icons draws itself, such as those of the Dux apps
 2. The symbolic icon the app ships
@@ -73,7 +84,9 @@ In `themed` and `monochrome`, each app's glyph comes from the first of these tha
 6. The app's SVG icon in one color. Where it mixes light and dark parts, the smaller side is cut out so the tile shows through
 7. As a last resort, such as for a bitmap icon without a cut-out, the app's icon in two tones of its tile, as in Tinted
 
-The two styles differ only in their colors. DMS gives Themed a tile in your theme color and Monochrome a near-gray one. On its own, `dux-icons` uses `--tile` and `--glyph` for both, so pass gray colors for a monochrome look.
+Themed and Monochrome differ only in their colors. DMS gives Themed a tile in your theme color and Monochrome a near-gray one. On its own, `dux-icons` uses `--tile` and `--glyph` for both, so pass gray colors for a monochrome look.
+
+`glass` makes the tile only as opaque as it needs to be for the glyph to stay readable over both black and white, so it lets the wallpaper or panel show through. The glyph is light in a dark scheme and dark in a light one. Its app tiles always keep the thin rim and a soft sheen, while `--gradient` and `--no-highlight` still apply to folders and other icons. `--finish-strength` sets how frosted the glass is. Even at 0, the tile stays as opaque as the glyph needs to remain readable. On its own, `dux-icons` reads dark or light from the colors: a `--glyph` darker than `--tile` means a dark scheme, as with Material colors.
 
 ### Tiles File
 
@@ -94,16 +107,16 @@ The two styles differ only in their colors. DMS gives Themed a tile in your them
 | Key | Does |
 | --- | --- |
 | `apps` | A tile for each installed app, by its icon name |
-| `shell` | The tile of the DMS built-in app icons. In `themed` and `monochrome`, also the tile of every app `apps` leaves out |
-| `dux` | The tile of the installed Dux Labs apps. `tint` recolors their art toward that hue, default is the tile color. Their art is drawn light, so in `color` a light tile, this one or `--tile`, turns deep in the same hue |
+| `shell` | The tile of the DMS built-in app icons (`src/own/apps` and `src/art/apps/dev.duxlabs.shell.*.svg`). In `color`, `tint` recolors their art toward that hue (default is `--tile`) while keeping crisp two-tone styling in light and dark schemes. In `themed`, `monochrome` and `glass`, also the tile of every app `apps` leaves out |
+| `dux` | The tile of the installed Dux Labs apps (`dev.duxlabs.*`). `tint` recolors their art toward that hue, default is the tile color. By default (`--own-tile theme`), they match the DMS built-ins on the Theme tile with crisp two-tone styling in light and dark schemes; with `--own-tile deep` (or `auto`), a light tile turns deep in the same hue |
 
-Each tile needs `tile`. `glyph` defaults to `--glyph` and `back` to a darker `tile`. `ring` draws a thin line of that color just inside the tile edge. `reach`, above 0, grows the icon up to twice its size to fill the tile. `cutout` is a PNG of the app's mark in white, used by `themed` and `monochrome`. `bare` is the glyph color of the app's copy without a tile, also only in `themed` and `monochrome`, default is `--tile`. DMS writes this file itself for **Tile color** and the Themed and Monochrome styles.
+Each tile needs `tile`. `glyph` defaults to `--glyph` and `back` to a darker `tile`. `ring` draws a thin line of that color just inside the tile edge. `reach`, above 0, grows the icon up to twice its size to fill the tile. `cutout` is a PNG of the app's mark in white, used by `themed`, `monochrome` and `glass`. `bare` is the glyph color of the app's copy without a tile, also only in those three styles, default is `--tile`. DMS writes this file itself for **Tile color** and the Themed, Monochrome and Glass styles.
 
 ## How It Works
 
-Vector icons are placed into the tile as vectors. Bitmap icons are embedded, so the result is always a single self-contained SVG. An icon that cannot be placed cleanly is skipped and falls back to `hicolor`. The build prints how many were skipped and why, and `-v` lists them. App icons are also written without the tile to `bare/apps/`. Off the tile they keep their glyph readable on a panel instead: in `color` each app keeps its own colors, while the DMS built-in icons are drawn in `--tile` and the Dux apps recolored to its hue. In `tinted` the tones run between `--glyph` and `--tile`. In `themed` and `monochrome` the glyph takes the tile's `bare` color, else `--tile`. The theme index does not list that folder, so only DMS uses it.
+Vector icons are placed into the tile as vectors. Bitmap icons are embedded, so the result is always a single self-contained SVG. An icon that cannot be placed cleanly is skipped and falls back to `hicolor`. The build prints how many were skipped and why, and `-v` lists them. App icons are also written without the tile to `bare/apps/`. Off the tile they keep their glyph readable on a panel instead: in `color` each app keeps its own colors, while both the DMS built-ins (`src/art/apps/dev.duxlabs.shell.*.svg`) and the Dux apps (`dev.duxlabs.*`) are recolored to `--tile`'s hue (with plain glyph icons in `src/own/apps` drawn in `--tile`). In `tinted` the tones run between `--glyph` and `--tile`. In `themed`, `monochrome` and `glass` the glyph takes the tile's `bare` color, else `--tile`. The theme index does not list that folder, so only DMS uses it.
 
-The build remembers where it found each app's icon in `$XDG_CACHE_HOME/dux-icons/lookups.json`, and searches again only when the apps or the installed icon themes change. Deleting the file is always safe.
+The build remembers where it found each app's icon in `$XDG_CACHE_HOME/dux-icons/lookups.json`, and searches again only when the apps or the installed icon themes change. What it measured in each icon file, for tinting and sizing, is kept in `measures.json` next to it until that file changes. Deleting either file is always safe.
 
 `src/recipe.json` controls the build:
 
@@ -114,6 +127,7 @@ The build remembers where it found each app's icon in `$XDG_CACHE_HOME/dux-icons
 | `gradient` | `true` shades the tile |
 | `appStyle` | The default `--app-style` |
 | `filesStyle` | The default `--files-style` |
+| `ownTile`, `initials`, `highlight`, `shadow`, `finishStrength`, `opticalSize`, `plateBleed`, `minRaster`, `smallSizes`, `symbolic`, `folderColors` | The defaults of the options of the same name |
 | `vendorThemes` | Installed icon themes searched, in order, for an `Icon=` name the app did not install itself |
 | `monoContrast` | How hard a tinted app icon's tones are pushed apart, `1` leaves them as they are |
 | `tokens` | The Material roles behind `@tile`, `@glyph` and optionally `@back` |
@@ -132,5 +146,5 @@ Own icons live in `src/own/<context>/<name>.svg`.
 ## Development
 
 ```bash
-python3 -m unittest
+make test   # or: go test . ./internal/... ./cmd/...
 ```

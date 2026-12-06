@@ -24,12 +24,12 @@ Dux Icons installs a single `dux-icons` command. Install it from the [Dux reposi
 
 ## Requirements
 
-- Python 3.9 or newer
+- Go 1.23 or newer (only needed when building from source)
 - Tinted, Themed and Monochrome app icons and clipping of oversized artwork need Qt 6.7 or newer in Qt apps
 
 ## Distribution Packages
 
-Dux Icons ships one package, `dux-icons`, which follows tagged releases. There is no `-git` build. It is a plain Python script, so the package is architecture independent and needs only `python3` and `hicolor-icon-theme`.
+Dux Icons ships one package, `dux-icons`, which follows tagged releases. There is no `-git` build. It compiles into a single self-contained native binary and needs only `hicolor-icon-theme` at runtime.
 
 ### Arch Linux
 
@@ -164,7 +164,7 @@ sudo xbps-install -S dux-icons
 
 On the first sync, `xbps-install` shows the Dux Labs signing key fingerprint and asks you to trust it.
 
-Distribution packages install the `dux-icons` command to `/usr/bin`, and its data to `/usr/share/dux-icons`.
+Distribution packages install the `dux-icons` binary to `/usr/bin`.
 
 The package only installs the generator. Pick **Dux Icons** in DMS (see [With DMS](#with-dms)), or run `dux-icons` yourself (see [Without DMS](#without-dms)).
 
@@ -176,13 +176,13 @@ cd dux-icons
 make install
 ```
 
-This installs the `dux-icons` command into `~/.local/bin`, and its data into `~/.local/share/dux-icons`. Make sure `~/.local/bin` is on your `PATH`. Set `PREFIX` to install somewhere else, and `DESTDIR` to stage. `make uninstall` removes both.
+This builds and installs the single `dux-icons` binary into `~/.local/bin`. Make sure `~/.local/bin` is on your `PATH`. Set `PREFIX` to install somewhere else, and `DESTDIR` to stage. `make uninstall` removes it.
 
-For development, `make link` links the command to your checkout instead of copying it.
+For development, `make link` builds `bin/dux-icons` in your checkout and links `dux-icons` to it instead of copying it.
 
 ## With DMS
 
-DMS runs `dux-icons` when the command is on your `PATH`. Pick **Dux Icons** under **Settings → Appearance → Icons**. DMS builds the theme, and rebuilds it:
+Once `dux-icons` is installed (on your `PATH` or in `~/.local/bin`), pick **Dux Icons** under **Settings → Appearance → Icons**. DMS builds the theme directly in-process, and rebuilds it:
 
 - on every wallpaper or theme change
 - when an app is installed or removed
@@ -195,18 +195,18 @@ The same card picks the look:
 | Option | Does |
 | --- | --- |
 | **Icon shape** | Picks the tile outline, squircle by default |
-| **App icon style** | **Color** keeps each app's own icon, **Tinted** repaints it in two tones of its tile, **Themed** (the default) and **Monochrome** draw every app as a one-color glyph on a theme-colored or near-gray tile |
-| **Shaded icons** | Fills the tiles with a soft gradient |
+| **App icon style** | **Color** (the default) keeps each app's own icon, **Tinted** repaints it in two tones of its tile, **Themed** and **Monochrome** draw every app as a one-color glyph on a theme-colored or near-gray tile, **Glass** on a see-through glass tile |
+| **Tile finish** | **Flat**, **Shaded** (a soft gradient), **Highlight** (a lit rim, the default), or **Shaded + highlight** |
 | **Tile color** | With Color or Tinted, where each tile's color comes from: your theme, the app's icon, the icon's own background (**Edge Match**, the default) or a ring in the app's color |
-| **Files & folders** | **Color** draws colored folders and file types, **Standard** puts them on the theme tile |
+| **Files & folders** | **Color** (the default) draws colored folders and file types, **Standard** puts them on the theme tile |
 
 From a terminal:
 
 ```bash
 dms ipc call settings set iconThemeDark dux-icons
-dms ipc call settings set iconAppStyle themed
+dms ipc call settings set iconAppStyle color
 dms ipc call settings set iconShape squircle
-dms ipc call settings set iconGradient true
+dms ipc call settings set iconFinish both
 ```
 
 See [Dux Icons in Icon Theming](../dms/icon-theming.mdx#dux-icons) for every option and its setting name.

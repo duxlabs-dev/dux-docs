@@ -28,7 +28,7 @@ Qt6 applications, including Dux Modular Shell, look for icon themes based on you
 - **qt6ct**: Reads from qt6ct configuration (`~/.config/qt6ct/qt6ct.conf`)
 - **kde**: Reads from KDE Plasma settings (`~/.config/kdeglobals`)
 
-DMS leaves these files alone until you pick a theme under **Settings → Appearance → Icons**. Picking one writes it to GTK, qt5ct, qt6ct and KDE's `kdeglobals`, and saves the theme it replaced to `~/.config/gtk-3.0/icon-theme.dms-backup`. Choosing **System Default** puts that saved theme back, unless another tool changed the icon theme in the meantime.
+DMS leaves these files alone until you pick a theme under **Settings → Appearance → Icons**. Picking one writes it to GTK, qt5ct, qt6ct and KDE's `kdeglobals`, and saves the theme it replaced to `~/.config/gtk-3.0/icon-theme.dms-backup`. Choosing **System Default** puts that saved theme back, unless another tool changed the icon theme in the meantime. While **System Default** is selected, DMS follows icon theme changes made through GSettings (GNOME Settings, `gsettings set org.gnome.desktop.interface icon-theme`) as they happen, when a settings portal that exposes the GNOME interface settings is running, such as `xdg-desktop-portal-gnome` or `xdg-desktop-portal-gtk`. When no portal provides the icon theme, DMS reads it from `settings.ini` instead, at startup and when you choose **System Default**.
 
 KDE apps such as Dolphin read the icon theme once, when they start. Reopen them to see a new theme or new folder colors.
 
@@ -90,25 +90,24 @@ The installed theme is never modified. DMS writes a small theme named `<Theme>-d
 
 ### Dux Icons
 
-[Dux Icons](../dicons/index.mdx) is an icon theme generated from your colors. It sets each app's own icon on a tile and draws folders and file types itself. It shows up in the **Theme** dropdown once the `dux-icons` command is installed. DMS rebuilds it on every wallpaper or theme change and when an app is installed or removed. When none of the colors, options, apps or installed icons changed, the rebuild is skipped.
+[Dux Icons](../dicons/index.mdx) is an icon theme generated from your colors. It sets each app's own icon on a tile and draws folders and file types itself. Once `dux-icons` is installed (on your `PATH` or in `~/.local/bin`), it shows up in the **Theme** dropdown and DMS builds it in-process on every wallpaper or theme change and when an app is installed or removed. When none of the colors, options, apps or installed icons changed, the rebuild is skipped.
 
-The bar's running apps, focused app and apps dock, and notifications, show each app icon without its tile, since the tile is too small to read at that size. The dock, launcher and control center keep it. In Themed and Monochrome, those tile-free glyphs are light in dark mode and dark in light mode, in your theme hue or near-gray, whatever **Tile tone** is set to. Launcher folders take the same shape as the app tiles.
+The bar's running apps, focused app and apps dock, and notifications, show each app icon without its tile, since the tile is too small to read at that size. The dock, launcher and control center keep it. In Themed, Monochrome and Glass, those tile-free glyphs are light in dark mode and dark in light mode, in your theme hue or near-gray. Launcher folders take the same shape as the app tiles.
 
 With Dux Icons picked, the card shows these options in place of the folder toggle. Some only appear with the option they depend on.
 
 | Option | Does |
 |--------|------|
 | **Icon shape** | The tile outline: circle, squircle (default), rounded square, square, hexagon, cookie or clover |
-| **App icon style** | **Color** keeps each app's own icon. **Tinted** repaints each app's icon in two tones of its tile. **Themed** (default) draws every app as a one-color glyph on a tile in your theme color. **Monochrome** does the same on a near-gray tile, and launcher folders turn gray to match |
-| **Shaded icons** | Fills each tile with a soft gradient |
+| **App icon style** | **Color** (default) keeps each app's own icon. **Tinted** repaints each app's icon in two tones of its tile. **Themed** draws every app as a one-color glyph on a tile in your theme color. **Monochrome** does the same on a near-gray tile, and launcher folders turn gray to match. **Glass** draws the glyph on a see-through glass tile |
+| **Tile finish** | **Flat**, **Shaded** (a soft gradient), **Highlight** (a thin rim just inside each tile's edge, lit at the top, the default), or **Shaded + highlight**. Glass app tiles keep their own sheen and rim |
+| **Finish strength** | How strong the shading and highlight are, from 0 to 100. Off uses the default strength. With Glass, it also sets how frosted the glass tiles are, from clear to frosted. The glass never gets so clear that its glyph becomes hard to read |
 | **Tile color** | Color and Tinted only. **Theme** gives every tile your theme color. **App color** takes each tile's color from its app's icon. **Edge Match** (default) takes the color of the icon's own background and grows the icon to fill the tile. **Ring** draws a ring in the app's color on a neutral tile. In Tinted, Edge Match works like App color |
-| **App color** | With App color, Edge Match or Ring. **Most common** (default) takes the color that covers most of the icon. **Best match** picks it the way your theme color is picked from the wallpaper |
+| **App color** | With App color, Edge Match or Ring. **Best match** (default) picks it the way your theme color is picked from the wallpaper. **Most common** takes the color that covers most of the icon |
 | **Tile style** | With App color, and with Edge Match in Tinted. **Tonal** is a soft tone of the app's color, **Vivid** the color as strong as in the icon, **Muted** a near-gray tint |
-| **Tile tone** | How light the tiles are, from 0 to 100. Off follows your theme |
 | **Files & folders** | **Color** (default) draws colored folders and a color for each file type, like Papirus. **Standard** puts them on the theme tile like every other icon |
-| **Dux app tone** | Color style only. How light the art of the Dux Labs apps is. Their tile stays deep in its own hue, also in dark mode, so the light art reads |
 
-In Themed and Monochrome, each app's glyph comes from the first of these that it has:
+In Themed, Monochrome and Glass, each app's glyph comes from the first of these that it has:
 
 1. A glyph Dux Icons draws itself, such as those of the Dux apps
 2. The symbolic icon the app ships
@@ -122,14 +121,13 @@ From a terminal, each option is a setting:
 
 ```bash
 dms ipc call settings set iconShape squircle
-dms ipc call settings set iconAppStyle themed           # color, tinted, themed or monochrome
-dms ipc call settings set iconGradient true
-dms ipc call settings set iconTileColor app             # theme, app, edge or ring
-dms ipc call settings set iconColorSource score         # score (Best match) or common
-dms ipc call settings set iconTileStyle content         # tonal, content (Vivid) or neutral (Muted)
-dms ipc call settings set iconTileTone 60               # 0-100, -1 follows the theme
-dms ipc call settings set iconFileStyle standard        # standard or color
-dms ipc call settings set iconOwnTone 70                # 40-98, -1 keeps the art as drawn
+dms ipc call settings set iconAppStyle themed           # color (default), tinted, themed, monochrome or glass
+dms ipc call settings set iconFinish both               # flat, shaded, highlight (default) or both
+dms ipc call settings set iconFinishStrength 70         # 0-100, -1 uses the default strength
+dms ipc call settings set iconTileColor app             # theme, app, edge (default) or ring
+dms ipc call settings set iconColorSource score         # score (Best match, default) or common
+dms ipc call settings set iconTileStyle content         # tonal (default), content (Vivid) or neutral (Muted)
+dms ipc call settings set iconFileStyle standard        # standard or color (default)
 ```
 
 ## Cursor Themes
