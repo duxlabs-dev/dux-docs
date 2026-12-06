@@ -41,7 +41,7 @@ From a checkout without installing, `go run ./cmd/dux-icons` takes the same opti
 | `--tile HEX` | Tile and folder front color |
 | `--glyph HEX` | Color of marks drawn on the tile |
 | `--back HEX` | Folder back color, default is a darker `--tile` |
-| `--app-style NAME` | How app icons are drawn: `color` keeps each app's own icon, `tinted` repaints it in tones between its tile and glyph colors, `themed` and `monochrome` draw each app as a one-color glyph on its tile, `glass` draws that glyph on a see-through glass tile |
+| `--app-style NAME` | How app icons are drawn: `color` keeps each app's artwork in its own colors, `tinted` repaints it in tones between its tile and glyph colors, `themed` and `monochrome` draw each app as a one-color glyph on its tile, `glass` draws that glyph on a see-through glass tile |
 | `--shape NAME` | Tile shape: `circle`, `squircle`, `rounded`, `square`, `hexagon`, `cookie` or `clover` |
 | `--gradient`, `--no-gradient` | Shade the tile from lighter at the top to darker at the bottom, or keep it flat |
 | `--files-style NAME` | `standard` puts files and folders on the tile like every other icon. `color` draws colored folders and gives each file type its own color |
@@ -86,7 +86,7 @@ In `themed`, `monochrome` and `glass`, each app's glyph comes from the first of 
 
 Themed and Monochrome differ only in their colors. DMS gives Themed a tile in your theme color and Monochrome a near-gray one. On its own, `dux-icons` uses `--tile` and `--glyph` for both, so pass gray colors for a monochrome look.
 
-`glass` makes the tile only as opaque as it needs to be for the glyph to stay readable over both black and white, so it lets the wallpaper or panel show through. The glyph is light in a dark scheme and dark in a light one. Its app tiles always keep the thin rim and a soft sheen, while `--gradient` and `--no-highlight` still apply to folders and other icons. `--finish-strength` sets how frosted the glass is. Even at 0, the tile stays as opaque as the glyph needs to remain readable. On its own, `dux-icons` reads dark or light from the colors: a `--glyph` darker than `--tile` means a dark scheme, as with Material colors.
+`glass` gives the tile a stronger theme tint, a soft sheen and a bright rim, and makes it only as opaque as it needs to be for the glyph to stay readable over both black and white, so it lets the wallpaper or panel show through. The glyph is light in a dark scheme and dark in a light one. Its app tiles always keep the thin rim and a soft sheen, while `--gradient` and `--no-highlight` still apply to folders and other icons. `--finish-strength` sets how frosted the glass is. Even at 0, the tile stays as opaque as the glyph needs to remain readable. On its own, `dux-icons` reads dark or light from the colors: a `--glyph` darker than `--tile` means a dark scheme, as with Material colors.
 
 ### Tiles File
 
