@@ -1,6 +1,6 @@
 ---
 title: Bar
-description: Configure bar scroll wheel actions, per-widget scroll overrides and empty-bar click actions
+description: Configure bar scroll wheel actions, per-widget scroll overrides, empty-bar click actions and widget colors
 sidebar_position: 6
 ---
 
@@ -41,3 +41,24 @@ If a widget only handles vertical scrolling, **Shift + scroll** (horizontal) ove
 - **Edit widgets** (default for **Right click**)
 
 When either button is set to **Toggle Control Center**, **Follow mouse** opens the Control Center at the cursor instead of anchored to its bar widget.
+
+## Widget colors
+
+**Settings → Bar → Appearance → Widget colors** sets the color of widget text and icons. It applies to every bar.
+
+- **Text style** is **Default** (surface text color) or **Colorful** (primary color).
+- **Icons** (default **Default**) sets the plain icon color: **Default** (surface text color), **Primary**, **Secondary**, **Tertiary** or **Custom**.
+- **Active color** (default **Primary**) sets the tint an icon takes while its state is on: **Primary**, **Secondary**, **Tertiary**, **None** or **Custom**. **None** turns the tint off, so those icons keep the **Icons** color.
+
+States that take the active color include a connected network, VPN or Bluetooth device, Do Not Disturb, the idle inhibitor, Caps Lock, pending updates and a plugged-in battery. Some widgets also take it while their popout is open.
+
+Two common setups:
+
+- One neutral color for every icon: leave **Icons** on **Default** and set **Active color** to **None**.
+- One accent color for every icon: set **Icons** to **Primary**.
+
+Alert colors are not affected. A low battery, the privacy indicator and update errors keep their red and orange. On the **Battery** widget, its own **Color** option still decides whether low and charging get a color at all.
+
+The **System Tray** and **Workspace switcher** widgets have their own color options under **Settings → Bar → Widgets**.
+
+Plugin widgets follow these settings when they use the widget color tokens. See [Widget Colors](./plugin-development#widget-colors).

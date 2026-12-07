@@ -197,9 +197,9 @@ Most bar and dock widgets display an icon, optional text, and standard pointer i
 |----------|------|-------------|
 | `pillIcon` | `string` | Material icon name shown in the pill |
 | `pillText` | `string` | Optional label or badge text shown next to (or below on vertical bars) the icon |
-| `pillActive` | `bool` | Tints the default icon and text with `Theme.primary` when `true` |
-| `pillIconColor` | `color` | Overrides the icon color (defaults to `pillActive ? Theme.primary : Theme.surfaceText`) |
-| `pillTextColor` | `color` | Overrides the text color (defaults to `pillActive ? Theme.primary : Theme.widgetTextColor`) |
+| `pillActive` | `bool` | Tints the default icon and text with the user's active color when `true` (see [Widget Colors](#widget-colors)) |
+| `pillIconColor` | `color` | Overrides the icon color (defaults to `pillActive ? Theme.widgetActiveIconColor : Theme.widgetIconColor`) |
+| `pillTextColor` | `color` | Overrides the text color (defaults to `pillActive ? Theme.widgetActiveTextColor : Theme.widgetTextColor`) |
 | `pillSpinning` | `bool` | Continuously rotates the icon while `true` and `surfaceLive` is active |
 | `pillClickAction` | `function` | Overrides the default left-click popout trigger |
 | `pillRightClickAction` | `function` | Handler invoked on right-click |
@@ -271,6 +271,34 @@ PluginComponent {
 ```
 
 The widget pulls `customColor` from `pluginData`, which automatically syncs with your settings. No manual loading needed.
+
+### Widget Colors
+
+Users choose bar widget colors under **Settings → Bar → Appearance → Widget colors**. The default pill follows those settings. A custom pill follows them only when it reads the widget tokens instead of raw palette colors:
+
+| Token | Use it for |
+|-------|------------|
+| `Theme.widgetIconColor` | Icons in their plain state |
+| `Theme.widgetTextColor` | Text in its plain state |
+| `Theme.widgetActiveIconColor` | Icons while a state is on (connected, running, enabled) |
+| `Theme.widgetActiveTextColor` | Text while a state is on |
+
+```qml
+DIcon {
+    name: "dns"
+    size: root.iconSize
+    // highlight-next-line
+    color: root.running ? Theme.widgetActiveIconColor : Theme.widgetIconColor
+}
+```
+
+A pill that hardcodes `Theme.primary` or `Theme.surfaceText` keeps that color whatever the user picks. Keep `Theme.error` and `Theme.warning` for alerts. The settings do not change those.
+
+:::note[Requires DMS 2.2]
+
+`Theme.widgetActiveIconColor` and `Theme.widgetActiveTextColor` are new in 2.2. Declare `"requires_dms": ">=2.2.0"`, or fall back on older versions with `Theme.widgetActiveIconColor ?? Theme.primary`.
+
+:::
 
 ### Widget with Popout
 
