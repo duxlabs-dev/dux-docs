@@ -414,12 +414,16 @@ sudo zypper install quickshell-git niri-git
 
 The COPR repositories provide packages for Fedora 43/44/45, Rawhide, and Enterprise Linux 10 (RHEL, CentOS Stream, Rocky Linux, AlmaLinux) on the latest 10.x minor. Enable EPEL first on Enterprise Linux.
 
+niri comes from its maintainer's COPRs, not `duxlabs/dux-repo`. The development COPR also names its package `niri` (there is no `niri-git` package), so it needs `priority=1` to win over the Fedora build.
+
 <Tabs groupId="dms-channel">
 <TabItem value="stable" label="Stable Release" default>
 
 ```bash
 sudo dnf copr enable duxlabs/dux-repo
-sudo dnf install quickshell niri
+sudo dnf install quickshell
+sudo dnf copr enable yalter/niri
+sudo dnf install niri
 ```
 
 </TabItem>
@@ -427,7 +431,12 @@ sudo dnf install quickshell niri
 
 ```bash
 sudo dnf copr enable duxlabs/dux-repo
-sudo dnf install quickshell-git niri-git
+sudo dnf install quickshell-git
+sudo dnf copr enable yalter/niri-git
+echo "priority=1" | sudo tee -a /etc/yum.repos.d/_copr:copr.fedorainfracloud.org:yalter:niri-git.repo
+sudo dnf install niri
+# if niri is already installed, switch it to the development build
+sudo dnf distro-sync niri
 ```
 
 </TabItem>

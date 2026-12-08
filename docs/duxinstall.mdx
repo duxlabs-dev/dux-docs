@@ -51,7 +51,7 @@ On an image-based host (Fedora Atomic, bootc) headless mode never installs packa
 | `--yes` | `-y` | Required for headless — confirms installation without prompts. |
 | `--privesc <sudo\|doas\|run0>` | | Privilege escalation tool. Autodetected by default. |
 | `--git` | | Install the git version of every dep that has one. |
-| `--git-deps <name,...>` | | Install the git version of specific deps (e.g. `niri,quickshell`). |
+| `--git-deps <name,...>` | | Install the git version of specific deps (e.g. `niri,dux-qt-base`). |
 | `--all-features` | | Enable all optional deps (`dux-greeter`, `dux-search`, `dux-calendar`, `dux-files`). |
 | `--dux-greeter` | | Install the greeter (its binary is `dms-greeter`). |
 | `--dux-search` | | Install dsearch and enable its user indexing service. |
@@ -77,7 +77,7 @@ Example with git niri and quickshell plus all optional deps:
 
 ```bash
 sudo -v && curl -fsSL https://install.duxlabs.dev | sh -s -- \
-  -c niri -t ghostty --git-deps niri,quickshell --all-features -y
+  -c niri -t ghostty --git-deps niri,dux-qt-base --all-features -y
 ```
 
 :::info[Logs]
