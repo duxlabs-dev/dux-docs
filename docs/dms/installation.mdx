@@ -48,7 +48,7 @@ Select your distribution. The choice carries over to the other install pages.
 <Tabs groupId="distro" queryString="distro">
 <TabItem value="arch" label="Arch">
 
-#### Arch & Derivatives
+### Arch & Derivatives
 
 `dms` is available in the official Arch repositories (extra), and as a development package in the AUR.
 
@@ -74,7 +74,7 @@ These packages ship the shell, widgets, and CLI. Pair them with `niri`, `hyprlan
 </TabItem>
 <TabItem value="fedora" label="Fedora & EL">
 
-#### Fedora & Enterprise Linux
+### Fedora & Enterprise Linux
 
 Dux Modular Shell is available through COPR repositories for Fedora 43/44/45, Rawhide, and Enterprise Linux 10 (RHEL, CentOS Stream, Rocky Linux, AlmaLinux) on the latest 10.x minor.
 
@@ -136,7 +136,7 @@ For the greeter on these images, see [Immutable and image-based systems](../dms-
 </TabItem>
 <TabItem value="debian" label="Debian & Ubuntu">
 
-#### Debian & Ubuntu
+### Debian, Ubuntu & Linux Mint {/* #debian--ubuntu */}
 
 Dux Modular Shell is available through Open Build Service (OBS) for Debian and Launchpad PPA for Ubuntu.
 
@@ -283,9 +283,9 @@ sudo apt install dms-git
 </TabItem>
 </Tabs>
 
-##### Ubuntu
+##### Ubuntu & Linux Mint {/* #ubuntu */}
 
-Ubuntu 26.04 LTS+ (Resolute Raccoon) is supported via Launchpad PPA.
+Ubuntu 26.04 LTS+ (Resolute Raccoon) and Linux Mint 27+ are supported via Launchpad PPA.
 
 :::note[Existing installs]
 
@@ -337,7 +337,7 @@ sudo apt install dms
 </TabItem>
 <TabItem value="opensuse" label="openSUSE">
 
-#### OpenSUSE & Derivatives
+### OpenSUSE & Derivatives
 
 Dux Modular Shell is available through the Open Build Service (OBS) for OpenSUSE Tumbleweed, Leap 16/16.1, and Slowroll.
 
@@ -459,7 +459,7 @@ sudo zypper install dms-git
 </TabItem>
 <TabItem value="gentoo" label="Gentoo">
 
-#### Gentoo (Community)
+### Gentoo (Community)
 
 :::warning[Community Maintained]
 
@@ -518,9 +518,29 @@ sudo emerge --ask dux-desktop/dux-shell
 </Tabs>
 
 </TabItem>
+<TabItem value="aerynos" label="AerynOS">
+
+### AerynOS
+
+Dux Modular Shell is available from the official AerynOS repository, along with niri, Hyprland, mango, matugen and ghostty.
+
+```bash
+sudo moss repo update
+sudo moss -y pkg add dux-shell niri
+```
+
+`dux-search`, `dux-calendar` and `dux-files` are available the same way. The greeter is not packaged for AerynOS yet.
+
+:::tip
+
+If `/etc/moss/system-model.kdl` exists, moss runs in model mode: add the packages to that file, or the next `moss sync` removes them.
+
+:::
+
+</TabItem>
 <TabItem value="nixos" label="NixOS">
 
-#### NixOS
+### NixOS
 
 :::tip
 
@@ -533,7 +553,7 @@ NixOS has dedicated documentation with two installation methods:
 </TabItem>
 <TabItem value="solus" label="Solus">
 
-#### Solus
+### Solus
 
 Dux Modular Shell is available from the official Solus repository. Pair it with `niri`, `hyprland`, `sway`, or `labwc` packages from the official repositories for a complete desktop stack.
 
@@ -550,7 +570,7 @@ Install the `niri-session`, `sway-session`, or `labwc-session` packages for thos
 </TabItem>
 <TabItem value="void" label="Void">
 
-#### Void Linux
+### Void Linux
 
 :::note
 
@@ -668,7 +688,7 @@ fi
 </TabItem>
 <TabItem value="other" label="Other / Manual Build">
 
-#### All Other Distributions
+### All Other Distributions
 
 :::warning
 

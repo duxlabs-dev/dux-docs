@@ -1,6 +1,6 @@
 ---
 title: Dux Labs Package Repository
-description: Pre-built packages for Arch Linux, Fedora, Enterprise Linux, Debian, Ubuntu, PikaOS, OpenSUSE, and Void Linux
+description: Pre-built packages for Arch Linux, Fedora, Enterprise Linux, Debian, Ubuntu, Linux Mint, PikaOS, AerynOS, OpenSUSE, and Void Linux
 ---
 
 import Hero from '@site/src/components/Hero';
@@ -25,8 +25,9 @@ The **Dux Labs Repository** provides pre-built packages for **Dux Modular Shell*
 Dux Modular Shell is now available on more distributions than ever before!
 
 - [**Arch Linux**](https://archlinux.org/) | [**Fedora**](https://fedoraproject.org/) | [**Enterprise Linux 10**](https://www.centos.org/) | [**OpenSUSE**](https://www.opensuse.org/)
-- [**Debian**](https://www.debian.org/) | [**Ubuntu**](https://ubuntu.com/) | [**Void Linux**](https://voidlinux.org/)
+- [**Debian**](https://www.debian.org/) | [**Ubuntu**](https://ubuntu.com/) | [**Linux Mint**](https://linuxmint.com/) | [**Void Linux**](https://voidlinux.org/)
 - [**PikaOS**](https://wiki.pika-os.com/) (packages ship in PikaOS's own repository)
+- [**AerynOS**](https://aerynos.com/) (packages ship in AerynOS's own repository)
 
 
 ### Desktop Environment
@@ -52,6 +53,7 @@ The DMS, Dux Files, Dux Edit, Dux Calendar, and Dux Greeter packages pull dux-qt
 | Ubuntu (PPA `ppa:duxlabs/dux-repo`) | `libdux-qt-base0` | `libdux-qt-base0-git` |
 | Void Linux | `dux-qt-base` | |
 | PikaOS | `libdux-qt-base0` (PikaOS repository) | |
+| AerynOS | `dux-qt-base` (AerynOS repository) | |
 
 dux-qt-base installs no `qs` binary, desktop file, or QML files, so it does not conflict with `quickshell` or `quickshell-git`. If another shell still needs Quickshell, keep it; otherwise you can uninstall it. dux-qt-base uses private Qt APIs and must be rebuilt after Qt updates; the Dux Labs repositories rebuild it automatically.
 
@@ -80,12 +82,13 @@ For complete DMS installation instructions including repository setup, see the [
 
 :::tip[Quick Start]
 
-- **Fedora / Enterprise Linux**: See the [Fedora & Enterprise Linux](../dms/installation.mdx?distro=fedora#fedora--enterprise-linux) section in the installation guide
 - **Arch Linux**: See the [Arch & Derivatives](../dms/installation.mdx?distro=arch#arch--derivatives) section in the installation guide
-- **Ubuntu/Debian**: See the [Ubuntu & Debian](../dms/installation.mdx?distro=debian#debian--ubuntu) section in the installation guide
+- **Fedora / Enterprise Linux**: See the [Fedora & Enterprise Linux](../dms/installation.mdx?distro=fedora#fedora--enterprise-linux) section in the installation guide
+- **Ubuntu/Debian/Linux Mint**: See the [Ubuntu & Debian](../dms/installation.mdx?distro=debian#debian--ubuntu) section in the installation guide
 - **OpenSUSE**: See the [OpenSUSE](../dms/installation.mdx?distro=opensuse#opensuse--derivatives) section in the installation guide
 - **Void Linux**: See the [Void Linux](../dms/installation.mdx?distro=void#void-linux) section in the installation guide
 - **PikaOS**: See the [PikaOS](../dms/installation.mdx?distro=debian#pikaos) section in the installation guide
+- **AerynOS**: See the [AerynOS](../dms/installation.mdx?distro=aerynos#aerynos) section in the installation guide
 
 :::
 
@@ -171,6 +174,29 @@ paru -S dux-shell-git dux-gop-git dux-search-git dux-calendar-git dux-greeter-gi
 | dux-qt-base | `dux-qt-base` or `dux-qt-base-bin` (AUR) | `dux-qt-base-git` (AUR) |
 
 `niri` and the other compositors are available from the official Arch repositories. See the [Arch & Derivatives](../dms/installation.mdx?distro=arch#arch--derivatives) installation guide for details.
+
+### Fedora & Enterprise Linux
+
+The COPR repositories provide packages for Fedora 43/44/45, Rawhide, and Enterprise Linux 10 (RHEL, CentOS Stream, Rocky Linux, AlmaLinux) on the latest 10.x minor. Enable EPEL first on Enterprise Linux.
+
+<Tabs groupId="dms-channel">
+<TabItem value="stable" label="Stable Release" default>
+
+```bash
+sudo dnf copr enable duxlabs/dux-repo
+sudo dnf install niri
+```
+
+</TabItem>
+<TabItem value="git" label="Latest Development Build">
+
+```bash
+sudo dnf copr enable duxlabs/dux-repo
+sudo dnf install niri-git
+```
+
+</TabItem>
+</Tabs>
 
 ### Debian
 
@@ -271,7 +297,9 @@ sudo apt install niri-git
 </TabItem>
 </Tabs>
 
-### Ubuntu
+### Ubuntu & Linux Mint {/* #ubuntu */}
+
+The PPA supports Ubuntu 26.04 LTS+ (Resolute Raccoon) and Linux Mint 27+.
 
 #### Step 1: Add the Dux Labs PPA
 
@@ -414,29 +442,6 @@ sudo zypper install niri-git
 
 </TabItem>
 </Tabs>
-
-</TabItem>
-</Tabs>
-
-### Fedora & Enterprise Linux
-
-The COPR repositories provide packages for Fedora 43/44/45, Rawhide, and Enterprise Linux 10 (RHEL, CentOS Stream, Rocky Linux, AlmaLinux) on the latest 10.x minor. Enable EPEL first on Enterprise Linux.
-
-<Tabs groupId="dms-channel">
-<TabItem value="stable" label="Stable Release" default>
-
-```bash
-sudo dnf copr enable duxlabs/dux-repo
-sudo dnf install niri
-```
-
-</TabItem>
-<TabItem value="git" label="Latest Development Build">
-
-```bash
-sudo dnf copr enable duxlabs/dux-repo
-sudo dnf install niri-git
-```
 
 </TabItem>
 </Tabs>

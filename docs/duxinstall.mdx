@@ -135,9 +135,9 @@ The installer enables EPEL 10 and the same COPR repositories as Fedora. **niri o
 
 Hyprland, mango and miracle-wm are not supported on EL and are not planned. A community COPR, [kmf/dank-ws-copr](https://copr.fedorainfracloud.org/coprs/kmf/dank-ws-copr/), packages that stack for EL 10, but it replaces several system libraries (lua, libxkbcommon, iniparser, pixman, libdrm) and can conflict with packages such as wireplumber. Use it at your own risk; issues with those compositors on EL should go to that project.
 
-### Ubuntu
+### Ubuntu & Linux Mint {/* #ubuntu */}
 
-**Supported:** Ubuntu 26.04 LTS+ (Resolute Raccoon)
+**Supported:** Ubuntu 26.04 LTS+ (Resolute Raccoon), Linux Mint 27+
 
 Packages come from the [Dux Labs PPA](./repo/index.mdx#ubuntu) (`ppa:duxlabs/dux-repo`). Hyprland and hyprland-guiutils come from `ppa:cppiber/hyprland`.
 
@@ -154,6 +154,14 @@ Packages come from the [Dux OBS repository](./repo/index.mdx#debian). **niri onl
 Everything comes from the PikaOS repository: PikaOS mirrors the Dux Labs packages (dms, dms-greeter, danksearch, dankcalendar, dux-files) and builds its own quickshell, niri, Hyprland, matugen and ghostty. duxinstall adds no third-party repositories on PikaOS.
 
 PikaOS also ships `pika-shell-profile-dank`, its own DMS session profile applied with `pika-shell-apply`. duxinstall writes its own compositor configs instead; pick one or the other.
+
+### AerynOS
+
+**Supported:** AerynOS (rolling)
+
+Everything comes from the AerynOS repository through `moss`: `dux-shell`, `dux-qt-base`, niri, Hyprland, mango, matugen, ghostty, dux-search, dux-calendar and dux-files. duxinstall adds no third-party repositories on AerynOS.
+
+The greeter is not packaged for AerynOS yet, so duxinstall doesn't offer it. If `/etc/moss/system-model.kdl` exists, moss runs in model mode and the next `moss sync` removes anything not listed in that file; add the installed packages there to keep them.
 
 ### openSUSE Tumbleweed
 
