@@ -9,9 +9,11 @@ const distros = [
   {name: 'openSUSE', src: '/img/distros/suse.svg'},
   {name: 'Debian', src: '/img/distros/debian.svg'},
   {name: 'Ubuntu', src: '/img/distros/ubuntu.svg'},
+  {name: 'Linux Mint', src: '/img/distros/linuxmint.svg'},
   {name: 'PikaOS', src: '/img/distros/pikaos.svg'},
   {name: 'Enterprise Linux (CentOS)', src: '/img/distros/CentOS_color_logo.svg'},
   {name: 'NixOS', src: '/img/distros/NixOS.svg'},
+  {name: 'AerynOS', src: '/img/distros/aerynos.svg'},
   {name: 'Gentoo', src: '/img/gentoo-logo.svg'},
   {name: 'Void Linux', src: '/img/distros/void.svg'},
 ];

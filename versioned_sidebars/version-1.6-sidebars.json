@@ -6,7 +6,7 @@
     {
       "type": "category",
       "label": "DankMaterialShell (dms)",
-      "collapsed": false,
+      "collapsed": true,
       "items": [
         {
           "type": "doc",
@@ -44,7 +44,7 @@
         {
           "type": "category",
           "label": "Themes",
-          "collapsed": false,
+          "collapsed": true,
           "items": [
             "dankmaterialshell/application-themes",
             "dankmaterialshell/icon-theming",
@@ -55,7 +55,7 @@
         {
           "type": "category",
           "label": "CLI",
-          "collapsed": false,
+          "collapsed": true,
           "items": [
             "dankmaterialshell/cli-setup",
             "dankmaterialshell/cli-doctor",
@@ -93,7 +93,7 @@
         {
           "type": "category",
           "label": "Plugins",
-          "collapsed": false,
+          "collapsed": true,
           "items": [
             "dankmaterialshell/plugins-overview",
             "dankmaterialshell/plugin-development"
@@ -105,7 +105,7 @@
     {
       "type": "category",
       "label": "DankLinux Repository",
-      "collapsed": false,
+      "collapsed": true,
       "items": [
         {
           "type": "doc",
@@ -117,7 +117,7 @@
     {
       "type": "category",
       "label": "DankGreeter (dms-greeter)",
-      "collapsed": false,
+      "collapsed": true,
       "items": [
         {
           "type": "doc",
@@ -149,7 +149,7 @@
     {
       "type": "category",
       "label": "DankGOP (dgop)",
-      "collapsed": false,
+      "collapsed": true,
       "items": [
         {
           "type": "doc",
@@ -164,7 +164,7 @@
     {
       "type": "category",
       "label": "DankSearch (dsearch)",
-      "collapsed": false,
+      "collapsed": true,
       "items": [
         {
           "type": "doc",
@@ -196,7 +196,7 @@
     {
       "type": "category",
       "label": "DankCalendar (dcal)",
-      "collapsed": false,
+      "collapsed": true,
       "items": [
         {
           "type": "doc",

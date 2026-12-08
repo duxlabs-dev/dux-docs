@@ -24,7 +24,7 @@ const sidebars: SidebarsConfig = {
     {
       type: 'category',
       label: 'Dux Modular Shell (DMS)',
-      collapsed: false,
+      collapsed: true,
       items: [
         {
           type: 'doc',
@@ -74,7 +74,7 @@ const sidebars: SidebarsConfig = {
         {
           type: 'category',
           label: 'Themes',
-          collapsed: false,
+          collapsed: true,
           link: {
             type: 'generated-index',
             slug: '/dms/themes',
@@ -94,7 +94,7 @@ const sidebars: SidebarsConfig = {
         {
           type: 'category',
           label: 'CLI',
-          collapsed: false,
+          collapsed: true,
           link: {
             type: 'generated-index',
             slug: '/dms/cli',
@@ -167,7 +167,7 @@ const sidebars: SidebarsConfig = {
         {
           type: 'category',
           label: 'Plugins',
-          collapsed: false,
+          collapsed: true,
           link: {
             type: 'generated-index',
             slug: '/dms/plugins',
@@ -184,7 +184,7 @@ const sidebars: SidebarsConfig = {
     {
       type: 'category',
       label: 'Dux Labs Repo',
-      collapsed: false,
+      collapsed: true,
       items: [
         {
           type: 'doc',
@@ -196,7 +196,7 @@ const sidebars: SidebarsConfig = {
     {
       type: 'category',
       label: 'Dux Greeter',
-      collapsed: false,
+      collapsed: true,
       items: [
         {
           type: 'doc',
@@ -233,7 +233,7 @@ const sidebars: SidebarsConfig = {
     {
       type: 'category',
       label: 'Dux GOP',
-      collapsed: false,
+      collapsed: true,
       items: [
         {
           type: 'doc',
@@ -248,7 +248,7 @@ const sidebars: SidebarsConfig = {
     {
       type: 'category',
       label: 'Dux Search',
-      collapsed: false,
+      collapsed: true,
       items: [
         {
           type: 'doc',
@@ -285,7 +285,7 @@ const sidebars: SidebarsConfig = {
     {
       type: 'category',
       label: 'Dux Calendar',
-      collapsed: false,
+      collapsed: true,
       items: [
         {
           type: 'doc',
@@ -302,7 +302,7 @@ const sidebars: SidebarsConfig = {
     {
       type: 'category',
       label: 'Dux Files',
-      collapsed: false,
+      collapsed: true,
       items: [
         {
           type: 'doc',
@@ -337,7 +337,7 @@ const sidebars: SidebarsConfig = {
     {
       type: 'category',
       label: 'Dux Edit',
-      collapsed: false,
+      collapsed: true,
       items: [
         {
           type: 'doc',

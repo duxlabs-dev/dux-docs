@@ -10,7 +10,7 @@
     {
       "type": "category",
       "label": "Dux Shell (DMS)",
-      "collapsed": false,
+      "collapsed": true,
       "items": [
         {
           "type": "doc",
@@ -52,7 +52,7 @@
         {
           "type": "category",
           "label": "Themes",
-          "collapsed": false,
+          "collapsed": true,
           "items": [
             "dms/application-themes",
             "dms/icon-theming",
@@ -64,7 +64,7 @@
         {
           "type": "category",
           "label": "CLI",
-          "collapsed": false,
+          "collapsed": true,
           "items": [
             "dms/cli-setup",
             "dms/cli-doctor",
@@ -132,7 +132,7 @@
         {
           "type": "category",
           "label": "Plugins",
-          "collapsed": false,
+          "collapsed": true,
           "items": [
             "dms/plugins-overview",
             "dms/plugin-development"
@@ -144,7 +144,7 @@
     {
       "type": "category",
       "label": "Dux Labs Repo",
-      "collapsed": false,
+      "collapsed": true,
       "items": [
         {
           "type": "doc",
@@ -156,7 +156,7 @@
     {
       "type": "category",
       "label": "Dux Greeter",
-      "collapsed": false,
+      "collapsed": true,
       "items": [
         {
           "type": "doc",
@@ -188,7 +188,7 @@
     {
       "type": "category",
       "label": "Dux GOP",
-      "collapsed": false,
+      "collapsed": true,
       "items": [
         {
           "type": "doc",
@@ -203,7 +203,7 @@
     {
       "type": "category",
       "label": "Dux Search",
-      "collapsed": false,
+      "collapsed": true,
       "items": [
         {
           "type": "doc",
@@ -235,7 +235,7 @@
     {
       "type": "category",
       "label": "Dux Calendar",
-      "collapsed": false,
+      "collapsed": true,
       "items": [
         {
           "type": "doc",
@@ -252,7 +252,7 @@
     {
       "type": "category",
       "label": "Dux Files",
-      "collapsed": false,
+      "collapsed": true,
       "items": [
         {
           "type": "doc",
