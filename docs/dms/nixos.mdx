@@ -16,7 +16,7 @@ import Hero from '@site/src/components/Hero';
   hideTitle={true}
 />
 
-Dux Modular Shell can be installed on NixOS using the NixOS module. This guide covers the native nixpkgs installation method.
+NixOS 26.11 provides the `programs.dux-shell` module in nixpkgs. On 26.05, the module is named `programs.dms-shell`. The old name remains a deprecated alias on 26.11.
 
 ## Installation
 
@@ -25,41 +25,37 @@ Dux Modular Shell can be installed on NixOS using the NixOS module. This guide c
 In your NixOS configuration, enable Dux Modular Shell:
 
 ```nix
-programs.dms-shell.enable = true;
+programs.dux-shell.enable = true;
 ```
 
-That's it! Rebuild your system and Dux Modular Shell will be installed with sensible defaults.
+That's it! Rebuild with `sudo nixos-rebuild switch`.
 
 ## Configuration Options
 
-Dux Modular Shell provides numerous configuration options to customize your installation. Here are the main options:
+### Session Startup and Default Packages
 
-### Feature Toggles
+The module starts `dms.service` when `graphical-session.target` starts. It restarts the service when the package or configuration changes. You can set a different `systemd.target` if your compositor starts a different session target, or set `systemd.enable = false` if you start `dms` yourself.
+
+Matugen and Cava are installed by default for dynamic theming and the audio visualizer. To leave them out:
 
 ```nix
-programs.dms-shell = {
-  enable = true;
-
-  systemd = {
-    enable = true;             # Systemd service for auto-start
-    restartIfChanged = true;   # Auto-restart dms.service when dms-shell changes
-  };
-  
-  # Core features
-  enableSystemMonitoring = true;     # System monitoring widgets
-  enableVPN = true;                  # VPN management widget
-  enableDynamicTheming = true;       # Wallpaper-based theming (matugen)
-  enableAudioWavelength = true;      # Audio visualizer (cava)
-  enableCalendarEvents = true;       # Calendar integration (khal)
-};
+programs.dux-shell.excludePackages = [ pkgs.matugen pkgs.cava ];
 ```
+
+### Upgrading from NixOS 26.05
+
+- Remove `enableSystemMonitoring`. The monitoring features are built into DMS.
+- Replace `enableDynamicTheming` and `enableAudioWavelength` with `excludePackages` if you previously used those options to omit Matugen or Cava.
+- Remove `enableVPN` and configure [NetworkManager and any VPN plugins](./vpn.mdx) separately.
+- Remove `enableCalendarEvents`, then install [Dux Calendar](../dcal/nixos.mdx) or another [supported calendar backend](./calendar-integration.mdx) and select it in DMS settings.
+- If you relied on DMS to enable power-profiles-daemon, set `services.power-profiles-daemon.enable = true` or configure your preferred power profile provider.
 
 ### Custom Quickshell Package
 
 If you need a specific version of Quickshell:
 
 ```nix
-programs.dms-shell = {
+programs.dux-shell = {
   enable = true;
   quickshell.package = pkgs.quickshell; # or your custom package
 };
@@ -67,19 +63,13 @@ programs.dms-shell = {
 
 #### Using Quickshell from Source
 
-:::info[Building Quickshell is optional]
-
-This is not a necessary step. Currently, Quickshell's latest release, v0.3.0 covers every feature needed by Dux Modular Shell, setting it from source will lead to bigger compilation times.
-
-:::
-
 To use Quickshell from source, add it as a flake input:
 
 ```nix
 {
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
-    
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
+
     quickshell = {
       url = "git+https://git.outfoxxed.me/quickshell/quickshell";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -91,7 +81,7 @@ To use Quickshell from source, add it as a flake input:
 Then use it in your configuration:
 
 ```nix
-programs.dms-shell = {
+programs.dux-shell = {
   enable = true;
   quickshell.package = inputs.quickshell.packages.${pkgs.stdenv.hostPlatform.system}.quickshell;
 };
@@ -106,8 +96,8 @@ First, add the flake input to your `flake.nix`:
 ```nix
 {
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
-    
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
+
     dms = {
       url = "github:duxlabs-dev/dux-shell/stable";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -127,15 +117,15 @@ However, be aware that the -git version may not work properly and could contain 
 Then use the flake package with the native module:
 
 ```nix
-programs.dms-shell = {
+programs.dux-shell = {
   enable = true;
   package = inputs.dms.packages.${pkgs.stdenv.hostPlatform.system}.default;
 };
 ```
 
-:::warning[Optional dependencies]
+:::warning[Flake package differences]
 
-When using the flake package with the native nixpkgs module, some dependencies may not be automatically enabled by default, and certain configurations might be missing. You may need to manually install optional dependencies or adjust feature toggles to match your needs.
+The native module uses the `dms.service` shipped by the selected package. If you enable systemd startup, use a package that includes that unit. Use the [upstream flake module](./nixos-flake.mdx) for the options and defaults that ship with the flake.
 
 :::
 
@@ -152,8 +142,8 @@ First, add the plugin registry as a flake input:
 ```nix
 {
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
-    
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
+
     dms-plugin-registry = {
       url = "github:duxlabs-dev/dux-plugin-registry";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -168,7 +158,7 @@ Then import the module and enable plugins:
 {
   imports = [ inputs.dms-plugin-registry.nixosModules.default ];
 
-  programs.dms-shell = {
+  programs.dux-shell = {
     enable = true;
 
     plugins = {
@@ -187,7 +177,7 @@ The plugin IDs can be found in the [plugin store](https://duxlabs.dev/plugins) -
 If you don't want to use the registry flake, you can install plugins manually by providing the source:
 
 ```nix
-programs.dms-shell = {
+programs.dux-shell = {
   enable = true;
 
   plugins = {
@@ -198,10 +188,6 @@ programs.dms-shell = {
         rev = "v1.2.0";
         sha256 = "sha256-VoJCaygWnKpv0s0pqTOmzZnPM922qPDMHk4EPcgVnaU=";
       };
-    };
-    anotherPlugin = {
-      enable = true;
-      src = pkgs.another-plugin;
     };
   };
 };
@@ -250,7 +236,7 @@ Use `lockscreen.securityKey.moduleArgs` to change the pam_u2f arguments (default
 
 ## Advanced Configuration
 
-For a complete list of available options, check [the module file](https://github.com/NixOS/nixpkgs/blob/nixos-26.05/nixos/modules/programs/wayland/dms-shell.nix) in nixpkgs.
+For a complete list of available options, check [the module file](https://github.com/NixOS/nixpkgs/blob/nixos-26.11/nixos/modules/programs/wayland/dux-shell.nix) in nixpkgs.
 
 ## Rebuilding
 
@@ -267,15 +253,11 @@ sudo nixos-rebuild switch
 Make sure you have `systemd.enable = true` set:
 
 ```nix
-programs.dms-shell = {
+programs.dux-shell = {
   enable = true;
   systemd.enable = true;
 };
 ```
-
-### Missing dependencies
-
-Each feature has its own dependency set. If a feature isn't working, ensure the corresponding `enable` option is set to `true`.
 
 ## Next Steps
 

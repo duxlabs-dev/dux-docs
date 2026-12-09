@@ -243,9 +243,10 @@ sudo install -Dm755 dfiles-linux-amd64 /usr/local/bin/dfiles
 
 The binary alone gives you the app and the CLI. The desktop entry, D-Bus activation, polkit policy and portal files come from `make install` in a source checkout.
 
-### NixOS and home-manager
+### NixOS
 
-The repository is a flake with a package, a NixOS module and a home-manager module. See [NixOS Installation](./nixos-flake.mdx).
+- [Native nixpkgs installation](./nixos.mdx) for a system-wide install on NixOS 26.11.
+- [Flake-based installation](./nixos-flake.mdx) for the upstream NixOS and home-manager modules.
 
 ### Flatpak
 
@@ -259,7 +260,7 @@ A file manager needs the host filesystem, so the Flatpak grants `--filesystem=ho
 
 ## Running at Login
 
-Dux Files does not have to run in the background. Opening a folder starts it, and with the activation file installed a `FileManager1` call from another app starts it too. A resident instance opens windows faster and answers the portal file chooser at once, so you can keep one around:
+Dux Files does not have to run in the background. Opening a folder starts it, and with the activation file installed a `FileManager1` call from another app starts it too. A resident instance opens windows faster and answers the portal file chooser at once. On NixOS, enable the [declarative user service](./nixos.mdx#start-at-login). On other distributions, run:
 
 ```bash
 systemctl --user enable --now dfiles

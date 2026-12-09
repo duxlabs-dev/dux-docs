@@ -293,6 +293,11 @@ const sidebars: SidebarsConfig = {
           label: 'Overview',
         },
         'dcal/installation',
+        {
+          type: 'doc',
+          id: 'dcal/nixos',
+          label: 'Installation - NixOS',
+        },
         'dcal/accounts',
         'dcal/usage',
         'dcal/navigation',
@@ -317,9 +322,14 @@ const sidebars: SidebarsConfig = {
           link: {
             type: 'generated-index',
             slug: '/dfiles/installation-nixos',
-            description: 'Install Dux Files on NixOS with a flake.',
+            description: 'Install Dux Files on NixOS with the system module or a flake.',
           },
           items: [
+            {
+              type: 'doc',
+              id: 'dfiles/nixos',
+              label: 'NixOS module',
+            },
             {
               type: 'doc',
               id: 'dfiles/nixos-flake',

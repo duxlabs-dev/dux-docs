@@ -222,6 +222,16 @@ echo "dux-desktop/dux-gop ~amd64" | sudo tee -a /etc/portage/package.accept_keyw
 
 :::
 
+### NixOS
+
+On NixOS 26.11, `dux-shell` includes the Dux GOP library for its widgets and process monitor. Add `pkgs.dux-gop` to your system packages to get the standalone `dgop` command.
+
+```nix
+environment.systemPackages = [ pkgs.dux-gop ];
+```
+
+Apply the configuration with `sudo nixos-rebuild switch` and run `dgop version` to check the installation. On NixOS 26.05, use `pkgs.dgop`.
+
 ### Pre-built Binaries
 
 Download the latest release for your architecture:
@@ -278,7 +288,7 @@ For enhanced functionality:
 
 :::tip
 
-Dux Modular Shell users gain access to system widgets (CPU, RAM, GPU, Disk, Network) and process monitoring when dgop is installed.
+Dux Modular Shell uses Dux GOP for its system widgets (CPU, RAM, GPU, disk, and network) and process monitoring.
 
 :::
 

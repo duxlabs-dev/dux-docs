@@ -239,6 +239,10 @@ Distribution packages install:
 - `dcal` to `/usr/bin/dcal` (the Quickshell UI is embedded in the binary)
 - Desktop entry, icon, shell completions, and `dcal.service` under `/usr/lib/systemd/user/`
 
+### NixOS
+
+On NixOS 26.11, use the [native nixpkgs module](./nixos.mdx) for system-wide installation and optional startup at login.
+
 ### From Source
 
 The Quickshell UI is embedded into the `dcal` binary at build time, and part of it lives in the [dux-qml-common](https://github.com/duxlabs-dev/dux-qml-common) submodule — clone with `--recurse-submodules` (or run `git submodule update --init` in an existing clone):
@@ -262,6 +266,8 @@ Override the prefix with `PREFIX=/usr sudo make install`.
 Dux Calendar runs as a background daemon, and the window is just a view onto it. To keep it running across logins, choose one of:
 
 ### systemd user service
+
+On NixOS, enable the [declarative user service](./nixos.mdx#start-at-login).
 
 The distribution package and `make install-systemd` both provide a user unit. After installing from a distribution package or building from source:
 

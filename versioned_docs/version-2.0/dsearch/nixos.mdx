@@ -16,11 +16,7 @@ import Hero from '@site/src/components/Hero';
   hideTitle={true}
 />
 
-Dux Search can be installed on NixOS using the NixOS module. This guide covers the native nixpkgs installation method.
-
-:::info[Nixpkgs Stable Available]
-Dux Search is available in nixpkgs stable (26.05).
-:::
+NixOS 26.11 provides the `programs.dux-search` module and installs Dux Search 2.1 by default. On 26.05, `programs.dsearch` is the module for the older release. To install Dux Search 2.0, use the [version-pinned flake](./nixos-flake.mdx).
 
 ## Installation
 
@@ -29,10 +25,10 @@ Dux Search is available in nixpkgs stable (26.05).
 In your NixOS configuration, enable Dux Search:
 
 ```nix
-programs.dsearch.enable = true;
+programs.dux-search.enable = true;
 ```
 
-That's it! Rebuild your system and Dux Search will be installed with sensible defaults.
+After rebuilding, the `dsearch` command is available system-wide. The module starts `dsearch.service` with each user's `default.target`.
 
 ## Configuration Options
 
@@ -41,11 +37,11 @@ Dux Search provides configuration options to customize your installation:
 ### Basic Configuration
 
 ```nix
-programs.dsearch = {
+programs.dux-search = {
   enable = true;
 
   # Use a custom package (optional)
-  package = pkgs.dsearch;
+  package = pkgs.dux-search;
 
   # Systemd service configuration
   systemd = {
@@ -60,7 +56,7 @@ programs.dsearch = {
 The NixOS module configures a systemd user service. You can customize when it starts:
 
 ```nix
-programs.dsearch = {
+programs.dux-search = {
   enable = true;
 
   systemd = {
@@ -72,17 +68,17 @@ programs.dsearch = {
 
 ### Using Flake Package with NixOS Module
 
-You can use the package from the Dux Search flake while still using the native NixOS module. This allows you to get quicker updates while keeping the module configuration:
+You can use the Dux Search 2.0 package from the upstream flake with the native NixOS 26.11 module.
 
 First, add the flake input to your `flake.nix`:
 
-```nix
+```nix title="flake.nix"
 {
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
-    
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
+
     dsearch = {
-      url = "github:duxlabs-dev/dux-search";
+      url = "github:duxlabs-dev/dux-search/v2.0.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
@@ -92,20 +88,21 @@ First, add the flake input to your `flake.nix`:
 Then use the flake package with the native module:
 
 ```nix
-programs.dsearch = {
+programs.dux-search = {
   enable = true;
   package = inputs.dsearch.packages.${pkgs.stdenv.hostPlatform.system}.default;
+  systemd.enable = false;
 };
 ```
 
-:::warning
+:::warning[Flake package differences]
 
-When using the flake package with the native nixpkgs module, some dependencies may not be automatically enabled by default, and certain configurations might be missing. You may need to manually install optional dependencies or adjust feature toggles to match your needs.
+The native NixOS module uses `dsearch.service` for automatic startup. The flake package omits that unit, so the example sets `systemd.enable = false`. Run `dsearch serve` to start it manually. Use the nixpkgs package for automatic startup with the native module.
 
 :::
 
-:::tip
-For per-user installation with more flexibility, consider using the [home-manager flake installation](nixos-flake) method instead.
+:::tip[Per-user installs]
+For per-user installation with more flexibility, consider using the [home-manager flake installation](./nixos-flake.mdx) method instead.
 :::
 
 ## Rebuilding
@@ -123,7 +120,7 @@ sudo nixos-rebuild switch
 Make sure you have `systemd.enable = true` set:
 
 ```nix
-programs.dsearch = {
+programs.dux-search = {
   enable = true;
   systemd.enable = true;
 };
@@ -134,11 +131,11 @@ programs.dsearch = {
 Ensure Dux Search is properly installed:
 
 ```nix
-programs.dsearch.enable = true;
+programs.dux-search.enable = true;
 ```
 
 ## Next Steps
 
-- Learn more about [Configuration](configuration) options
-- Explore [Usage](usage) guide for CLI and API usage
-- Check out [Dux Shell integration](../dms/overview)
+- Learn more about [Configuration](./configuration.mdx) options
+- Explore [Usage](./usage.mdx) guide for CLI and API usage
+- Check out [Dux Shell integration](../dms/overview.mdx)
