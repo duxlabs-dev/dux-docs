@@ -1178,6 +1178,7 @@ QtObject {
 | `trigger` | Prefix that activates the plugin (e.g., `gif`, `:s`, `!calc`) |
 | `viewMode` | Default view: `"list"`, `"grid"`, or `"tile"` |
 | `viewModeEnforced` | If `true`, user cannot change the view mode |
+| `launcherSection` | If `true`, the plugin also shows a live section of cards among the results (see [Live Sections](#live-sections)) |
 
 ### Item Properties
 
@@ -1329,6 +1330,85 @@ property Connections serviceConn: Connections {
     }
 }
 ```
+
+### Live Sections
+
+A launcher plugin can also show a row of cards among the launcher results (not in the app drawer), for things that change while the launcher is open: running timers, media, downloads. Opt in with `"launcherSection": true` in `plugin.json` and implement `getSectionItems(query)`. It gets the full query, trigger included, and returns items in the `getItems()` format, shown in that order. An empty array hides the section.
+
+```qml
+QtObject {
+    id: root
+
+    property var pluginService: null
+    property string pluginId: "timers"
+    property string trigger: "!t"
+
+    property string sectionTitle: "Timers"
+    property string sectionIcon: "timer"
+    property string sectionWhen: "empty"
+    property int sectionMaxCards: 4
+
+    function getSectionItems(query) {
+        return TimerService.timers.map(t => ({
+            id: t.id,
+            name: t.label,
+            icon: "material:timer",
+            comment: t.remaining,
+            action: "open:" + t.id,
+            keepOpen: true
+        }));
+    }
+
+    // getItems() and executeItem() as for any launcher plugin
+}
+```
+
+Each item needs a unique `id`: items without one, and repeated ids, are dropped with a warning. Selection and expansion follow the id across refreshes. The shell asks once per query and again after `pluginService.requestLauncherUpdate(pluginId)`, which refreshes the cards in place. Sections show in "All" mode and under the plugin's own trigger, also on an empty query in a Spotlight that otherwise hides results until something is typed.
+
+Detect support with `PluginService.launcherSectionsVersion` (`1`, undefined on older shells).
+
+**Optional properties** on the launcher component:
+
+| Property | Type | Description |
+|----------|------|-------------|
+| `sectionTitle` | string | Header text (default: plugin name) |
+| `sectionIcon` | string | Header icon (default: plugin icon) |
+| `sectionPriority` | real | Position among sections. Default `1.5`, between Pinned (`1`) and Applications (`2`). Ties follow the user's order, then the plugin id |
+| `sectionWhen` | string | `"empty"`: only on an empty query. `"always"`: also while typing, at its priority. Unset: on an empty query, and below the ranked results while typing. Under the plugin's own trigger it always shows |
+| `sectionMaxCards` | int | At most this many cards, then a "+N" card that switches to the plugin's trigger, or shows every card if the plugin has none |
+| `sectionCard` | Component | Drawn for each card instead of the default row (see below) |
+
+**Extra item keys:**
+
+| Key | Type | Description |
+|-----|------|-------------|
+| `expandable` | bool | Enter toggles the card's expanded state instead of executing; Escape collapses it first. While a card is expanded, Left/Right onto another expandable card of the row expands that one instead; leaving the row collapses it |
+| `keepOpen` | bool | `executeItem()` is called but the launcher stays open and no history is recorded |
+| `preferSelect` | bool | The card takes the initial selection on an empty query. Otherwise the first result outside live sections does |
+
+#### Custom cards
+
+`sectionCard` replaces the default row for every card of the section. The card gets these properties if it declares them:
+
+- `launcherItem`: the item from `getSectionItems()`
+- `selected`, `expanded`: its state in the row
+- `controller`: the launcher controller (`selectIndex()`, `executeItem()`, `collapseExpanded()`...)
+
+An optional `handleKey(event)` gets keys while the card is expanded and selected; return `true` to consume the key.
+
+The shell draws the card surface and the selection highlight, sizes the row to the tallest `implicitHeight` and animates it, and widens the expanded card. Cards draw only their content and do not animate their own height.
+
+Keep cards cheap, since several can be on screen while the user types:
+
+- Bind live values (clock, progress) inside the card, and call `requestLauncherUpdate()` only when the set of cards changes
+- Animate with Animators (`OpacityAnimator`, `XAnimator`...) or a `ShaderEffect`, not Timer-driven JavaScript or a per-frame `Canvas`
+- Use `layer.enabled` only where an effect such as `MultiEffect` needs it
+- Give changing numbers tabular digits (`font.features: { "tnum": 1 }`) so text does not jitter
+- Set `sourceSize` and `asynchronous: true` on `Image`
+
+#### User controls
+
+Right-clicking a section header lets the user hide the section, limit it to an empty search, or move it among sections of the same priority. These choices override `sectionWhen` and are stored per plugin id in the `launcherSectionSettings` setting (`mode`: `"hidden"`, `"empty"` or `"shown"`, and `order`). A hidden section is not queried and shows only under the plugin's trigger; any section header menu can show it again.
 
 ### Persisting Settings
 
