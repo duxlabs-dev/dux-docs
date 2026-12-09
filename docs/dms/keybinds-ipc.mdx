@@ -1,6 +1,6 @@
 ---
 title: Keybinds & IPC
-description: Comprehensive IPC functionality for external control of Dux Modular Shell
+description: Control Dux Modular Shell from keybinds and scripts
 sidebar_position: 5
 ---
 
@@ -16,7 +16,7 @@ import Hero from '@site/src/components/Hero';
   hideTitle={true}
 />
 
-Dux Modular Shell provides comprehensive IPC (Inter-Process Communication) functionality that allows external control of the shell through command-line commands. All IPC commands follow the format:
+Use IPC commands to control DMS from keybinds and scripts:
 
 ```bash
 dms ipc call <target> <function> [parameters...]
@@ -254,7 +254,7 @@ dms ipc call inhibit reason ""   # prints the current reason
 ```
 
 The state is saved in the session, like Do Not Disturb, so it survives a shell
-restart — whether that comes from `dms restart` or from systemd bringing the
+restart - whether that comes from `dms restart` or from systemd bringing the
 service back.
 
 ### powerprofile
@@ -274,9 +274,9 @@ Requires either `power-profiles-daemon`, `tuned` with `tuned-ppd` or `tlp` with 
 | `cycle` | Cycle to the next available profile | - |
 
 **Profile slugs and aliases for `set`:**
-- `power-saver` — also `powersaver`, `saver`, `0`
-- `balanced` — also `1`
-- `performance` — also `2` (only when supported by hardware)
+- `power-saver` - also `powersaver`, `saver`, `0`
+- `balanced` - also `1`
+- `performance` - also `2` (only when supported by hardware)
 
 **Cycle order:** `power-saver` → `balanced` → `performance` → `power-saver` (skips profiles not available on your hardware).
 
@@ -516,7 +516,7 @@ dms ipc call bar setPosition index 0 top
 dms ipc call bar setPosition id default left
 ```
 
-**Island and Dot:** A bar instance may use the Island or Dot layout (Settings → Bar → Layout). Both are still listed by `bar` selectors (`index` includes them), but visibility and auto-hide commands return `BAR_IS_ISLAND` — use the [`island`](#island) or [`dot`](#dot) target instead. `setPosition` accepts only `top` and `bottom` for an edge island; for a free island it only picks the orientation (`top`/`bottom` horizontal, `left`/`right` vertical).
+**Island and Dot:** A bar instance may use the Island or Dot layout (Settings → Bar → Layout). Both are still listed by `bar` selectors (`index` includes them), but visibility and auto-hide commands return `BAR_IS_ISLAND` - use the [`island`](#island) or [`dot`](#dot) target instead. `setPosition` accepts only `top` and `bottom` for an edge island; for a free island it only picks the orientation (`top`/`bottom` horizontal, `left`/`right` vertical).
 
 ### island
 
@@ -616,7 +616,7 @@ dms ipc call islandActivity publish calendar event - < event.json
 
 ### dot
 
-Dot: a bar instance using the Dot layout (Settings → Bar → Layout → Dot). It rests as a small draggable dot anywhere on the display, floats over every other bar, and opens the same activities as the island. Fades and shrinks when idle; hover or drag to wake it. Commands target the focused screen unless you use an `*On` variant, and answer only for dots — an [`island`](#island) never responds here.
+Dot: a bar instance using the Dot layout (Settings → Bar → Layout → Dot). It rests as a small draggable dot anywhere on the display, floats over every other bar, and opens the same activities as the island. Fades and shrinks when idle; hover or drag to wake it. Commands target the focused screen unless you use an `*On` variant, and answer only for dots - an [`island`](#island) never responds here.
 
 | Function | Description | Parameters |
 | --- | --- | --- |
@@ -640,9 +640,9 @@ With bars on the same screen, the dot only reacts to clicks and this target by d
 
 **Shared shortcuts** (Settings → Bar → General, with the dot or an island selected) changes this per instance:
 
-- **Normal routing** — the default above.
-- **Always here** — shared targets open in this dot or island, even when bars share the screen. Only one instance per screen can hold this; choosing it on another resets the previous one to Normal.
-- **Last used on this screen** — shared shortcuts follow the last bar, island or dot you clicked. Each screen remembers its own destination until the shell restarts; clicking a standard bar restores its popouts and launcher. Before the first click, Normal routing applies.
+- **Normal routing** - the default above.
+- **Always here** - shared targets open in this dot or island, even when bars share the screen. Only one instance per screen can hold this; choosing it on another resets the previous one to Normal.
+- **Last used on this screen** - shared shortcuts follow the last bar, island or dot you clicked. Each screen remembers its own destination until the shell restarts; clicking a standard bar restores its popouts and launcher. Before the first click, Normal routing applies.
 
 All three work with the Frame layout and do not require changing your launcher style. Explicit `dot` and `island` commands keep their own targets regardless.
 
@@ -747,7 +747,7 @@ dms ipc call widget reset weather
 - With several bars, popouts open on the focused screen, preferring a bar where the widget is shown, then the bar you last clicked when **Last used on this screen** is on. A widget on a hidden bar opens anchored where that bar sits
 - The `status` function returns "visible" or "hidden" for the widget **popout** state
 - The `visibility`, `reveal`, `hide`, and `reset` functions control the widget's **bar presence** (whether it appears on the bar at all)
-- Plugins can define conditional visibility via `visibilityCommand` — use `reset` to return to that behavior after overriding
+- Plugins can define conditional visibility via `visibilityCommand` - use `reset` to return to that behavior after overriding
 
 ## Modal Controls
 
@@ -760,7 +760,7 @@ Application launcher modal with search capabilities.
 **Default keybind:** `Super + Space` (calls `spotlight toggle`)
 
 :::note[launcher and spotlight]
-`launcher` and `spotlight` are synonymous — both targets call the same launcher modal. `spotlight` is kept for backwards compatibility, and the default keybinds still use it, so existing binds keep working.
+`launcher` and `spotlight` are synonymous - both targets call the same launcher modal. `spotlight` is kept for backwards compatibility, and the default keybinds still use it, so existing binds keep working.
 
 When **Launcher → Default action → Opens** is set to Island, these calls open the island launcher on the focused screen (Spotlight is used if that screen has no Island). Direct control is `island open launcher`.
 :::
@@ -789,7 +789,7 @@ dms ipc call spotlight toggle
 
 ### spotlight-bar
 
-Spotlight Bar — a compact inline search bar that drops down from the top center of the screen. Designed for quick app launches and searches without opening the full launcher modal.
+Spotlight Bar - a compact inline search bar that drops down from the top center of the screen. Designed for quick app launches and searches without opening the full launcher modal.
 
 **Default keybind:** `Alt + Space`
 
@@ -926,7 +926,7 @@ Dashboard popup with multiple tabs.
 | `openAt <tab> <position>` | Show dashboard anchored to a bar section | tab, position: "left", "center", "right" |
 | `toggleAt <tab> <position>` | Toggle dashboard anchored to a bar section | tab, position |
 
-Without a position, the dashboard anchors to the clock widget. `openAt`/`toggleAt` anchor it to the given bar section instead — useful when triggering the dash from a custom widget or script.
+Without a position, the dashboard anchors to the clock widget. `openAt`/`toggleAt` anchor it to the given bar section instead - useful when triggering the dash from a custom widget or script.
 
 On displays where an Island is the sole top chrome (or an island or dot there owns shared shortcuts), `open`/`toggle` with `media`, `wallpaper`, or `weather` route to the matching island activity. `close` collapses those activities when they are open.
 
@@ -1151,7 +1151,7 @@ On niri, if any window shown from the pad is on the current workspace, `toggle` 
 
 Windows parked with `move` come back floating. A window dragged onto the parking workspace by hand comes back as it was, so a tiled window stays tiled.
 
-On niri, `restore` brings a parked window to your current workspace, or to the nearest regular workspace if you are on the parking workspace. A window that `toggle` has shown stays where it is and is simply no longer part of the pad.
+On niri, `restore` brings a parked window to your current workspace, or to the nearest regular workspace if you are on the parking workspace. A window that `toggle` has shown stays where it is and is no longer part of the pad.
 
 **Examples:**
 ```bash

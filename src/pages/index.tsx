@@ -252,7 +252,7 @@ export default function Home() {
     <Layout
       wrapperClassName="landing-main-wrapper"
       title="Modern Desktop Suite"
-      description="A modern Linux desktop suite with beautiful widgets and powerful monitoring - optimized for niri, Hyprland, mangowm, Sway, and Miracle WM.">
+      description="Dux Modular Shell and tools for any Wayland compositor with layer-shell support.">
       <Head>
         <meta property="og:image" content="https://duxlabs.dev/img/homepage/dux-preview.png" />
         <meta property="og:image:width" content="1200" />

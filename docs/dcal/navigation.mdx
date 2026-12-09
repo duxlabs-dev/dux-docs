@@ -18,7 +18,7 @@ import Hero from '@site/src/components/Hero';
 
 # Keyboard & Navigation
 
-The calendar window is fully keyboard-driven. Press <kbd>?</kbd> at any time to bring up the in-app shortcut overlay.
+Press <kbd>?</kbd> to show keyboard shortcuts.
 
 ## Views
 
@@ -30,21 +30,13 @@ Five views are available. Switch between them from the sidebar, or with the keys
 | **Week**   | A seven-day time grid                                    |
 | **Day**    | A single-day time grid                                   |
 | **Agenda** | A scrolling list of upcoming days                        |
-| **Tasks**  | Your VTODO task lists — shown when *Show tasks* is enabled and an account provides them |
+| **Tasks**  | Your VTODO task lists - shown when *Show tasks* is enabled and an account provides them |
 
 Your last-used view is remembered across sessions. You can also open a specific view from the CLI, e.g. `dcal show --view week`.
 
-## Moving around
-
-- <kbd>t</kbd> jumps back to **today**.
-- <kbd>h</kbd>/<kbd>l</kbd> (or <kbd>←</kbd>/<kbd>→</kbd>) move one **day** at a time.
-- <kbd>[</kbd>/<kbd>]</kbd> (or <kbd>PgUp</kbd>/<kbd>PgDn</kbd>) move by one **period** — a day, week, or month depending on the current view.
-- <kbd>&#123;</kbd>/<kbd>&#125;</kbd> jump a full **year** back or forward.
-- <kbd>g</kbd> opens the **Go to date** dialog for larger jumps.
-
 ### Go to date
 
-Press <kbd>g</kbd> to open a compact go-to dialog for jumping across long distances in one step. You can either:
+Press <kbd>g</kbd> to jump to a date:
 
 - **Type a date** and press <kbd>Enter</kbd>. Several formats are understood, including `2026-07-13` (ISO), `2026/07/13`, `2026.07.13`, `2026-07` (first of the month), and `2026` (start of the year). Many written forms such as `Jul 13 2026` also work. As you type a recognized date, the picker previews it.
 - **Use the mini picker.** The single chevrons step by month and the double chevrons step by year; click a day to jump straight to it.

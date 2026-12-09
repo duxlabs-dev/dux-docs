@@ -16,7 +16,7 @@ import Hero from '@site/src/components/Hero';
   hideTitle={true}
 />
 
-The **Dux Installer** (`duxinstall`) sets up the full [Dux Modular Shell](./dms/overview.mdx) desktop experience - wallpapers, auto-theming, notifications, lock screen and everything else you'd expect from a modern desktop. It installs packages and configures user-level settings for your compositor and terminal. If you already have niri or Hyprland set up, the installer can work around your existing config (and always backs things up before making changes).
+The **Dux Installer** (`duxinstall`) installs [Dux Modular Shell](./dms/overview.mdx), its dependencies, and your chosen compositor and terminal. It can keep existing configs and backs up files before replacing them.
 
 ## Quickstart
 
@@ -32,13 +32,13 @@ The installer is interactive and guides you through setup for your distribution.
 
 ## Headless Install
 
-Pass `--compositor`, `--term`, and `--yes` to run the installer unattended — no TUI, no prompts. Useful for scripting or provisioning a fresh system.
+Pass `--compositor`, `--term`, and `--yes` to run without prompts.
 
 ```bash
 sudo -v && curl -fsSL https://install.duxlabs.dev | sh -s -- -c niri -t ghostty -y
 ```
 
-Headless mode needs cached credentials or a passwordless rule for your privilege escalation tool (sudo, doas, or run0) — otherwise it errors out before doing anything. With sudo, run `sudo -v` first.
+Headless mode needs cached credentials or a passwordless rule for your privilege escalation tool (sudo, doas, or run0) - otherwise it errors out before doing anything. With sudo, run `sudo -v` first.
 
 On an image-based host (Fedora Atomic, bootc) headless mode never installs packages. If anything is missing it prints the `rpm-ostree` commands and exits non-zero; layer them, reboot, and rerun the same command to deploy the configuration.
 
@@ -48,7 +48,7 @@ On an image-based host (Fedora Atomic, bootc) headless mode never installs packa
 |------|-------|-------------|
 | `--compositor <niri\|hyprland\|mango>` | `-c` | Compositor to install. Required for headless. |
 | `--term <ghostty\|kitty\|alacritty>` | `-t` | Terminal to install. Required for headless. |
-| `--yes` | `-y` | Required for headless — confirms installation without prompts. |
+| `--yes` | `-y` | Required for headless - confirms installation without prompts. |
 | `--privesc <sudo\|doas\|run0>` | | Privilege escalation tool. Autodetected by default. |
 | `--git` | | Install the git version of every dep that has one. |
 | `--git-deps <name,...>` | | Install the git version of specific deps (e.g. `niri,dux-qt-base`). |
@@ -62,7 +62,7 @@ On an image-based host (Fedora Atomic, bootc) headless mode never installs packa
 | `--replace-configs <name,...>` | | Replace only the listed configs: `niri`, `hyprland`, `mango`, `ghostty`, `kitty`, `alacritty`. |
 | `--replace-configs-all` | | Replace all configs. Mutually exclusive with `--replace-configs`. |
 
-By default, existing compositor and terminal configs are left alone — pass one of the `--replace-configs` flags to change that. Missing configs are always deployed. Existing files are backed up before any replacement.
+By default, existing compositor and terminal configs are left alone - pass one of the `--replace-configs` flags to change that. Missing configs are always deployed. Existing files are backed up before any replacement.
 
 Deps already installed as stable are reinstalled when `--git` or `--git-deps` selects their git variant.
 
@@ -89,15 +89,15 @@ Logs are written to `/tmp/duxinstall-<timestamp>.log`. Set `DUXINSTALL_LOG_DIR` 
 ## What Gets Installed
 
 ### Core Components
-- **[Dux Modular Shell](./dms/overview.mdx)** - The desktop shell built with quickshell & Go.
+- **[Dux Modular Shell](./dms/overview.mdx)** - The desktop shell built with Qt and Go, using [dux-qt-base](./qtbase/index.mdx).
 - **Compositor** - Your choice of [niri](https://github.com/niri-wm/niri) or [Hyprland](https://hypr.land). With Hyprland, duxinstall also installs `hyprland-guiutils` (Hyprland's dialogs and helper apps). DMS needs Hyprland 0.55 or newer; on an older Hyprland, duxinstall won't write the Lua config
 - **Terminal** - Ghostty, with Kitty and Alacritty as alternatives
 - **dms CLI** - Backend service providing dbus APIs, plugin management, and wayland protocol implementations
 
 ### Desktop Utilities
-- **quickshell** - The QML-based shell framework powering DMS
+- **dux-qt-base** - The Qt Quick runtime used by DMS
 - **matugen** - Auto-theming engine that generates color schemes from wallpapers
-- **dsearch** - Blazingly fast filesystem search.
+- **dsearch** - Indexed filesystem search.
 - **wl-clipboard** - Clipboard utilities for Wayland
 
 ### System Packages
@@ -119,7 +119,7 @@ If you're using archinstall, the `minimal` profile with `NetworkManager` for net
 
 Almost everything comes from official repos or COPR repositories (`duxlabs/dux-repo`, `duxlabs/dms`, `lionheartp/Hyprland` for Hyprland and hyprland-guiutils, `yalter/niri`).
 
-The installer is tested on Workstation Edition but should work fine on any Fedora flavor.
+The installer has been tested on Workstation Edition.
 
 ### Fedora Atomic & bootc images
 
@@ -165,7 +165,7 @@ The greeter is not packaged for AerynOS yet, so duxinstall doesn't offer it. If 
 
 ### openSUSE Tumbleweed
 
-Good package availability out of the box. niri, hyprland, hyprland-guiutils, ghostty, and most tools are in standard repos. Additional packages come from the [Dux Labs OBS repository](./repo/index.mdx#opensuse).
+niri, hyprland, hyprland-guiutils, ghostty, and most tools are in standard repos. Additional packages come from the [Dux Labs OBS repository](./repo/index.mdx#opensuse).
 
 ### Gentoo
 
@@ -183,9 +183,9 @@ Gentoo requires a **systemd** installation. OpenRC is not supported.
   - Will create or append to your existing USE flags.
 - Automatically configures package-specific USE flags in `/etc/portage/package.use/danklinux`
 - Unmasks packages as-needed with architecture keywords in `/etc/portage/package.accept_keywords/danklinux`
-- Supports both `amd64` and `arm64` architectures dynamically
+- Supports `amd64` and `arm64`
 - If not using bin packages, prepare for long compilation times
-- **Ghostty** is removed from the options, due to extremely long compilation time of its
+- Ghostty is not offered because of its long build time
 
 **Package Sources:**
 | Package | Source | Notes |
@@ -276,4 +276,4 @@ Set `DMS_PRIVESC` to pin one tool and skip the prompt everywhere:
 export DMS_PRIVESC=sudo   # or: run0
 ```
 
-Drop it in your shell profile (`.bashrc`, `.zshrc`, etc.) if you want it permanent. Optional — if only one tool is installed, it's picked automatically.
+Set it in your shell profile (`.bashrc`, `.zshrc`, etc.) to keep the choice. If only one tool is installed, it is selected automatically.

@@ -151,7 +151,7 @@ const proseOnly = (content: string) =>
 
 const config: Config = {
   title: 'Dux',
-  tagline: 'Dux Modular Shell and tools: a modern Wayland desktop suite for niri, Hyprland, mangowm, dwl, labwc, and Sway.',
+  tagline: 'Dux Modular Shell and tools for any Wayland compositor with layer-shell support.',
   favicon: 'img/favicon.ico',
 
   // Future flags, see https://docusaurus.io/docs/api/docusaurus-config#future
@@ -564,7 +564,7 @@ const config: Config = {
       darkTheme: dankPurple,
       // Prism components only. kdl/conf/pam/cron have none: they are registered by
       // src/theme/prism-include-languages.ts (conf aliases ini).
-      additionalLanguages: ['bash', 'shell-session', 'json', 'yaml', 'toml', 'ini', 'properties', 'lua', 'diff', 'rust', 'python', 'javascript', 'typescript', 'qml', 'nix'],
+      additionalLanguages: ['bash', 'shell-session', 'json', 'yaml', 'toml', 'ini', 'properties', 'lua', 'diff', 'rust', 'python', 'ruby', 'javascript', 'typescript', 'qml', 'nix'],
     },
   },
 };

@@ -15,11 +15,11 @@ import Hero from '@site/src/components/Hero';
   hideTitle={true}
 />
 
-Dux Modular Shell works with any Wayland compositor, but we provide optimized configurations for niri, Hyprland, Sway, mangowm, labwc, and Miracle WM. These configs include DMS-specific keybindings, proper layer shell rules, and recommended settings.
+DMS runs on any Wayland compositor with layer-shell support. It provides additional integration and configurations for niri, Hyprland, Sway, mangowm, labwc, and Miracle WM.
 
 ## niri Configuration
 
-niri uses the KDL configuration format. Dux Modular Shell integrates seamlessly with niri's scrollable tiling layout.
+niri uses the KDL configuration format.
 
 
 ### Key Configuration Sections
@@ -219,7 +219,7 @@ window-rule {
 ```
 
 :::tip[DMS-managed floating rule]
-DMS can manage this rule itself via **Settings → Interface style → Floating windows → Open floating** (on by default). The rule lives in a managed fragment at `~/.config/niri/dms/windowrules.kdl`; if that fragment isn't included in your config yet, a **First Time Setup** banner on the same page creates it and adds the include when you click **Setup**. DMS floating windows use app ID `dev.duxlabs.shell` — remove any hand-written rules targeting the old `org.quickshell` ID.
+DMS can manage this rule itself via **Settings → Interface style → Floating windows → Open floating** (on by default). The rule lives in a managed fragment at `~/.config/niri/dms/windowrules.kdl`; if that fragment isn't included in your config yet, a **First Time Setup** banner on the same page creates it and adds the include when you click **Setup**. DMS floating windows use app ID `dev.duxlabs.shell` - remove any hand-written rules targeting the old `org.quickshell` ID.
 :::
 
 Rules you edit in **Settings → Window rules** are checked with `niri validate` before `dms/windowrules.kdl` is replaced, so a rule niri rejects leaves the old file in place.
@@ -714,18 +714,7 @@ If your config doesn't include the file yet, the page shows a **First Time Setup
 
 ### Key Configuration Sections
 
-:::info[Coming Soon]
-
-Detailed Sway configuration sections are coming soon. Sway configuration will include:
-- Startup commands
-- Environment variables
-- DMS keybindings
-- Layer rules
-- Window rules
-
-For now, refer to the [Example for Sway](#example-for-sway) in the "Other Compositors" section below for basic setup.
-
-:::
+See [Example for Sway](#example-for-sway) for startup and keybinds.
 
 #### Startup
 
@@ -745,23 +734,12 @@ For the full list of available IPC commands see [IPC](./keybinds-ipc.mdx). Basic
 
 ### Key Configuration Sections
 
-:::info[Coming Soon]
-
-Detailed labwc configuration sections are coming soon. labwc configuration will include:
-- Startup commands
-- Environment variables
-- DMS keybindings
-- Layer rules
-- Window rules
-
-For now, refer to the [labwc documentation](https://labwc.github.io/manual.html) for basic setup.
-
-:::
+See the [labwc manual](https://labwc.github.io/manual.html) for configuration.
 
 
 #### DMS Keybindings
 
-For the full list of available IPC commands see [IPC](./keybinds-ipc.mdx). labwc keybinding configuration coming soon.
+For the full list of available IPC commands see [IPC](./keybinds-ipc.mdx).
 
 ## Miracle WM Configuration
 
@@ -769,33 +747,23 @@ For the full list of available IPC commands see [IPC](./keybinds-ipc.mdx). labwc
 
 ### Key Configuration Sections
 
-:::info[Coming Soon]
-
-Detailed Miracle WM configuration sections are coming soon. Miracle WM configuration will include:
-- Startup commands
-- Environment variables
-- DMS keybindings
-- Window rules
-
-:::
-
 #### Startup
 
 For systemd autostart setup (recommended if you have multiple desktop environments), see the [Installation guide](./installation.mdx#miracle-wm). Otherwise, add DMS directly to your Miracle WM config.
 
 #### DMS Keybindings
 
-For the full list of available IPC commands see [IPC](./keybinds-ipc.mdx). Miracle WM keybinding configuration coming soon.
+For the full list of available IPC commands see [IPC](./keybinds-ipc.mdx).
 
 ## Other Compositors
 
-Dux Modular Shell works with any Wayland compositor that supports:
-- Layer shell protocol (for panels and overlays)
-- Session lock protocol (for lock screen)
-- ext-workspace-v1 protocol (for workspace management)
-- wlr-output-management-unstable-v1 protocol (for interface scaling + output management)
+Layer-shell support is the base requirement for DMS panels and overlays. Additional protocols enable other features:
 
-**Note:** Some compositor-specific features will be unavailable, such as workspace switching.
+- Session lock protocol: lock screen
+- ext-workspace-v1: workspace management
+- wlr-output-management-unstable-v1: interface scaling and output management
+
+Feature availability depends on the compositor's protocols and DMS integration.
 
 ### Basic Integration
 

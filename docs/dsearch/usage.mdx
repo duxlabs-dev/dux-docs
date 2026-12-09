@@ -1,6 +1,6 @@
 ---
 title: Usage
-description: Launch and search applications with Dux Search
+description: Search files and manage the Dux Search index
 sidebar_position: 4
 ---
 
@@ -24,8 +24,6 @@ import Hero from '@site/src/components/Hero';
 The HTTP API is off by default. Enable it with `dsearch serve --http` or `http_enabled = true` in the [configuration](./configuration.mdx#http_enabled). It has no authentication and loopback is shared by every local account, so leave it off unless you need it.
 
 Once enabled, the `dsearch` API provides a documentation endpoint with a full OpenAPI 3.1 specification available at `http://localhost:43654/docs`.
-
-It's guaranteed to be up to date, so it's the best way to reference API usage.
 
 ## CLI Commands
 
@@ -364,25 +362,6 @@ Check the version:
 ```bash
 dsearch version
 ```
-
-## Performance Tips
-
-**Faster searches:**
-- Use `--field filename` to skip content matching
-- Add `--ext` filters to narrow results
-- Keep `--limit` reasonable for large result sets
-- Use `--folder` to restrict search scope to specific directories
-- Combine EXIF filters to narrow photo searches efficiently
-
-**Efficient indexing:**
-- Use `index sync` instead of `generate` for updates
-- Configure `exclude_dirs` to skip unnecessary directories
-- Adjust `worker_count` in config based on CPU cores
-
-**Photo searches:**
-- Use `--folder` to limit searches to photo directories
-- Combine `--ext .jpg` with EXIF filters for better performance
-- Use `--sort exif_date` for chronological photo browsing
 
 ## Troubleshooting
 

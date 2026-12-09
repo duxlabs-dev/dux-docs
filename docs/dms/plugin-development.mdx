@@ -16,7 +16,7 @@ import Hero from '@site/src/components/Hero';
   hideTitle={true}
 />
 
-Build and ship plugins for Dux Modular Shell. This guide covers the actual patterns and components you'll use, with real working examples from the plugin library.
+DMS plugins use a `plugin.json` manifest and QML components.
 
 ## Development Environment
 
@@ -77,10 +77,6 @@ List all plugins and their status:
 ```bash
 dms ipc call plugins list
 ```
-
-:::tip
-Use [Run on Save](https://marketplace.visualstudio.com/items?itemName=emeraldwalk.RunOnSave) to auto-reload your plugin during development. The reload command uses the plugin `id` from your `plugin.json`.
-:::
 
 :::warning[New files in an update]
 Reloading picks up changes to files the shell has already loaded. A QML or JS file that is new in a directory the running shell has already loaded from fails with `File name case mismatch` until `dms restart`, because Qt keeps each directory's file list for the life of the shell. Users update plugins without restarting, so put files that a release adds in a new subdirectory, or say in the release notes that the update needs `dms restart`.
@@ -182,8 +178,6 @@ PluginSettings {
 3. Toggle your plugin on
 4. Add to bar widget list
 5. Restart shell: `dms restart`
-
-You now have a working plugin.
 
 ## Widget Plugins
 
@@ -751,7 +745,7 @@ Desktop widgets support:
 
 ### Keyboard Focus
 
-By default, desktop widgets do not receive keyboard focus — keystrokes go to the focused application underneath. Opt in by setting `acceptsKeyboardFocus: true` on your component:
+By default, desktop widgets do not receive keyboard focus - keystrokes go to the focused application underneath. Opt in by setting `acceptsKeyboardFocus: true` on your component:
 
 ```qml
 DesktopPluginComponent {
@@ -1099,15 +1093,6 @@ PluginSettings {
     }
 }
 ```
-
-### Desktop Plugin Best Practices
-
-1. **Use Theme singleton** - Never hardcode colors, spacing, or font sizes
-2. **Set appropriate minWidth/minHeight** - Prevent unusable widget sizes
-3. **Handle null data** - Use `??` operator for all `pluginData` access
-4. **Optimize Canvas redraws** - Use `renderStrategy: Canvas.Cooperative`
-5. **Responsive layouts** - Adapt to widget dimensions dynamically
-6. **Transparency** - Provide opacity controls so wallpaper shows through
 
 ## Launcher Plugins
 
@@ -1744,7 +1729,7 @@ DashTabComponent {
 }
 ```
 
-What's going on:
+In this example:
 
 - The display `Timer` only runs while `live` is true (tab current and dash visible) and the stopwatch is running. Time comes from stored timestamps, so the stopwatch keeps counting while the dash is closed.
 - Runtime data goes through the [state API](#plugin-state), not settings. No permissions needed.
@@ -1953,7 +1938,7 @@ DashCardComponent {
 }
 ```
 
-What's going on:
+In this example:
 
 - The grid is 6 columns by default (users pick 3 to 8) with 96 px rows. `card.w`/`card.h` set the default size, `minW`..`maxH` the range users can resize within. Widths are clamped to the column count.
 - The card has to look right at every size in its range. `wide` and `tall` compare the card's pixel size to `DashMetrics.gridRowUnit`.
@@ -2185,7 +2170,7 @@ For tiles inside a tab, use `Card` from `qs.Modules.DDash.Overview`. It has the 
 
 ### Widgets Inside a Tab
 
-Give your tab a `DashWidgetGrid` and assign it to `widgetGrid` to get the dash Edit, Add widget, Reset and Clear All actions for free:
+Give your tab a `DashWidgetGrid` and assign it to `widgetGrid` to enable the dash Edit, Add widget, Reset and Clear All actions:
 
 ```qml showLineNumbers
 import qs.Modules.DDash
@@ -2326,14 +2311,6 @@ PluginComponent {
     pillClickAction: (x, y, width, section, screen) => popoutService?.toggleDankDash("plugin_" + pluginId, x, y, width, section, screen)
 }
 ```
-
-### Dash Plugin Best Practices
-
-1. **Gate on `live`** - The dash content stays loaded after the popout closes. Timers, animations, `SystemClock` and service refs should all stop when `live` is false
-2. **Lay out for every size** - Test your card at `minW`x`minH` and `maxW`x`maxH`
-3. **Use the card colors** - Raw `Theme.primary` breaks tinted cards
-4. **Keep state out of settings** - Use the state API for runtime data, `setData` for things users configure
-5. **Use `Card` for tiles in a tab** - It matches the overview look and follows the user's surface settings
 
 ## Lyrics Providers
 
@@ -2900,7 +2877,7 @@ Interceptors only see notifications that none of the user's notification rules m
 
 ## Composite Plugins
 
-A single plugin can provide **multiple surfaces at once** — for example a background daemon, a bar widget, and a desktop widget. Each surface has a different lifecycle (the daemon is instantiated once; bar and desktop widgets are instantiated per bar/placement, per screen), so each one is its own QML file.
+A single plugin can provide **multiple surfaces at once** - for example a background daemon, a bar widget, and a desktop widget. Each surface has a different lifecycle (the daemon is instantiated once; bar and desktop widgets are instantiated per bar/placement, per screen), so each one is its own QML file.
 
 ### Manifest
 
@@ -2940,15 +2917,15 @@ Provide any subset of the surface keys below. A daemon plus a bar widget is just
 | `dash` | `DashTabComponent` | while the tab is current (DMS 2.0+) |
 | `dashCard` | `DashCardComponent` | with the overview grid (DMS 2.0+) |
 
-Each surface is written exactly as it would be for a standalone plugin of that type — see the [Widget](#widget-plugins), [Daemon](#daemon-plugins), [Desktop](#desktop-plugins), and [Launcher](#launcher-plugins) sections above. They're simply bundled into one plugin directory and listed under `components`.
+Each surface is written exactly as it would be for a standalone plugin of that type - see the [Widget](#widget-plugins), [Daemon](#daemon-plugins), [Desktop](#desktop-plugins), and [Launcher](#launcher-plugins) sections above. They're bundled into one plugin directory and listed under `components`.
 
 ### Sharing state between surfaces
 
 Each surface is a separate object, so they can't read each other's properties directly. Share runtime state through:
 
-- **Global variables** — `PluginService.getGlobalVar(pluginId, name, default)` / `setGlobalVar(...)`. Reactive, in-process, and namespaced per plugin. Use `PluginGlobalVar` inside widgets for a reactive binding.
-- **The daemon instance** — register `IpcHandler`s there and have the other surfaces read the resulting state via global variables.
-- **Settings** — `savePluginData` / `loadPluginData`. All surfaces of a plugin share one settings namespace, so a single `settings` component configures every surface.
+- **Global variables** - `PluginService.getGlobalVar(pluginId, name, default)` / `setGlobalVar(...)`. Reactive, in-process, and namespaced per plugin. Use `PluginGlobalVar` inside widgets for a reactive binding.
+- **The daemon instance** - register `IpcHandler`s there and have the other surfaces read the resulting state via global variables.
+- **Settings** - `savePluginData` / `loadPluginData`. All surfaces of a plugin share one settings namespace, so a single `settings` component configures every surface.
 
 ### Enabling
 
@@ -2956,13 +2933,13 @@ Composite plugins respect the enable toggle in Settings → Plugins; they are **
 
 :::note[Requires DMS 1.5.0]
 
-The `components` map is only understood by DMS 1.5.0 and later — declare `"requires_dms": ">=1.5.0"`. The legacy single `type` + `component` form continues to work unchanged on every version.
+The `components` map is only understood by DMS 1.5.0 and later - declare `"requires_dms": ">=1.5.0"`. The legacy single `type` + `component` form continues to work unchanged on every version.
 
 :::
 
 ## Dependency Checks
 
-A plugin can optionally gate activation behind a dependency check, so it refuses to load (and tells the user why) when something it needs is missing. The check runs **before** the plugin loads — both when the user enables it and when it auto-loads at startup.
+A plugin can optionally gate activation behind a dependency check, so it refuses to load (and tells the user why) when something it needs is missing. The check runs **before** the plugin loads - both when the user enables it and when it auto-loads at startup.
 
 Point the manifest's `startupCheck` field at a small component, and list the tools you depend on in `dependencies`:
 
@@ -2977,7 +2954,7 @@ Point the manifest's `startupCheck` field at a small component, and list the too
 }
 ```
 
-The check component must be **non-visual** — use a `QtObject` so nothing is created in the graphics scene. It exposes a `check` function. Call `done(null)` to allow activation, or `done(error)` to block it:
+The check component must be **non-visual** - use a `QtObject` so nothing is created in the graphics scene. It exposes a `check` function. Call `done(null)` to allow activation, or `done(error)` to block it:
 
 ```qml title="StartupCheck.qml"
 // StartupCheck.qml
@@ -3002,10 +2979,10 @@ QtObject {
 
 The error passed to `done` can be:
 
-- a **string** — shown as the toast title, or
-- an **object** `{ title, details }` — where `details` is long-form text rendered as an expandable section of the toast. Use this for multi-line install instructions. Any `http(s)` URL in `details` becomes a clickable link that opens in the browser.
+- a **string** - shown as the toast title, or
+- an **object** `{ title, details }` - where `details` is long-form text rendered as an expandable section of the toast. Use this for multi-line install instructions. Any `http(s)` URL in `details` becomes a clickable link that opens in the browser.
 
-A **synchronous** variant is supported for in-process checks — declare `check()` with no argument and return the result directly:
+A **synchronous** variant is supported for in-process checks - declare `check()` with no argument and return the result directly:
 
 ```qml
 QtObject {
@@ -3016,7 +2993,7 @@ QtObject {
 ```
 
 :::note[Sync vs async checks]
-Async vs sync is chosen by **arity**: if you declare `check(done)` (one argument) it is treated as async and you must call `done(...)`; if you declare `check()` (no arguments) its return value is used directly. Don't mix the two — a one-argument `check` that returns instead of calling `done` will hang activation.
+Async vs sync is chosen by **arity**: if you declare `check(done)` (one argument) it is treated as async and you must call `done(...)`; if you declare `check()` (no arguments) its return value is used directly. Don't mix the two - a one-argument `check` that returns instead of calling `done` will hang activation.
 :::
 
 When the check fails the enable toggle reverts and the error is shown as a toast. Plugins without a `startupCheck` are unaffected. The last error per plugin is available at `PluginService.pluginLoadErrors[pluginId]`. See **ExampleStartupCheck** in the `PLUGINS/` directory for a complete plugin.
@@ -3116,7 +3093,7 @@ property string theme: pluginData.theme || "dark"
 
 ## Plugin State
 
-Settings are great for user preferences, but sometimes you need to persist runtime data — command history, recent items, counters, cached results. That's what the state API is for.
+Use settings for user preferences and the state API for runtime data such as history, counters, and cached results.
 
 State is stored per-plugin at `~/.local/state/dms/plugins/{pluginId}_state.json`, completely separate from the shared `plugin_settings.json`. No permissions required.
 
@@ -3193,11 +3170,11 @@ PluginSettings {
 
 ### How It Works Under the Hood
 
-- **Reads are synchronous** — `loadPluginState()` returns the value immediately (backed by `FileView` with `blockLoading`)
-- **Writes are debounced** — rapid `savePluginState()` calls batch into a single disk write (150ms)
-- **Writes are atomic** — uses `FileView` with `atomicWrites` to prevent corruption
-- **Cleanup** — `FileView` instances are destroyed when a plugin is unloaded
-- **No permissions needed** — state operates on its own file, independent of `settings_write`
+- **Reads are synchronous** - `loadPluginState()` returns the value immediately (backed by `FileView` with `blockLoading`)
+- **Writes are debounced** - rapid `savePluginState()` calls batch into a single disk write (150ms)
+- **Writes are atomic** - uses `FileView` with `atomicWrites` to prevent corruption
+- **Cleanup** - `FileView` instances are destroyed when a plugin is unloaded
+- **No permissions needed** - state operates on its own file, independent of `settings_write`
 
 See `PLUGINS/QuickNotesExample/` in the DMS repo for a complete launcher plugin using the state API.
 
@@ -3281,12 +3258,12 @@ PluginComponent {
 Proc.runCommand(id, command, callback, debounceMs, timeoutMs, owner)
 ```
 
-- `id` — a fixed string (use `"pluginId.purpose"`) coalesces rapid calls into one run and reuses one debounce timer. Pass `null` for a one-shot with no coalescing.
-- `command` — argv array, e.g. `["sh", "-c", "cat /proc/loadavg"]`.
-- `callback(stdout, exitCode)` — invoked after the process exits.
-- `debounceMs` — wait before launching; another call within the window replaces the pending command. Default 50.
-- `timeoutMs` — kill the process after this long (exit code 124). Default 10000, `Proc.noTimeout` disables.
-- `owner` — pass your component root. If the owner is destroyed while a run is pending, the command is not launched and the callback is never invoked — without it, a pending command still fires after your instance is gone (a reload or monitor disconnect mid-poll).
+- `id` - a fixed string (use `"pluginId.purpose"`) coalesces rapid calls into one run and reuses one debounce timer. Pass `null` for a one-shot with no coalescing.
+- `command` - argv array, e.g. `["sh", "-c", "cat /proc/loadavg"]`.
+- `callback(stdout, exitCode)` - invoked after the process exits.
+- `debounceMs` - wait before launching; another call within the window replaces the pending command. Default 50.
+- `timeoutMs` - kill the process after this long (exit code 124). Default 10000, `Proc.noTimeout` disables.
+- `owner` - pass your component root. If the owner is destroyed while a run is pending, the command is not launched and the callback is never invoked - without it, a pending command still fires after your instance is gone (a reload or monitor disconnect mid-poll).
 
 ```qml
 PluginComponent {
@@ -3305,7 +3282,7 @@ PluginComponent {
 }
 ```
 
-`Proc.release(id)` drops a fixed id's pending work and its timer explicitly — call it from `Component.onDestruction` if you don't pass `owner`. Both `owner` and `release` require DMS 1.6+; on older versions guard your callback with `if (!root) return` instead.
+`Proc.release(id)` drops a fixed id's pending work and its timer explicitly - call it from `Component.onDestruction` if you don't pass `owner`. Both `owner` and `release` require DMS 1.6+; on older versions guard your callback with `if (!root) return` instead.
 
 ### Lyrics
 
@@ -3471,7 +3448,7 @@ Lookups only use the lyrics providers the user enabled in Settings. With none en
 
 ## Translations
 
-Plugins ship their own translations. Drop a `translations/` directory next to `plugin.json`, wrap your strings in `I18n.trFor()`, done — nothing needs to change in the DMS repo, and users get your translations just by installing the plugin.
+Put a `translations/` directory beside `plugin.json` and wrap user-facing strings in `I18n.trFor()`.
 
 ```text
 MyPlugin/
@@ -3503,14 +3480,14 @@ Placeholders work the same as anywhere else in DMS:
 ToastService.showInfo(I18n.trFor("myPlugin", "Copied %1 to clipboard").arg(item))
 ```
 
-Lookup order is: your plugin's translation file → the global DMS catalog → the English term itself. Strings DMS already translates ("Settings", "Close", etc.) resolve from the global catalog for free, and anything untranslated renders as your English text instead of breaking.
+Lookup order is: your plugin's translation file → the global DMS catalog → the English term itself. Strings such as "Settings" and "Close" can resolve from the global catalog. Untranslated strings display their English text.
 
 Two rules:
 
-- The plugin id must be a **literal string** that exactly matches `id` in your `plugin.json`. The string extraction tooling for central translation reads call sites — a variable there means your strings never get extracted.
+- The plugin id must be a **literal string** that exactly matches `id` in your `plugin.json`. The string extraction tooling for central translation reads call sites - a variable there means your strings never get extracted.
 - `I18n.trFor` doesn't exist on DMS versions without plugin translation support, and calling a missing function in QML is a TypeError, not a silent no-op. Bump `requires_dms` when you adopt it.
 
-Plain `I18n.tr()` still works inside plugins, but it only checks the global catalog — it will never see your `translations/` files.
+Plain `I18n.tr()` still works inside plugins, but it only checks the global catalog - it will never see your `translations/` files.
 
 ### Translation Files
 
@@ -3527,34 +3504,27 @@ One JSON file per locale. Top-level keys are context buckets; unless you have a 
 }
 ```
 
-There is no `en.json` — the strings in your QML are the English source. Translate what you want, skip what you don't; missing terms fall through the lookup order above.
+There is no `en.json` - the strings in your QML are the English source. Translate what you want, skip what you don't; missing terms fall through the lookup order above.
 
 ### File Naming and Locale Resolution
 
 Use the same file names DMS ships in its own catalog: `ar`, `de`, `eo`, `es`, `fa`, `fr`, `he`, `hu`, `it`, `ja`, `ko`, `nl`, `pl`, `pt` (Brazilian), `ru`, `sv`, `tr`, `uk`, `vi`, `zh_CN`, `zh_TW`.
 
-You're not limited to that list — resolution is driven by the user's locale, not by what DMS core translates. Ship a `cs.json` and Czech users get it even though DMS itself has no Czech catalog yet.
+You're not limited to that list - resolution is driven by the user's locale, not by what DMS core translates. Ship a `cs.json` and Czech users get it even though DMS itself has no Czech catalog yet.
 
 For a user on `zh_CN`, DMS tries `zh_CN.json`, then `zh-CN.json`, then `zh.json`, and uses the first one that exists. No match means your English strings render as-is.
 
 ### Testing Translations
 
 1. Reload after editing a file: `dms ipc call plugins reload myPlugin`
-2. Switch languages under Settings → Locale — plugin strings retranslate live along with the rest of the shell
+2. Switch languages under Settings → Locale - plugin strings retranslate live along with the rest of the shell
 3. Broken JSON logs a `bad plugin translations` warning in shell output and falls back to English
 
-`ExampleEmojiPlugin` in the DMS repo's `PLUGINS/` directory is a complete working example — `trFor` calls in the widget and settings, plus `es.json` and `fr.json`.
+`ExampleEmojiPlugin` in the DMS repo's `PLUGINS/` directory is a complete working example - `trFor` calls in the widget and settings, plus `es.json` and `fr.json`.
 
 ### Central Translation via POEditor
 
-DMS itself is translated by community translators through a POEditor project covering 21 languages. Plugins in the [registry](https://github.com/duxlabs-dev/dux-plugin-registry) can apply to have their strings translated there too:
-
-1. Make sure every user-facing string goes through `I18n.trFor("<your plugin id>", ...)` with the id as a literal
-2. Open a PR to the registry setting `"i18n": true` in your plugin's JSON, with a short note on what the plugin does and roughly how many strings it has
-3. On approval your English strings are uploaded to POEditor, tagged with your plugin id
-4. As translators complete languages, PRs land in your repo adding `translations/<locale>.json` files — merge them and the translations ship with your next plugin update
-
-Keep your English strings stable once they're in POEditor. Renaming a term is a delete-plus-add: the old term's translations are discarded.
+Registry plugins can [apply for central translation](../contributing-registry.mdx#plugin-translations). Keep English strings stable once they are in POEditor; renaming a term discards its existing translations.
 
 ## Testing
 
@@ -3578,8 +3548,6 @@ dms ipc call plugins status myPlugin
 # List all plugins and their state
 dms ipc call plugins list
 ```
-
-This is way faster than `dms restart` when you're iterating on your code.
 
 ## Publishing
 
@@ -3613,5 +3581,3 @@ Check the `PLUGINS/` directory in the DMS repo for example plugins:
 
 - **DesktopClockWidget** - Digital/analog clock with date display and style options
 - **SystemMonitorWidget** - CPU, memory, network, disk, GPU tiles with real-time graphs
-
-Clone them and experiment.

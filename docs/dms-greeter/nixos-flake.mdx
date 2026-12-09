@@ -16,7 +16,7 @@ import Hero from '@site/src/components/Hero';
   hideTitle={true}
 />
 
-Dux Greeter can be installed on NixOS using the NixOS module. This guide covers the flake-based installation method.
+Install Dux Greeter with the flake's NixOS module.
 
 :::info[Native NixOS module]
 For a system-wide install on NixOS 26.11, use the [module included in nixpkgs](./nixos.mdx). The upstream flake uses the options documented below.
@@ -67,12 +67,6 @@ programs.dms-greeter = {
   compositor.name = "niri";  # Or "hyprland" or "sway"
 };
 ```
-
-:::info[Configure in NixOS, not home-manager]
-
-Unlike Dux Modular Shell which can be installed via either the NixOS module or home-manager module, Dux Greeter must be configured in your NixOS system configuration (not in home-manager).
-
-:::
 
 :::note[Compositors come from NixOS config]
 
@@ -135,7 +129,7 @@ Keep `inputs.nixpkgs.follows` on the flake input. A build against a different ni
 
 ## Rebuilding
 
-After making configuration changes, don't forget to rebuild your configuration:
+Rebuild to apply the changes:
 
 ```bash
 sudo nixos-rebuild switch

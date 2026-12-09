@@ -1,0 +1,96 @@
+---
+title: Installation
+description: Install the dux-qt-base library and its development files, or build it from source
+sidebar_position: 2
+---
+
+import Hero from '@site/src/components/Hero';
+
+<Hero hideTitle={true} />
+
+# Dux Qt Base Installation
+
+Every Dux app depends on dux-qt-base, so installing one of them installs the library. Install it by hand when you want to run your own QML on it.
+
+## Packages
+
+Add the [Dux repository](../repo/index.mdx) for your distribution first, then install the package from this table.
+
+| Distribution | Library | Development files |
+| --- | --- | --- |
+| Arch Linux (AUR) | `dux-qt-base` or `dux-qt-base-bin` | in the same package |
+| Fedora | `dux-qt-base` | `dux-qt-base-devel` |
+| openSUSE | `libdux-qt-base0` | `dux-qt-base-devel` |
+| Debian and Ubuntu | `libdux-qt-base0` | `libdux-qt-base-dev` |
+| Void Linux | `dux-qt-base` | `dux-qt-base-devel` |
+
+A `-git` build that follows `master` exists on most of them. The [repository page](../repo/index.mdx#core-framework) lists those names.
+
+The library alone is enough for a wrapper in a scripting language. The development files are the C header, the `libdux-qt-base.so` link and `dux-qt-base.pc`. You need them to compile a wrapper in C, C++, Go with cgo, or Rust.
+
+```bash
+pkg-config --modversion dux-qt-base
+```
+
+## What gets installed
+
+| Path | What it is |
+| --- | --- |
+| `<libdir>/libdux-qt-base.so.0` | The runtime, with a versioned file behind it |
+| `<libdir>/libdux-qt-base.so` | Link for the linker, in the development package |
+| `<libdir>/pkgconfig/dux-qt-base.pc` | pkg-config file, in the development package |
+| `<prefix>/include/dux-qt-base/dux_qt_base.h` | The C header, in the development package |
+| `<datadir>/dux-qt-base/qml/` | Type information for `qmllint` and `qmlls` |
+
+The files under `qml/` are never loaded at runtime. They let an editor and a linter understand the `Quickshell` imports without upstream Quickshell installed. The pkg-config variable `qmldir` points at them:
+
+```bash
+pkg-config --variable=qmldir dux-qt-base
+```
+
+## Qt updates
+
+dux-qt-base uses private Qt APIs. It has to be rebuilt against each Qt release, or it crashes from an ABI mismatch. The Dux repositories rebuild it for you. If you build it yourself, rebuild it after every Qt update.
+
+Your wrapper does not need a rebuild. It only calls the C entry point.
+
+## Build from source
+
+Qt 6.8 or newer is required.
+
+```bash
+git clone https://github.com/duxlabs-dev/dux-qt-base.git
+cd dux-qt-base
+cmake -GNinja -B build \
+  -DCMAKE_BUILD_TYPE=RelWithDebInfo \
+  -DCMAKE_INSTALL_PREFIX=/usr \
+  -DCMAKE_INSTALL_LIBDIR=lib \
+  -DDISTRIBUTOR="your name"
+cmake --build build
+sudo cmake --install build
+```
+
+Base dependencies, with names that vary by distribution:
+
+- `cmake`, `ninja` and `pkg-config` to build
+- `qt6base`, `qt6declarative` and `qt6wayland`, with their private headers
+- `qtshadertools` and `spirv-tools` to build
+- `cli11`, header only
+- `libdrm` and `libxkbcommon`
+
+`qt6svg` is recommended at runtime. Without it SVG images and icons do not load.
+
+Every feature is on by default, and some bring their own dependencies. Turn off the ones you do not supply, or the build fails:
+
+| Feature | Flag to turn it off | Needs |
+| --- | --- | --- |
+| Wayland | `-DWAYLAND=OFF` | `wayland`, `wayland-scanner`, `wayland-protocols` 1.41 or newer |
+| Screencopy | `-DSCREENCOPY=OFF` | `libgbm`, `egl`, `vulkan-headers` |
+| Render control | `-DWAYLAND_RENDER_CONTROL=OFF` | `libgbm`, `vulkan-headers` |
+| X11 | `-DX11=OFF` | `libxcb` |
+| PipeWire | `-DSERVICE_PIPEWIRE=OFF` | `libpipewire` |
+| PAM | `-DSERVICE_PAM=OFF` | `pam` |
+| Polkit | `-DSERVICE_POLKIT=OFF` | `polkit`, `glib` |
+| Tray, MPRIS, UPower, notifications, Bluetooth, network | one flag each | `qt6dbus` |
+
+[BUILD.md](https://github.com/duxlabs-dev/dux-qt-base/blob/master/BUILD.md) in the repository has every flag and the notes for packagers.

@@ -15,7 +15,7 @@ import Hero from '@site/src/components/Hero';
   hideTitle={true}
 />
 
-The `dms qr` command generates QR codes from text, stdin, or saved WiFi networks. Codes render directly in the terminal, export as PNG files, or copy straight to the clipboard — making it useful both interactively and from scripts or plugins.
+`dms qr` generates QR codes from text, stdin, or saved WiFi networks. Output can go to the terminal, a PNG file, or the clipboard.
 
 ## Quick Start
 
@@ -99,7 +99,7 @@ A logo larger than 1/N of the final image is skipped by the renderer. If your lo
 :::
 
 :::note
-Circle modules are an aesthetic choice — modern phone scanners read them fine, but some older decoders only handle square modules.
+Circle modules are an aesthetic choice - modern phone scanners read them fine, but some older decoders only handle square modules.
 :::
 
 ### Terminal
@@ -133,7 +133,7 @@ dms qr wifi CoffeeShop --security nopass
 | `--security` | | Security type: `WPA` (default), `WEP`, `nopass` |
 | `--hidden` | | Mark the network as hidden |
 
-Without `--password`, the saved credentials are fetched from the running DMS shell — the same mechanism the network panel uses. This also works for the DMS hotspot while it runs. Special characters in SSIDs and passwords are escaped automatically.
+Without `--password`, the saved credentials are fetched from the running DMS shell - the same mechanism the network panel uses. This also works for the DMS hotspot while it runs. Special characters in SSIDs and passwords are escaped automatically.
 
 All output and styling flags work here too:
 

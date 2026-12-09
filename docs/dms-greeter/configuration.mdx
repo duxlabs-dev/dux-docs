@@ -50,7 +50,7 @@ Custom compositor configurations allow you to configure displays (resolution, re
   EOF
   ```
 
-2. Update the command in `/etc/greetd/config.toml to use this configuration
+2. Update the command in `/etc/greetd/config.toml` to use this configuration:
   ```toml title="/etc/greetd/config.toml"
   #...existing configuration
   command = "dms-greeter --command niri -C /etc/greetd/niri.kdl"
@@ -76,7 +76,7 @@ Hyprland 0.55 or newer is required, and the `-C` config must be Lua. A hyprlang 
   EOF
   ```
 
-2. Update the command in `/etc/greetd/config.toml to use this configuration
+2. Update the command in `/etc/greetd/config.toml` to use this configuration:
   ```toml title="/etc/greetd/config.toml"
   #...existing configuration
   command = "dms-greeter --command hyprland -C /etc/greetd/hypr.lua"
@@ -96,7 +96,7 @@ Hyprland 0.55 or newer is required, and the `-C` config must be Lua. A hyprlang 
   EOF
   ```
 
-2. Update the command in `/etc/greetd/config.toml to use this configuration
+2. Update the command in `/etc/greetd/config.toml` to use this configuration:
   ```toml title="/etc/greetd/config.toml"
   #...existing configuration
   command = "dms-greeter --command sway -C /etc/greetd/sway"
@@ -114,7 +114,7 @@ Hyprland 0.55 or newer is required, and the `-C` config must be Lua. A hyprlang 
   EOF
   ```
 
-2. Update the command in `/etc/greetd/config.toml to use this configuration
+2. Update the command in `/etc/greetd/config.toml` to use this configuration:
   ```toml title="/etc/greetd/config.toml"
   #...existing configuration
   command = "dms-greeter --command mango -C /etc/greetd/mango.conf"
@@ -132,7 +132,7 @@ Hyprland 0.55 or newer is required, and the `-C` config must be Lua. A hyprlang 
   EOF
   ```
 
-2. Update the command in `/etc/greetd/config.toml to use this configuration
+2. Update the command in `/etc/greetd/config.toml` to use this configuration:
   ```toml title="/etc/greetd/config.toml"
   #...existing configuration
   command = "dms-greeter --command miracle-wm -C /etc/greetd/miracle-wm.yaml"
@@ -143,11 +143,11 @@ Hyprland 0.55 or newer is required, and the `-C` config must be Lua. A hyprlang 
 
 ## Syncing with DMS
 
-You can automatically sync the system greeter with the logged in user's wallpaper, themes, fonts, etc.
+Sync the greeter with your DMS wallpaper, theme, and fonts.
 
 ### Automatic Sync
 
-You can use `dms-greeter sync` to automatically set up theme syncing. This command is available anywhere the `dux-greeter` package is installed.
+Run `dms-greeter sync` to set up theme syncing.
 
 :::note[NixOS: manual sync]
 
@@ -159,7 +159,7 @@ You can use `dms-greeter sync` to automatically set up theme syncing. This comma
 dms-greeter sync
 ```
 
-This will:
+The installer will:
 - Add your user to the `greeter` group (if needed)
 - Set up ACL permissions on parent directories for greeter access
 - Configure group permissions on DMS config directories
@@ -307,101 +307,7 @@ You will have to logout or reboot for group change to take effect.
 
 ## Login authentication
 
-:::tip[Authentication guides]
-
-For the complete setup and policy-owner guide, see
-[Dux Greeter authentication](./authentication.mdx). Lock-screen factors are
-configured separately in
-[Lock Screen authentication](../dms/lock-screen-authentication.mdx).
-
-:::
-
-Dux Greeter can use fingerprint readers and security keys through the system
-PAM stack. Enable the corresponding toggle in **Settings → Greeter** and run
-Sync to apply the PAM entries; nothing installs the driver, enrolls a
-fingerprint, or registers a security key for you.
-
-:::info[Authentication interaction]
-
-Dux Greeter follows greetd PAM independently of the lock screen's **Auto**,
-**Custom**, and **OR**/**AND** choices. With DMS-managed greetd PAM, selecting
-a user automatically starts an enabled and available fingerprint or
-security-key factor. With **Use system PAM authentication**, the system stack
-controls the prompts and may require Enter on an empty password field to begin
-the login attempt.
-
-:::
-
-### Fingerprints
-
-Install your distribution's fingerprint service/client and PAM integration,
-then enroll at least one finger. Package names vary by distribution. For
-example, Fedora's native stack is:
-
-```bash
-sudo dnf install fprintd fprintd-pam
-fprintd-enroll
-```
-
-The distro `fprintd` package normally pulls in `libfprint` automatically; you
-do not usually need to install `libfprint` separately.
-
-Confirm that enrollment succeeded with:
-
-```bash
-fprintd-list "$USER"
-```
-
-To choose a specific finger instead of the default, pass its token, for
-example `fprintd-enroll -f right-thumb`.
-
-Then enable **Fingerprint at login** in **Settings → Greeter** and hit the
-Sync button (or run `dms-greeter sync`) to apply the PAM configuration.
-
-If `fprintd-enroll` reports **No devices available**, the reader may not be
-supported by the installed `libfprint` driver. Check the [libfprint supported
-devices list](https://fprint.freedesktop.org/supported-devices.html) first.
-
-:::note[Unsupported Validity/Synaptics readers]
-
-Some laptops have a compatible Validity/Synaptics sensor that is not
-supported by the native `libfprint` stack, regardless of distribution. In
-that case, the [open-fprintd](https://github.com/uunicorn/open-fprintd)
-service with the [python-validity](https://github.com/uunicorn/python-validity)
-driver may work instead. Follow that project's installation and firmware
-instructions; package names and setup steps vary by distribution and release.
-
-An alternate driver replaces the stock `fprintd` service, so do not run both
-daemon implementations at the same time.
-
-:::
-
-Vendor-specific drivers may require firmware extraction and additional system
-services. Install only the driver stack intended for your reader.
-
-### Security keys
-
-Install and configure `pam_u2f`, register the key with your distribution's
-PAM tooling, then enable **Security key at login** in **Settings → Greeter**.
-The key must be registered before it can authenticate.
-
-### Externally managed greetd PAM
-
-If you manage `/etc/pam.d/greetd` on your own with `authselect`,
-`pam-auth-update`, NixOS modules, or a hand-written stack, turn on **Use system
-PAM authentication** in **Settings → Greeter**. With the
-toggle on, `/etc/pam.d/greetd` is never written: the next greeter sync removes
-any existing managed block and then leaves the file untouched. The
-fingerprint and security-key toggles are disabled in this mode, since your
-own PAM configuration decides which authentication methods the greeter
-offers.
-
-### Lock screen authentication source
-
-The lock screen has separate primary and security-key PAM sources, plus a
-choice between DMS-managed factors and system-PAM policy. See
-[Lock Screen authentication](../dms/lock-screen-authentication.mdx)
-for the complete setup.
+See [Authentication](./authentication.mdx) for password, fingerprint, and security-key login, system-managed PAM, and repair commands. Lock screen authentication is [configured separately](../dms/lock-screen-authentication.mdx).
 
 ### Inspecting PAM services
 
@@ -426,27 +332,15 @@ dms auth validate --service system-auth
 `validate` exits `0` when the file is usable and `1` otherwise (with `--json`
 the result is printed either way).
 
-### Repairing authentication configuration
-
-Use `dms-greeter sync --auth` when you need to repair or manually re-apply the
-managed greetd PAM configuration (for example, after editing PAM files or
-restoring a backup):
-
-```bash
-dms-greeter sync --auth
-```
-
-Lock screen PAM is separate and repaired with `dms auth sync`.
-
 ## Checking Sync Status
 
-To verify that your greeter is properly configured and syncing with your user settings, run:
+Check the greeter setup and theme sync:
 
 ```bash
 dms-greeter status
 ```
 
-This command is available for all users and will check:
+The command checks:
 - ✓ Group membership (whether your user is in the `greeter` group)
 - ✓ Cache directory existence
 - ✓ Configuration symlinks (settings, wallpaper, colors)
@@ -541,7 +435,7 @@ Picking a session by hand overrides the remembered one for that login and is sav
 
 ## Auto-login on startup
 
-Auto-login skips the greeter password after boot - similar to the auto-login option in SDDM or GDM - until you sign out. It uses greetd's native `[initial_session]`, so:
+Auto-login uses greetd's `[initial_session]`:
 
 - After a reboot you land straight in your session without entering a password at the greeter.
 - **Signing out** returns you to the normal greeter, where a password is required.

@@ -376,6 +376,23 @@ const sidebars: SidebarsConfig = {
         'dicons/usage',
       ],
     },
+    {
+      type: 'category',
+      label: 'Dux Qt Base',
+      collapsed: true,
+      items: [
+        {
+          type: 'doc',
+          id: 'qtbase/index',
+          label: 'Overview',
+        },
+        'qtbase/installation',
+        'qtbase/wrappers',
+        'qtbase/qml',
+        'qtbase/rendering',
+        'qtbase/platforms',
+      ],
+    },
     'contributing',
     {
       type: 'doc',

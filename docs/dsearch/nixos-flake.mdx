@@ -16,7 +16,7 @@ import Hero from '@site/src/components/Hero';
   hideTitle={true}
 />
 
-Dux Search can be installed on NixOS using home-manager with flakes. This guide covers the flake-based installation method for per-user installation.
+Install Dux Search per user with the home-manager flake module.
 
 :::info[Native NixOS module]
 For a system-wide install on NixOS 26.11, use the [module included in nixpkgs](./nixos.mdx). The upstream flake uses the options documented below.
@@ -67,11 +67,9 @@ In your home-manager configuration, enable Dux Search:
 programs.dsearch.enable = true;
 ```
 
-That's it! Rebuild your system (or standalone home-manager configuration) and Dux Search will be installed with sensible defaults.
+Rebuild to apply the configuration.
 
 ## Configuration Options
-
-Dux Search provides several configuration options to customize your installation:
 
 ### Basic Configuration
 

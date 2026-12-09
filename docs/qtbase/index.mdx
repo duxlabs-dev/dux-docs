@@ -1,0 +1,54 @@
+---
+title: Dux Qt Base
+description: A Qt Quick runtime that apps load as a shared library
+sidebar_position: 1
+---
+
+import Hero from '@site/src/components/Hero';
+import Head from '@docusaurus/Head';
+
+<Hero hideTitle={false} />
+
+<Head>
+<title>Dux Qt Base, a Qt Quick runtime for apps and shells</title>
+<meta property="og:title" content="Dux Qt Base" />
+<meta name="description" content="Dux Qt Base is a Qt Quick runtime built as a shared library with a C entry point. Apps and shells load it and run their UI in their own process, with no qs executable." />
+</Head>
+
+# Dux Qt Base
+
+dux-qt-base is the Qt Quick runtime behind the Dux apps. It is a fork of [Quickshell](https://quickshell.org) built as a shared library, `libdux-qt-base.so.0`, with a C entry point. A program loads the library, calls one function, and its QML runs in that program's own process and under its own name.
+
+`dms`, `dfiles`, `dedit`, `dcal` and `dms-greeter` all work this way. None of them needs a `quickshell` package or a `qs` executable.
+
+## What you get
+
+- **One function to call**: `dqb_main(argc, argv)` takes the same command line as `qs` and returns its exit status. See [Wrappers](./wrappers.mdx).
+- **No executable of its own**: The package installs a library, a header and a pkg-config file. It installs no `qs` binary, desktop file or icon, so it does not conflict with `quickshell`.
+- **QML modules built in**: The `Quickshell` modules are compiled into the library. The QML files it installs are type information for linters and editors, and are never loaded at runtime.
+- **The Quickshell API**: The upstream QML imports, config format, pragmas, IPC commands, runtime paths and plugin support are kept. The [Quickshell docs](https://quickshell.org) apply.
+- **Additions on top**: Icon lookup that follows the system theme, string storage outside the JavaScript heap, frame timing helpers, extra window properties and a render path with partial damage. See [QML additions](./qml.mdx) and [Rendering](./rendering.mdx).
+- **Portable**: Linux and the BSDs get every module. Windows and macOS get the portable ones. See [Windows and macOS](./platforms.mdx).
+
+## Who it is for
+
+- **You use a Dux app**: You do not need this section. The app's package pulls dux-qt-base in.
+- **You write a shell or an app in QML**: Start with [Wrappers](./wrappers.mdx). A wrapper is a few lines in the language you already use, and several need no compiler.
+- **You package it**: See [Installation](./installation.mdx) for what lands on disk and how to split it.
+
+## Documentation
+
+- [Installation](./installation.mdx) - Packages, the development files and building from source
+- [Wrappers](./wrappers.mdx) - Start the runtime from Python, Ruby, bash, C, Go, Rust and more
+- [QML additions](./qml.mdx) - What this fork adds to the Quickshell QML API
+- [Rendering](./rendering.mdx) - Render control, partial damage and frame timing logs
+- [Windows and macOS](./platforms.mdx) - What is built there and what differs from Linux
+
+## Contributing
+
+- **Source Code**: [GitHub Repository](https://github.com/duxlabs-dev/dux-qt-base)
+- **Issues**: Report bugs and request features on GitHub
+
+## License
+
+dux-qt-base is released under LGPL-3.0-only, the same license as Quickshell. If you distribute an app linked to the library, include both license texts and a notice that the app uses it under the LGPL. See section 4 of the [LICENSE](https://github.com/duxlabs-dev/dux-qt-base/blob/master/LICENSE) for the full terms.

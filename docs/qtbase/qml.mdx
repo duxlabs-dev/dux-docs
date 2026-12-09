@@ -1,0 +1,92 @@
+---
+title: QML additions
+description: What dux-qt-base adds to the Quickshell QML API
+sidebar_position: 4
+---
+
+import Hero from '@site/src/components/Hero';
+
+<Hero hideTitle={true} />
+
+# QML additions
+
+dux-qt-base keeps the Quickshell QML API. The [Quickshell docs](https://quickshell.org) cover the imports, the config format, pragmas and IPC. This page lists what the fork adds.
+
+## Icons
+
+| Member | Does |
+| --- | --- |
+| `Quickshell.iconTheme` | The name of the icon theme. It follows the system's icon theme unless a name is set here, by `//@ pragma IconTheme` or by `QS_ICON_THEME`. An empty name returns to the system's theme |
+| `Quickshell.iconThemeRevision` | Increases each time a change of `iconTheme` is announced, starting from 0 |
+| `Quickshell.iconFile()` | Returns the path of the file the theme has for an icon, or an empty string. It answers from an index of the theme and never reads the filesystem |
+| `Quickshell.iconIndexRevision` | Increases each time the files `iconFile()` returns may have changed |
+
+The theme is indexed in the background the first time `iconFile()` is called or `iconTheme` is set, and again when the theme or the installed applications change. `iconFile()` returns an empty string until the index is ready, so read `iconIndexRevision` in bindings that call it.
+
+An image keeps its icon while its source stays the same. `image://icon/` URLs take `rev` as their last parameter, so append the revision and the image reloads when the theme changes. Use `"&rev="` after a `fallback`.
+
+```qml
+Image {
+	source: Quickshell.iconPath("folder") + "?rev=" + Quickshell.iconThemeRevision
+}
+```
+
+A platform theme that swaps the icon theme without a theme or palette event, such as qt6ct changing icons alone, is noticed at the next such event or when a window is shown.
+
+## Strings and timing
+
+| Member | Does |
+| --- | --- |
+| `Quickshell.createStringMap()` | Returns a map from strings to plain values, kept outside the JavaScript heap so garbage collection skips its entries. Objects are copied |
+| `Quickshell.frameDelta(frameTime)` | Returns a `FrameAnimation`'s `frameTime` moved onto the display cadence of the frame being rendered, which removes the jitter in when frames start. Call it from `onTriggered`. Without the `RenderControl` pragma it returns `frameTime` unchanged |
+| `Quickshell.springCoefficients()` | Returns `[dd, dv, vd, vv]`, which advance a damped spring's displacement and velocity by a number of seconds |
+| `Quickshell.springFrameCoefficients()` | `springCoefficients()` for a `FrameAnimation` tick, with `frameTime` passed through `frameDelta()` |
+
+## Windows
+
+| Member | Does |
+| --- | --- |
+| `FloatingWindow.appId` | Application id the window system uses to group the window, match it to a desktop entry and apply window rules. Empty uses the instance's app id. It sets the `xdg_toplevel` app id on Wayland and `WM_CLASS` on X11 |
+| `FloatingWindow.foreignParent` | Window of another application to make this window a child of, as an [xdg-desktop-portal window identifier](https://flatpak.github.io/xdg-desktop-portal/docs/window-identifiers.html). Ignored when `parentWindow` is set |
+| `inputOnly` | If the window exists only to receive input. It attaches a single transparent pixel scaled to the surface instead of rendering its content. Items still receive pointer and keyboard events, but nothing they draw is shown |
+| `WlrLayershell.focusOnMap` | If an `OnDemand` window may be focused as it is shown. Defaults to true |
+| `WlrLayershell.releaseKeyboardFocus()` | Gives up keyboard focus taken with `keyboardFocus` set to `OnDemand` |
+
+`inputOnly` and the two layer focus members require the [`RenderControl` pragma](./rendering.mdx). `inputOnly` also needs a compositor with `wp_viewporter` and `wp_fractional_scale_v1`, and the window renders normally otherwise.
+
+## Notifications
+
+The notification server sends `ActivationToken` before `ActionInvoked`.
+
+## Pragmas
+
+Pragmas go at the top of the root QML file.
+
+```qml
+//@ pragma RenderControl
+//@ pragma DiskCache
+```
+
+| Pragma | Does |
+| --- | --- |
+| `RenderControl` | Renders offscreen with partial damage. See [Rendering](./rendering.mdx) |
+| `DiskCache` | Loads the config through the VFS mirror and enables the QML disk cache |
+
+## Memory
+
+The runtime does these on its own:
+
+- It frees unused render buffers, respects requested image sizes and delays creating the preprocessing engine until it is needed.
+- On glibc, startup sets the malloc mmap and trim thresholds unless you configured them through the environment.
+- Ten seconds after a config loads, it collects JavaScript garbage, drops unused compiled components and returns freed heap pages to the system.
+- At the same point it unmaps the resident pages of the host executable and of LLVM. Startup touched them, and they come back from the page cache if they are needed.
+
+## Editor tooling
+
+The library installs type information for the `Quickshell` modules under `<datadir>/dux-qt-base/qml/`, so `qmllint` and `qmlls` work without upstream Quickshell. The `tooling` subcommand writes the `.qmlls.ini` that points at it:
+
+```bash
+dms qs tooling -p ~/myshell
+```
+
+Any wrapper takes the same subcommand, as in `./run.py tooling -p ~/myshell`.

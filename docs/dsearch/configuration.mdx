@@ -1,6 +1,6 @@
 ---
 title: Configuration
-description: Configure Dux Search appearance and behavior
+description: Configure Dux Search indexing and API settings
 sidebar_position: 3
 ---
 
@@ -157,7 +157,7 @@ List of directory names to skip during indexing. Supports both exact names and r
 
 Regex patterns are wrapped in `/` delimiters (e.g., `/^build-/`). Each pattern is matched against individual directory name components, not the full path. Invalid regex patterns are skipped with a warning.
 
-By default, `exclude_dirs` **replaces** the built-in defaults — anything you list is the complete set of excluded directories for that path. Set [`merge_default_exclude_dirs`](#merge_default_exclude_dirs) to `true` if you want your list merged onto the defaults instead.
+By default, `exclude_dirs` **replaces** the built-in defaults - anything you list is the complete set of excluded directories for that path. Set [`merge_default_exclude_dirs`](#merge_default_exclude_dirs) to `true` if you want your list merged onto the defaults instead.
 
 ```toml
 exclude_dirs = [
@@ -215,7 +215,7 @@ exclude_dirs = [
 #### `merge_default_exclude_dirs`
 When `true`, the path's `exclude_dirs` list is **merged** with the built-in defaults (deduplicated) instead of replacing them. Handy when you only want to add a few extras (like a `secrets/` directory) without copy-pasting the full defaults array.
 
-**Default:** `false` (existing behavior — `exclude_dirs` replaces the defaults)
+**Default:** `false` (existing behavior - `exclude_dirs` replaces the defaults)
 
 ```toml
 [[index_paths]]
@@ -289,16 +289,6 @@ exclude_dirs = [
     "dist", "build", ".cache"
 ]
 ```
-
-## Tips
-
-**Speed up indexing:** Increase `worker_count` if you have CPU cores to spare.
-
-**Reduce index size:** Lower `max_file_bytes`, add more directories to `exclude_dirs`, or limit `max_depth`.
-
-**Index everything:** Set `max_depth = 0` and `exclude_dirs = []` for a path you want fully indexed.
-
-**Skip binary files:** Set `index_all_files = false` to index only text files.
 
 ## Troubleshooting
 

@@ -1,0 +1,55 @@
+---
+title: Rendering
+description: Render control, partial damage and frame timing logs in dux-qt-base
+sidebar_position: 5
+---
+
+import Hero from '@site/src/components/Hero';
+
+<Hero hideTitle={true} />
+
+# Rendering
+
+With render control, dux-qt-base renders offscreen on OpenGL or Vulkan, following Qt Quick's graphics API (`QSG_RHI_BACKEND`), and tells the compositor which part of each frame changed.
+
+It is Wayland only.
+
+## Turn it on
+
+Add the pragma to the top of the root QML file:
+
+```qml
+//@ pragma RenderControl
+```
+
+The library has to be built with `WAYLAND_RENDER_CONTROL`, which the default build enables.
+
+## How it behaves
+
+- **Threads**: Each window gets a render thread and a graphics device. Set `QS_RENDER_THREAD=0` to render on the GUI thread.
+- **Hidden windows**: Hiding a window releases its surface buffers. Its thread and device stay for the next window to show, one pair at most.
+- **Idle windows**: A window that has not drawn for three seconds keeps one buffer and frees its render targets and depth buffer. An `inputOnly` window frees its scene and device after the same time.
+- **Driver caches**: Two seconds after that, the device allocates and frees a small texture, which is when Mesa drops the buffers it cached from those frees.
+- **Partial repaint**: On OpenGL a frame redraws only its damaged part. Set `QS_NO_PARTIAL_REPAINT=1` to redraw whole frames.
+
+## Environment variables
+
+| Variable | Does |
+| --- | --- |
+| `QS_RENDER_THREAD=0` | Renders on the GUI thread |
+| `QS_NO_PARTIAL_REPAINT=1` | Redraws whole frames on OpenGL |
+| `QS_FRAME_TRACE=1` | Collects per-frame timings and presentation diagnostics |
+
+## Frame timing logs
+
+```bash
+export QS_FRAME_TRACE=1
+export QT_LOGGING_RULES='quickshell.wayland.rendercontrol.frame.debug=true;quickshell.wayland.rendercontrol.presentation.debug=true'
+```
+
+| Log | Records |
+| --- | --- |
+| Frame | CPU time for polish, sync and rendering, plus buffer allocations |
+| Presentation | Compositor feedback, refresh intervals, and time since the frame request and the window's last input event |
+
+Match entries between the two by frame serial. GPU execution time is not measured. Presentation logging requires compositor support for `wp_presentation`.

@@ -21,7 +21,7 @@ The `dms dank16` command generates a 16 color terminal palette from a single inp
 
 ## Overview
 
-Dank16 fills the 16 ANSI slots directly. It is not base16; there is no base00-base0F monochrome ramp and the bright slots 9-15 are genuinely brighter rather than repeats of their normal counterparts. If you are looking for something to feed a base16 template, this is not it.
+Dank16 fills the 16 ANSI slots. Bright slots 9-15 are brighter variants. It does not use the base16 base00-base0F layout and cannot be used with base16 templates.
 
 What it does:
 - Fills all 16 ANSI slots from one color
@@ -117,9 +117,9 @@ Three pairs are the primary family, and two of them are exact:
 - **5 is the primary container.** When the caller has a real `primary_container` (which is how DMS drives it through matugen) that value is used verbatim. The standalone CLI has no theme to read, so it derives an approximation from the primary instead.
 - **4, 12, 13 and 14** are variations on the same hue at different saturation and value.
 
-Slot 5 and slot 6 are a pair. Their contrast is with *each other*, not with the background, which is the Material tone pairing: roughly 5.5:1 in dark mode and 5.0:1 in light. Plenty of powerline prompt themes use ANSI 5 on ANSI 6 for exactly this reason, so that relationship is treated as the invariant.
+Slot 5 and slot 6 are a pair. Their contrast is with *each other*, not with the background, which is the Material tone pairing: roughly 5.5:1 in dark mode and 5.0:1 in light.
 
-The consequence is that slot 5 on its own is a surface tone and sits close to the background. That is deliberate. It is a container, and its readable partner is the primary, not the terminal background.
+Slot 5 is a container color close to the background. Pair it with slot 6 for contrast.
 
 ### What this costs you
 
@@ -279,7 +279,7 @@ Dank16 supports two contrast algorithms to ensure readability:
 
 ### Delta Phi Star (DPS) - Default
 
-Delta Phi Star works in CIELAB and weights lightness with the golden ratio, which tracks perceived contrast better than a plain luminance ratio.
+Delta Phi Star works in CIELAB and weights lightness with the golden ratio.
 
 ```bash
 dms dank16 "#8b5cf6" --contrast dps
@@ -444,7 +444,7 @@ kitty -o include=/tmp/test-theme.conf
 
 ### Iterating on Themes
 
-Try slight variations of your input color to find the perfect palette:
+Compare variations of your input color:
 
 ```bash
 # Try different shades

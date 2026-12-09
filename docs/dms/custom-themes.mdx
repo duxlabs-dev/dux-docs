@@ -18,7 +18,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
   hideTitle={true}
 />
 
-Dux Modular Shell supports custom color themes using arbitrary color schemes. You can create your own themes or use pre-made ones.
+Create a JSON theme or choose one from the [registry](#example-themes).
 
 ## Theme Structure
 
@@ -122,8 +122,8 @@ For themes without light/dark variants, define colors at the top level:
 - `surfaceText` - Primary text color on surface backgrounds
 - `surfaceVariant` - Alternate surface for subtle differentiation
 - `surfaceVariantText` - Text color for surfaceVariant backgrounds
-- `surfaceContainerLowest` - Lowest elevation container (darkest in dark mode, lightest in light mode) — _matugen-only, see note below_
-- `surfaceContainerLow` - Low elevation container, between surface and surfaceContainer — _matugen-only, see note below_
+- `surfaceContainerLowest` - Lowest elevation container (darkest in dark mode, lightest in light mode) - _matugen-only, see note below_
+- `surfaceContainerLow` - Low elevation container, between surface and surfaceContainer - _matugen-only, see note below_
 - `surfaceContainer` - Container surface, slightly different from surface
 - `surfaceContainerHigh` - Elevated container for layered interfaces
 - `surfaceContainerHighest` - Highest elevation container for top-level surfaces
@@ -139,7 +139,7 @@ external apps themed by DMS use them even though the shell does not.
 
 ### Background Colors
 - `background` - Main background color for the interface
-- `backgroundText` - Text color for background areas — _matugen-only, see note above_
+- `backgroundText` - Text color for background areas - _matugen-only, see note above_
 
 ### Outline
 - `outline` - Color for subtle borders, dividers, muted icons, and extra subtle text
@@ -230,15 +230,6 @@ Edit `~/.config/dms/settings.json` or `~/.config/dms/config.d/*.json`:
 
 Custom theme files are reactive - editing the JSON file automatically updates the shell if it's the currently active theme.
 
-## Theme Development Tips
-
-- **Start from examples:** Use the pre-built themes as templates
-- **Adjust incrementally:** Change one color at a time to see the impact
-- **Test both modes:** If providing dark/light variants, test both thoroughly
-- **Consider contrast:** Ensure text colors have sufficient contrast with backgrounds
-- **Experiment with matugen_type:** Different schemes work better with different color palettes
-- **Version control:** Store themes in your dotfiles for easy synchronization
-
 ## Distributing Themes
 
-To share themes with others, publish them in a registry — a Git repository with a `themes/<theme-id>/theme.json` layout. Users add it with `dms registry add` or via **Settings → Plugins → Registries**, and your themes appear in their theme browser alongside the official ones. See [Custom Registries](./plugins-overview.mdx#custom-registries) for the format and resolution rules, or submit to the official [dms-plugin-registry](https://github.com/duxlabs-dev/dux-plugin-registry).
+To share themes with others, publish them in a registry - a Git repository with a `themes/<theme-id>/theme.json` layout. Users add it with `dms registry add` or via **Settings → Plugins → Registries**, and your themes appear in their theme browser alongside the official ones. See [Custom Registries](./plugins-overview.mdx#custom-registries) for the format and resolution rules, or submit to the official [dms-plugin-registry](https://github.com/duxlabs-dev/dux-plugin-registry).

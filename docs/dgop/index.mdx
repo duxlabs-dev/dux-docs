@@ -1,6 +1,6 @@
 ---
 title: Dux GOP
-description: Graphical power management tool for Wayland
+description: System and process monitoring with a TUI, CLI, and REST API
 sidebar_position: 1
 image: img/dgop.png
 ---
@@ -20,7 +20,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 # Dux GOP
 
-`dgop` (Dux Go Process Status) is a stateless system and process monitoring tool that provides a top-like tui, CLI, and REST API. It allows sampling numerous metrics related to the system.
+`dgop` (Dux Go Process Status) monitors system and process metrics through a TUI, CLI, and REST API.
 
 <figure style={{ textAlign: 'center' }}>
   <ThemedImage
@@ -37,9 +37,9 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 ## Features
 
 - top-like TUI
-- CPU, GPU, Memory, Process, Network, Disk, and other various metrics
-- Cursor-based stateless method to sample data over any arbitrary time period.
-- Fully documented with OpenAPI 3.1, REST API
+- CPU, GPU, memory, process, network, and disk metrics
+- Cursor-based sampling over an interval you choose
+- REST API with an OpenAPI 3.1 specification
 - cli to query any metric, in human-readable or machine-readable formats
 - mix and match different metrics under a single `meta` call
 
@@ -51,12 +51,8 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 ## Contributing
 
-`dgop` is open source and welcomes contributions:
-
 - **Source Code**: [GitHub Repository](https://github.com/duxlabs-dev/dux-gop)
 - **Issues**: Report bugs and request features on GitHub
-- **Documentation**: Help improve the documentation
-- **Testing**: Test on different Linux distributions and hardware
 
 ## License
 

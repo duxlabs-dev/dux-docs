@@ -15,7 +15,7 @@ import Hero from '@site/src/components/Hero';
   hideTitle={true}
 />
 
-The `dms screenshot` command captures screenshots from Wayland displays with support for multiple capture modes, output formats, and clipboard integration.
+Use `dms screenshot` to capture a region, window, or display and save it to a file or the clipboard.
 
 ## Quick Start
 
@@ -138,7 +138,7 @@ dms screenshot scroll
 dms screenshot scroll --interval 250
 ```
 
-Select a region, then scroll the content beneath with the mouse wheel or touchpad. Frames are stitched into one tall image continuously while you scroll — revisited content is never duplicated, and scrolling up past the starting point extends the image upward. Finish with the on-screen **done** button or **Enter**; cancel with **cancel** or **Escape**.
+Select a region, then scroll the content beneath with the mouse wheel or touchpad. Frames are stitched into one tall image continuously while you scroll - revisited content is never duplicated, and scrolling up past the starting point extends the image upward. Finish with the on-screen **done** button or **Enter**; cancel with **cancel** or **Escape**.
 
 Content jumped past faster than capture can follow is skipped rather than stitched incorrectly. The cursor is never included in frames, and rotated outputs are not supported. On Hyprland the keyboard stays with the application during capture, so keyboard scrolling (Page Down, arrow keys) works there too.
 

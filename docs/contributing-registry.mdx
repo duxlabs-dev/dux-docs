@@ -15,7 +15,7 @@ import Hero from '@site/src/components/Hero';
   hideTitle={true}
 />
 
-Thank you for contributing to the Dux Modular Shell registry! This guide covers how to submit plugins and themes to the [dms-plugin-registry](https://github.com/duxlabs-dev/dux-plugin-registry) repository.
+Submit plugins and themes to the [dms-plugin-registry](https://github.com/duxlabs-dev/dux-plugin-registry) repository.
 
 ## Contributing a Plugin
 
@@ -67,7 +67,7 @@ Thank you for contributing to the Dux Modular Shell registry! This guide covers 
 | `compositors` | Yes | Supported compositors: `["niri", "hyprland"]`, `["any"]` |
 | `distro` | Yes | Supported distributions: `["any"]`, `["fedora"]`, `["arch"]`, etc. |
 | `screenshot` | No | Direct URL to a screenshot image |
-| `i18n` | No | `true` once approved for central translation — see [Plugin Translations](#plugin-translations). Not for initial submissions |
+| `i18n` | No | `true` once approved for central translation - see [Plugin Translations](#plugin-translations). Not for initial submissions |
 
 :::warning[Important]
 The `id` and `name` fields **must exactly match** the corresponding fields in your plugin repository's `plugin.json` file.
@@ -86,8 +86,8 @@ python3 .github/validate_links.py
 
 When your plugin is merged, a tracking issue is automatically opened for it in the registry. This issue is the plugin's home for feedback:
 
-- **Upvoting** — anyone can give the issue a 👍 reaction. The [plugin directory](https://duxlabs.dev/plugins) ranks plugins by upvotes, so reactions directly affect visibility.
-- **Status** — maintainers flag plugins by commenting commands on the issue, shown as badges in the directory:
+- **Upvoting** - anyone can give the issue a 👍 reaction. The [plugin directory](https://duxlabs.dev/plugins) ranks plugins by upvotes, so reactions directly affect visibility.
+- **Status** - maintainers flag plugins by commenting commands on the issue, shown as badges in the directory:
 
   | Command | Badge |
   |---------|-------|
@@ -97,33 +97,33 @@ When your plugin is merged, a tracking issue is automatically opened for it in t
   | `/review` / `/unreview` | Marks (or clears) **Reviewed** |
   | `/similar #<issue> [#<issue> ...]` / `/unsimilar #<issue>` | Links (or unlinks) related plugins |
 
-  Moderators can't `/review` or `/unreview` a plugin they authored — only Owners can.
+  Moderators can't `/review` or `/unreview` a plugin they authored - only Owners can.
 
   Plugin authors can run `/unmaintained` and `/deprecated` on their own plugin without being a moderator. Use `/unmaintained` when you're looking for a new maintainer, and `/deprecated` when the plugin is superseded by another plugin or a built-in DMS feature. Other commands remain moderator-only.
 
-  `/similar` references one or more plugin tracking issues by number (e.g. `/similar #530` or `/similar #403 #411`) and links them to this plugin both ways — each issue lists the others under **Related plugins**, and the directory and DMS surface the relationship. Use `/unsimilar #<issue>` to remove a link.
+  `/similar` references one or more plugin tracking issues by number (e.g. `/similar #530` or `/similar #403 #411`) and links them to this plugin both ways - each issue lists the others under **Related plugins**, and the directory and DMS surface the relationship. Use `/unsimilar #<issue>` to remove a link.
 
 The directory links to each plugin's issue from its **Discuss** button.
 
 ### Plugin Translations
 
-Any plugin can ship its own translations — a `translations/` directory with one JSON file per locale, loaded by DMS automatically. No approval needed, no registry involvement. See [Translations](./dms/plugin-development.mdx#translations) in the development guide for the file format and the `I18n.trFor` API.
+Any plugin can ship its own translations - a `translations/` directory with one JSON file per locale, loaded by DMS automatically. No approval needed, no registry involvement. See [Translations](./dms/plugin-development.mdx#translations) in the development guide for the file format and the `I18n.trFor` API.
 
-On top of that, registry plugins can apply to join the central DMS POEditor project — the same one community translators use for DMS itself, currently covering 21 languages. Approved plugins get their strings translated alongside the shell, and finished translations come back to the plugin repo as PRs.
+On top of that, registry plugins can apply to join the central DMS POEditor project - the same one community translators use for DMS itself, currently covering 21 languages. Approved plugins get their strings translated alongside the shell, and finished translations come back to the plugin repo as PRs.
 
 **Before applying:**
 
 - Your plugin is listed in this registry and actively maintained
-- Every user-facing string goes through `I18n.trFor("<your plugin id>", ...)`, with the id as a literal string exactly matching the `id` in your `plugin.json` — the extraction tooling reads call sites, so a variable there means your strings never get picked up
+- Every user-facing string goes through `I18n.trFor("<your plugin id>", ...)`, with the id as a literal string exactly matching the `id` in your `plugin.json` - the extraction tooling reads call sites, so a variable there means your strings never get picked up
 
 **Applying:**
 
 1. Open a PR setting `"i18n": true` in your plugin's registry JSON. Include a short note: what the plugin does, roughly how many strings
 2. On approval, a maintainer adds your repo to the translation sync. Your English strings get uploaded to POEditor, tagged with your plugin id
-3. As translators finish languages, you get PRs adding `translations/<locale>.json` files to your repo — merge them and the translations ship with your next plugin update
+3. As translators finish languages, you get PRs adding `translations/<locale>.json` files to your repo - merge them and the translations ship with your next plugin update
 
 :::warning[Keep English strings stable]
-Once your strings are in POEditor, renaming a term is a delete-plus-add — the old term's translations across every language are discarded. Keep English strings stable.
+Once your strings are in POEditor, renaming a term is a delete-plus-add - the old term's translations across every language are discarded. Keep English strings stable.
 :::
 
 ---
@@ -222,10 +222,10 @@ Both `dark` and `light` objects require these color properties:
 | `surfaceVariantText` | Text on variant surfaces |
 | `surfaceTint` | Tint overlay color |
 | `background` | App background color |
-| `backgroundText` | Text on background _(matugen-only — see note)_ |
+| `backgroundText` | Text on background _(matugen-only - see note)_ |
 | `outline` | Border/divider color |
-| `surfaceContainerLowest` | Lowest elevation container (darkest in dark mode, lightest in light mode) _(matugen-only — see note)_ |
-| `surfaceContainerLow` | Low elevation container, between surface and surfaceContainer _(matugen-only — see note)_ |
+| `surfaceContainerLowest` | Lowest elevation container (darkest in dark mode, lightest in light mode) _(matugen-only - see note)_ |
+| `surfaceContainerLow` | Low elevation container, between surface and surfaceContainer _(matugen-only - see note)_ |
 | `surfaceContainer` | Container background |
 | `surfaceContainerHigh` | Elevated container background |
 | `error` | Error state color |
@@ -236,7 +236,7 @@ Both `dark` and `light` objects require these color properties:
 `surfaceContainerLowest`, `surfaceContainerLow`, and `backgroundText` are not rendered by
 Dux Modular Shell's own UI. They complete the Material palette and are exported to matugen
 templates (VS Code, KDE, Firefox, Zed, etc.), so external apps themed via DMS use them. They
-are still required for a valid theme — pick sensible values that fit your palette.
+are still required for a valid theme - pick sensible values that fit your palette.
 :::
 
 For more details on how these colors are used, see [Custom Themes](/docs/dms/custom-themes).
@@ -270,6 +270,6 @@ python3 .github/generate.py --validate
 - Version must follow semver format (`X.Y.Z`)
 - Test your colors for readability and contrast
 
-## Questions?
+## Questions
 
-If you have questions about the contribution process, please [open an issue](https://github.com/duxlabs-dev/dux-plugin-registry/issues) in the registry repository.
+For registry questions, [open an issue](https://github.com/duxlabs-dev/dux-plugin-registry/issues) in the registry repository.

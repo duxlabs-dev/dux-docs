@@ -39,9 +39,9 @@ offers: {'@type': 'Offer', price: '0', priceCurrency: 'USD'},
 
 # Dux Edit
 
-Dux Edit is a free, open-source text and document editor for Linux. It opens any text file without a project around it: notes, config files, scripts, Markdown. It sits between a scratchpad and an IDE, shares the look and feel of [Dux Modular Shell](https://github.com/duxlabs-dev/dux-shell), and follows its theme automatically. It takes over from the DMS notepad. `dux-edit` is the command name, and `dedit` is a short alias.
+Dux Edit is a text editor for Linux. Use it for notes, config files, scripts, and Markdown. It follows the [Dux Modular Shell](https://github.com/duxlabs-dev/dux-shell) theme and replaces the DMS notepad. Run it with `dux-edit` or `dedit`.
 
-Built with [dux-qt-base](https://github.com/duxlabs-dev/dux-qt-base) and [Go](https://go.dev/). The core is pure Go with no cgo.
+Built with Qt and [Go](https://go.dev/), using [dux-qt-base](../qtbase/index.mdx) for the UI. The core is pure Go with no cgo.
 
 <figure style={{ textAlign: 'center' }}>
   <img
@@ -54,7 +54,7 @@ Built with [dux-qt-base](https://github.com/duxlabs-dev/dux-qt-base) and [Go](ht
 
 ## Features
 
-- **Tabs and Drafts**: Reorder tabs, reopen closed ones, and keep untitled drafts across restarts. Closing the window never loses work.
+- **Tabs and Drafts**: Reorder tabs, reopen closed ones, and keep untitled drafts across restarts. Drafts are saved in swap files.
 - **Crash Recovery**: Unsaved edits live in a swap file and come back after a crash or a restart.
 - **Syntax Highlighting**: [Chroma](https://github.com/alecthomas/chroma) lexers, with colors derived from the desktop theme and editable per role.
 - **Markdown Preview**: Side by side, top and bottom, or preview only. Task boxes in the preview toggle the source line.
@@ -69,7 +69,7 @@ Built with [dux-qt-base](https://github.com/duxlabs-dev/dux-qt-base) and [Go](ht
 - **Scratchpad**: Send the window to the compositor's scratchpad on niri with DMS, sway, Hyprland and mango.
 - **Plugins**: QML plugins with the same manifest format as DMS plugins. See [Plugins](./plugins.mdx).
 - **DMS Notes Import**: Copy your DMS notepad tabs and settings in one command.
-- **Light on Resources**: Nothing polls and a hidden window holds no editors. See [Usage](./usage.mdx#running-in-the-background).
+- **Background Mode**: Hiding the window unloads its editors. See [Usage](./usage.mdx#running-in-the-background).
 - **Localized**: User-facing strings are translatable.
 
 ## Documentation
@@ -79,11 +79,9 @@ Built with [dux-qt-base](https://github.com/duxlabs-dev/dux-qt-base) and [Go](ht
 - [Keyboard](./keyboard.mdx) - Every shortcut
 - [Settings](./settings.mdx) - What each setting does and where it lives
 - [Plugins](./plugins.mdx) - Write and install editor plugins
-- [IPC](./ipc.mdx) - Scriptable IPC surface for keybinds and automation
+- [IPC](./ipc.mdx) - IPC commands for keybinds and scripts
 
 ## Contributing
-
-`dux-edit` is open source and welcomes contributions:
 
 - **Source Code**: [GitHub Repository](https://github.com/duxlabs-dev/dux-edit)
 - **Issues**: Report bugs and request features on GitHub

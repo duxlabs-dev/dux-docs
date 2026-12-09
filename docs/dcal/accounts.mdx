@@ -18,10 +18,10 @@ import Hero from '@site/src/components/Hero';
 
 # Accounts
 
-Dux Calendar pulls every calendar into one unified agenda. You can manage accounts entirely from the GUI (**Settings → Accounts**) or from the CLI.
+Manage accounts in **Settings → Accounts** or from the CLI.
 
 :::info[Security & storage]
-`dcal` connects directly to your providers. There is no Dux server in between. Credentials (OAuth tokens and CalDAV/iCloud passwords) are stored in your system keyring (GNOME Keyring / KWallet via the Secret Service API) rather than your config files; on systems without a keyring, `dcal` falls back to an encrypted on-disk store. Synced calendars and events are cached locally in a SQLite database under `~/.local/share/dankcal/`, so everything works offline.
+`dcal` connects directly to your providers. There is no Dux server in between. Credentials (OAuth tokens and CalDAV/iCloud passwords) are stored in your system keyring (GNOME Keyring / KWallet via the Secret Service API) rather than your config files; on systems without a keyring, `dcal` falls back to an encrypted on-disk store. Synced calendars and events are cached locally in a SQLite database under `~/.local/share/dankcal/`, so cached events are available offline.
 :::
 
 List supported providers anytime:

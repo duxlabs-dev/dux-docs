@@ -17,15 +17,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
   hideTitle={true}
 />
 
-The `dms keybinds` command provides a unified interface for viewing and managing keybinds across different applications. It can parse application-specific configurations (like Hyprland) and display user-defined cheatsheets in a consistent format.
-
-## Overview
-
-The keybinds framework offers:
-- **Auto-discovery**: Automatically finds keybinds from application configs
-- **Custom cheatsheets**: Create JSON files for any application
-- **Multiple providers**: Built-in support for niri, Hyprland, Sway, Scroll, mangowm, and Miracle WM, with extensibility for other applications
-- **XDG compliance**: Follows XDG Base Directory standards for config locations
+`dms keybinds` reads compositor keybinds and custom JSON cheatsheets.
 
 ## Quick Start
 
@@ -188,7 +180,7 @@ dms keybinds show mangowc --path /path/to/mangowc/config
 
 ### Niri
 
-The Niri provider parses KDL-format Niri configuration files and extracts keybinds. Unlike the other providers, Niri is **writable**—you can create and manage keybind overrides through DMS.
+The Niri provider parses KDL-format Niri configuration files and extracts keybinds. Unlike the other providers, Niri is **writable** - you can create and manage keybind overrides through DMS.
 
 **Features**:
 - Parses KDL-format config files
@@ -584,4 +576,3 @@ When creating custom cheatsheets, use consistent naming:
 - Filename: `application.json` (lowercase, no spaces)
 - Provider: Match the filename or use a common identifier
 - Title: Use the application's proper name
-

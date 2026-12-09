@@ -20,7 +20,7 @@ import TabItem from '@theme/TabItem';
 
 # Dux Calendar Installation
 
-Dux Calendar installs a single `dcal` binary, the Quickshell UI config, and a desktop entry.
+Dux Calendar installs a `dcal` binary with the UI embedded and a desktop entry.
 
 ## Requirements
 
@@ -29,8 +29,6 @@ Dux Calendar installs a single `dcal` binary, the Quickshell UI config, and a de
 - Go 1.25+ (build from source only; the packaged binary is pure Go with no CGO)
 
 ## Installation Methods
-
-Choose the installation method that best fits your system.
 
 ### Flatpak
 
@@ -196,7 +194,7 @@ sudo zypper install dux-calendar        # or dux-calendar-git for the latest dev
 
 :::note
 
-Install Dux Calendar from our R2-backed XBPS repository or build it from source.
+Install Dux Calendar from the Dux XBPS repository or build it from source.
 
 :::
 
@@ -241,7 +239,7 @@ sudo xbps-install --repository=hostdir/binpkgs dux-calendar
 
 Distribution packages install:
 
-- `dcal` to `/usr/bin/dcal` (the Quickshell UI is embedded in the binary)
+- `dcal` to `/usr/bin/dcal` (the QML UI is embedded in the binary)
 - Desktop entry, icon, shell completions, and `dcal.service` under `/usr/lib/systemd/user/`
 
 ### NixOS
@@ -250,7 +248,7 @@ On NixOS 26.11, use the [native nixpkgs module](./nixos.mdx) for system-wide ins
 
 ### From Source
 
-The Quickshell UI is embedded into the `dcal` binary at build time, and part of it lives in the [dux-qml-common](https://github.com/duxlabs-dev/dux-qml-common) submodule — clone with `--recurse-submodules` (or run `git submodule update --init` in an existing clone):
+The QML UI is embedded into the `dcal` binary at build time, and part of it lives in the [dux-qml-common](https://github.com/duxlabs-dev/dux-qml-common) submodule - clone with `--recurse-submodules` (or run `git submodule update --init` in an existing clone):
 
 ```bash
 git clone --recurse-submodules https://github.com/duxlabs-dev/dux-calendar

@@ -16,7 +16,7 @@ import Hero from '@site/src/components/Hero';
   hideTitle={true}
 />
 
-The `dms cl` command provides a Wayland clipboard manager with history, search, and other configurable knobs. It uses the `ext_data_control_v1` protocol for clipboard access.
+`dms cl` manages the Wayland clipboard and its history using `ext_data_control_v1`.
 
 ## Overview
 
@@ -105,8 +105,8 @@ dms cl copy --download "https://example.com/photo.jpg"
 1. Downloads the URL to `~/.cache/dms/clipboard/`
 2. Validates the content is an image or video
 3. Offers two MIME types to the clipboard:
-   - `text/uri-list` — Native apps read the file directly
-   - `application/vnd.portal.filetransfer` — Flatpaks retrieve via XDG portal
+   - `text/uri-list` - Native apps read the file directly
+   - `application/vnd.portal.filetransfer` - Flatpaks retrieve via XDG portal
 
 **Portal support**: When available, the XDG Desktop Portal's FileTransfer interface lets sandboxed Flatpak apps access the downloaded file securely. If the portal isn't running, only native apps will work.
 
@@ -361,18 +361,6 @@ dms ipc call clipboard.search '{"query": "hello", "limit": 10}'
 ```bash
 dms cl [command] [flags]
 ```
-
-**Available Commands**:
-- `copy [text]`: Copy to clipboard
-- `paste`: Paste from clipboard
-- `watch [cmd]`: Watch clipboard changes
-- `history`: List clipboard history
-- `get <id>`: Get entry by ID
-- `delete <id>`: Delete entry by ID
-- `clear`: Clear all history
-- `search [query]`: Search history
-- `config get`: Get configuration
-- `config set`: Update configuration
 
 **Global Flags**:
 - `-c, --config <path>`: Specify custom DMS config directory

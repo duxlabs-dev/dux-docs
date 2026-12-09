@@ -15,7 +15,7 @@ import Hero from '@site/src/components/Hero';
   hideTitle={true}
 />
 
-The `dms setup` command generates default configuration files for your compositor (niri, Hyprland, or mangowm). It only writes files that don't already exist or are empty, so it won't clobber anything you've customized.
+`dms setup` generates default configs for niri, Hyprland, or mangowm. Most existing files are kept; see the Hyprland and mangowm exceptions below.
 
 Running `dms setup` with no arguments deploys all defaults at once. You can also deploy individual configs one at a time.
 
@@ -115,5 +115,5 @@ dms setup layout
 The niri home-manager module's `niri.includes` option references these same files under `~/.config/niri/dms/`. See the [niri integration docs](./nixos-flake.mdx#config-includes) for the full list of included files.
 
 :::info[Safe to re-run]
-The individual subcommands are safe to run at any time — they skip files that already have content, except Hyprland's DMS-owned `binds.lua`, which `dms setup binds` always refreshes. To force a reset, delete or empty the file first, then run the subcommand again.
+The individual subcommands are safe to run at any time - they skip files that already have content, except Hyprland's DMS-owned `binds.lua`, which `dms setup binds` always refreshes. To force a reset, delete or empty the file first, then run the subcommand again.
 :::

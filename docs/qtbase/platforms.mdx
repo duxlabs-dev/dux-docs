@@ -1,0 +1,64 @@
+---
+title: Windows and macOS
+description: What dux-qt-base builds on Windows and macOS and what differs from Linux
+sidebar_position: 6
+---
+
+import Hero from '@site/src/components/Hero';
+
+<Hero hideTitle={true} />
+
+# Windows and macOS
+
+Linux and the BSDs get every module. Windows and macOS get the portable modules listed below.
+
+Windows is built with llvm-mingw and tested under Wine. MSVC is untested. The macOS build is compile checked only so far.
+
+## Modules
+
+The build leaves out Wayland, X11, DBus and the system services. The QML modules are `Quickshell`, `Quickshell.Io` and `Quickshell.Widgets`. A config that imports a service module does not load.
+
+`Quickshell.Wayland` stays importable with the two types apps use:
+
+- **`ToplevelManager`** lists the windows of the app itself as `Toplevel`s, with the same properties and functions as on Wayland. `activate()` restores, raises and focuses the window.
+- **`BackgroundEffect.blurRegion`** is accepted and has no effect. There is no blur outside of Wayland yet.
+
+Any build without Wayland gets this version of the module, Linux included.
+
+## The library
+
+| Platform | Library | Notes |
+| --- | --- | --- |
+| Linux and the BSDs | `libdux-qt-base.so.0` | |
+| Windows | `dux-qt-base.dll` | Import library `libdux-qt-base.a`. Installed to `bin/` |
+| macOS | `libdux-qt-base.0.dylib` | |
+
+On Windows the dll needs the Qt libraries, plugins and QML modules at runtime, plus the toolchain's C++ runtime. With llvm-mingw that is `libc++.dll` and `libunwind.dll`.
+
+## What differs from Linux
+
+| Area | Behavior |
+| --- | --- |
+| Runtime files | Go to `XDG_RUNTIME_DIR` if it is set, otherwise to the user's temp dir. Nothing clears that dir at logout, so old instance dirs stay |
+| Named configs | Looked up in `~/.config/quickshell`, then in Qt's generic config locations |
+| Sockets | `Socket` and `SocketServer` are named pipes on Windows. The instance IPC socket is one too |
+| Signals | Windows has none. `Process.running = false` kills the process, and `Process.signal()` only acts on SIGTERM and SIGKILL, by killing it |
+| `--daemonize` | Not available |
+| `RenderControl` and `DiskCache` | Accepted and do nothing. Render control is Wayland only, and the disk cache needs a runtime dir in memory |
+| `tooling` | On Windows it links files into the config dir, which needs an account that may create symbolic links |
+| Icons | Lookup still follows the XDG layout: `XDG_DATA_DIRS`, `~/.icons` and Qt's generic data location |
+
+## Building
+
+Wayland, X11, the DBus services, PipeWire, PAM, Polkit, Greetd, Bluetooth, Network and the crash handler default to off on these platforms and are not ported. Leave them off.
+
+Dependencies:
+
+- `cmake` and `ninja`
+- Qt 6.8 or newer with `qtbase`, `qtdeclarative`, `qtshadertools` and their private headers. The official Qt packages include them.
+- `cli11`
+- On Windows, a MinGW toolchain with clang or gcc. The official `win64_llvm_mingw` Qt packages need the llvm-mingw release Qt built them with.
+
+The build is the same `cmake` invocation as on [Linux](./installation.mdx#build-from-source), with `-DCMAKE_PREFIX_PATH` pointing at Qt.
+
+To cross compile for Windows from Linux, use a toolchain file for llvm-mingw and set `QT_HOST_PATH` to a native Qt of the same version. It provides moc, qsb and the QML tools.

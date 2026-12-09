@@ -151,11 +151,6 @@ Update custom Matugen templates from the old format:
 + {{dank16.color0.default.hex}}
 ```
 
-**Important notes:**
-- Use absolute paths, not relative paths like `./templates/`
-- All template definitions must be under the `[config]` section
-- Templates regenerate on wallpaper changes and theme switches
-
 
 ## Generated Files
 
@@ -248,7 +243,7 @@ hl.env("QT_QPA_PLATFORMTHEME_QT6", "gtk3")
 
 ### Option 2: Dedicated Qt Control (Advanced)
 
-Provides better Qt integration and more styling control.
+Use qt6ct to configure Qt colors and styles.
 
 **Install qt6ct:**
 
@@ -495,7 +490,7 @@ Restart DMS to generate the palette, then enable Pywalfox in the browser.
 
 ### Zen Browser
 
-Zen Browser handles theming differently from Firefox—Pywalfox and Firefox theme extensions no longer work. Theming is controlled via `userChrome.css` in the profile directory.
+Zen Browser handles theming differently from Firefox - Pywalfox and Firefox theme extensions no longer work. Theming is controlled via `userChrome.css` in the profile directory.
 
 DMS generates `~/.config/dms/zen.css` automatically. Link it to your Zen profile (Native/Flatpak):
 
@@ -516,14 +511,11 @@ done
 Theming must be enabled in Zen browser for changes to userChrome.css to take effect! Open `about:config` and enable `toolkit.legacyUserProfileCustomizations.stylesheets`. Restart your browser.
 :::
 
-### Browser Tips
-
-- Keep userChrome/userContent overrides under version control
-- Disable conflicting theme extensions when using DMS-managed colors
+Disable conflicting browser theme extensions when using DMS colors.
 
 ## Editors
 
-Editors use a mix of `dank16` and matugen to produce a colorful, theme-honoring template with contrast in the editor itself.
+DMS generates editor themes with matugen and dank16.
 
 ### VSCode / Codium / Cursor / Windsurf / Positron
 
@@ -566,7 +558,7 @@ Theming for Neovim requires the [base46 plugin](https://github.com/duxlabs-dev/b
 
 DMS generates `~/.config/nvim/colors/dms.lua` and `~/.config/nvim/lua/lualine/themes/dms.lua` that work in conjuction with the base46 plugin.
 
-Loading the colorscheme can be as simple as adding the following to your Neovim config:
+Load the colorscheme in your Neovim config:
 
 ```lua
 vim.cmd.colorscheme("dms")
@@ -585,7 +577,7 @@ return {
 
 ## Terminal Applications
 
-Terminal editors use a custom `dank16` algorithm alongside matugen to generate a palette that honors the theme aesthetic while also providing 16 ansi colors.
+DMS generates terminal palettes with matugen and [dank16](./cli-dank16.mdx).
 
 ### Ghostty
 

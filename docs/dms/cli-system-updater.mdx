@@ -15,7 +15,7 @@ import Hero from '@site/src/components/Hero';
   hideTitle={true}
 />
 
-The `dms system update` command checks for pending updates and optionally upgrades your system using the package managers actually installed on the machine. It talks to **APT**, **DNF** / **DNF5**, **Pacman**, **Paru**, **Yay**, **Zypper**, **rpm-ostree** (Atomic / Silverblue-style deployments), **Flatpak**, and **Homebrew** — whichever combination is available — without going through the DMS compositor daemon for normal check and upgrade flows.
+`dms system update` checks for and installs updates through the package managers on your system: APT, DNF/DNF5, Pacman, Paru, Yay, Zypper, rpm-ostree, Flatpak, and Homebrew.
 
 :::info[No server required]
 Listing and applying updates runs **locally** against those tools. You do **not** need `dms` running as a server for `dms system update` or `dms system update --check`. The optional `--interval` flag is the exception: it configures how often a **running** DMS server polls for updates.
@@ -69,7 +69,7 @@ dms system update --interval 3600      # set server poll interval to 3600 second
 
 ## Ignoring packages
 
-Use `--ignore` (or the **Ignored packages** list in the shell's System Updater settings) to keep specific packages pinned. Ignored packages are dropped from the update listing and excluded when upgrades run, using each backend's native mechanism so nothing is upgraded behind your back:
+Use `--ignore` (or the **Ignored packages** list in the shell's System Updater settings) to keep specific packages pinned. Ignored packages are excluded from the update list and upgrades using each backend's native mechanism:
 
 | Backend | How the exclusion is applied |
 |---------|------------------------------|
@@ -90,7 +90,7 @@ If standard input is **not** a TTY (for example in CI or a pipe), DMS **refuses*
 
 - Checking for updates uses a **short timeout** (on the order of a few minutes) so a stuck package manager does not hang the CLI indefinitely.
 - Applying upgrades uses a **longer timeout** (on the order of tens of minutes).
-- When privilege escalation is required, DMS uses **sudo**, **doas**, or **run0** — whichever it detects as appropriate — similar to other privileged `dms` operations.
+- When privilege escalation is required, DMS uses **sudo**, **doas**, or **run0** - whichever it detects as appropriate - similar to other privileged `dms` operations.
 
 ## Relationship to the DMS server
 

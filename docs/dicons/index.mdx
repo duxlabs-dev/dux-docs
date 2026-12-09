@@ -41,13 +41,13 @@ offers: {'@type': 'Offer', price: '0', priceCurrency: 'USD'},
 
 # Dux Icons
 
-Dux Icons is a generated icon theme that follows your colors. It puts each app's own icon on a Material tile, draws folders and file types itself, and paints all of it from your current Material colors. Change the wallpaper and the icons change with it.
+Dux Icons generates an icon theme from your Material colors. It frames app icons on tiles and supplies folder and file type icons. With DMS, the colors update when your wallpaper or theme changes.
 
 It is built for [Dux Modular Shell](https://github.com/duxlabs-dev/dux-shell), and works on any freedesktop desktop.
 
 <figure style={{ textAlign: 'center' }}>
   <ThemedImage
-    alt="Dux Icons banner: the Dux logo and title beside three grouped rows on squircle tiles — Edge Match app icons, the four Dux apps (Files, Calendar, Edit, Connect), and theme-colored folders and file types"
+    alt="Dux Icons banner: the Dux logo and title beside three grouped rows on squircle tiles - Edge Match app icons, the four Dux apps (Files, Calendar, Edit, Connect), and theme-colored folders and file types"
     sources={{
       light: useBaseUrl('/img/dux-icons-hero-light.png'),
       dark: useBaseUrl('/img/dux-icons-hero.png'),
@@ -57,19 +57,17 @@ It is built for [Dux Modular Shell](https://github.com/duxlabs-dev/dux-shell), a
   <figcaption>App icons with Edge Match, the four Dux apps, and Dux Icons folders and file types.</figcaption>
 </figure>
 
-It is a generator, not a full hand-drawn app set. Apps keep their shipped artwork by default; Dux Icons supplies the frame and color, plus original vector replacements for Slack, Ghostty and GNOME Software.
-
 ## Features
 
-- **Your Apps, One Shape**: Every installed app with a `.desktop` entry gets its own icon framed on the same tile. New apps work without waiting for custom artwork; Slack, Ghostty and GNOME Software use Dux-drawn vectors for cleaner tiling.
+- **App Icons**: Every installed app with a `.desktop` entry gets its own icon framed on the same tile. New apps work without waiting for custom artwork; Slack, Ghostty and GNOME Software use Dux-drawn vectors for cleaner tiling.
 - **Follows Your Theme**: Tiles, folders and file types take Material `primary` and `on_primary`. With DMS they repaint on every wallpaper or theme change. Without DMS you pass the colors yourself.
 - **Folders and File Types**: Folders, the home and XDG user folders, trash, network places and the common file types are drawn for the theme. They sit on the tile like your apps, or come as full-color folders with each file type in its own color. Named folder-color variants support compatible file managers.
 - **Tiles in Each App's Color**: Keep every app on the Theme tile, choose a tonal Best Match from each logo, use Edge Match to continue the logo's own background, or ring a neutral tile in the app's color.
 - **Seven Tile Shapes**: Circle, squircle, rounded, square, hexagon, cookie and clover.
 - **Tile Finishes**: Use flat tiles, a soft gradient, a lit rim, a soft 3D shadow, or a combination of them. Finish strength also controls how frosted Glass appears.
 - **Five App Icon Styles**: Keep each app's artwork in its own colors (Color), repaint it in two tones of the tile (Tinted), or draw every app as a one-color glyph on a tile in your theme color (Themed) or in near-gray (Monochrome), or on a see-through glass tile (Glass). Glyphs come from the app's own symbolic icon where it ships one, a symbolic icon from an installed theme such as Papirus, or a cut-out of the app's logo.
-- **A Normal Icon Theme**: The output is a standard freedesktop theme of scalable SVGs. GTK, Qt and KDE apps can all use it, and any name it does not provide falls back to `hicolor`.
-- **Safe Builds**: Each run replaces the previous theme in one step, so nothing is ever half written. The build only writes to a directory it created itself.
+- **Output**: The output is a standard freedesktop theme of scalable SVGs. GTK, Qt and KDE apps can all use it, and any name it does not provide falls back to `hicolor`.
+- **Theme Updates**: Each run replaces the previous theme in one step. The build only writes to a directory it created itself.
 
 <figure style={{ textAlign: 'center' }}>
   <ThemedImage
@@ -139,8 +137,6 @@ It is a generator, not a full hand-drawn app set. Apps keep their shipped artwor
 To match the folders of other icon themes (Papirus, Breeze, Adwaita, Tela, Colloid) to your colors, see [Icon Theming](../dms/icon-theming.mdx) in the DMS docs. That is a DMS feature and does not need Dux Icons.
 
 ## Contributing
-
-Dux Icons is open source and welcomes contributions:
 
 - **Source Code**: [GitHub Repository](https://github.com/duxlabs-dev/dux-icons)
 - **Issues**: Report bugs and request features on GitHub

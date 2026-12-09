@@ -16,7 +16,7 @@ import Hero from '@site/src/components/Hero';
   hideTitle={true}
 />
 
-Dux Modular Shell can be installed on NixOS either system-wide using the NixOS module or per-user using home-manager. This guide covers both flake-based installation methods.
+The Dux Modular Shell flake provides a NixOS module for system-wide installs and a home-manager module for per-user installs.
 
 :::info[Native NixOS module]
 For a system-wide install on NixOS 26.11, use the [module included in nixpkgs](./nixos.mdx). The upstream flake uses the options documented below.
@@ -24,10 +24,8 @@ For a system-wide install on NixOS 26.11, use the [module included in nixpkgs](.
 
 ## Installation Methods
 
-Choose one of the following installation methods based on your needs:
-
-- **NixOS Module**: System-wide installation, ideal for multi-user systems or when you want DMS available to all users
-- **Home-Manager Module**: Per-user installation, ideal for single-user setups or when you want user-specific configurations
+- **NixOS Module**: System-wide installation
+- **Home-Manager Module**: Per-user installation
 
 ## Installation
 
@@ -83,7 +81,7 @@ In your configuration, enable Dux Modular Shell:
 programs.dank-material-shell.enable = true;
 ```
 
-That's it! Rebuild your system (or standalone home-manager configuration) and Dux Modular Shell will be installed  with sensible defaults.
+Rebuild to apply the configuration.
 
 ## niri Integration
 
@@ -150,7 +148,7 @@ You should not use both `systemd.enable` and `niri.enableSpawn` at the same time
 
 ### Config includes
 
-Dux Modular Shell's niri home-manager module has a "hack" for config includes support under the `programs.dank-material-shell.niri.includes` option set.
+Configure niri includes through `programs.dank-material-shell.niri.includes` in the home-manager module.
 
 :::warning[enableKeybinds overwrites config.kdl]
 It is not recommended to use both `niri.includes` (which is enabled by default) and `niri.enableKeybinds`, as the latter one is less flexible and may introduce conflicts.
@@ -158,10 +156,8 @@ It is not recommended to use both `niri.includes` (which is enabled by default) 
 Also note that this will overwrite your `~/.config/niri/config.kdl`, so your niri-flake generated files will be in `~/.config/niri/hm.kdl` instead (or whatever else you define in `originalFileName`).
 :::
 
-In most cases, it should work out of the box, but configuration options are available.
-
 :::tip[Generating Include Files]
-The files in `filesToInclude` are included with `optional=true`, so niri skips any that are missing, but their settings don't apply until they exist. If you're not generating them through home-manager, use [`dms setup`](./cli-setup.mdx) to deploy the defaults — or generate individual files like `dms setup binds`, `dms setup colors`, etc.
+The files in `filesToInclude` are included with `optional=true`, so niri skips any that are missing, but their settings don't apply until they exist. If you're not generating them through home-manager, use [`dms setup`](./cli-setup.mdx) to deploy the defaults - or generate individual files like `dms setup binds`, `dms setup colors`, etc.
 
 `dms/animations.kdl` is written by a full `dms setup` and by the [Animations](./compositors.mdx#compositor-animations) page. Until it has content, your niri-flake animations or niri's defaults apply.
 :::
@@ -207,8 +203,6 @@ The configuration options below work for **both** the NixOS module and the home-
 - **NixOS module**: Installs packages system-wide; the shell UI and its dux-qt-base runtime are embedded in the `dms` package
 - **Home-manager module**: Additionally supports plugins, default settings, and default session configuration
 :::
-
-Dux Modular Shell provides numerous configuration options to customize your installation. Here are the main options:
 
 ### Feature Toggles
 
@@ -300,7 +294,7 @@ Install Dux Modular Shell plugins declaratively. There are two methods:
 
 #### Method 1: Using the Plugin Registry (Recommended)
 
-The [dms-plugin-registry](https://github.com/duxlabs-dev/dux-plugin-registry) flake provides all community plugins as packages with daily updates. This is the simplest way to install plugins using Nix.
+The [dms-plugin-registry](https://github.com/duxlabs-dev/dux-plugin-registry) flake provides all community plugins as packages with daily updates.
 
 First, add the plugin registry as a flake input:
 

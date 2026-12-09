@@ -19,11 +19,9 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
   hideTitle={true}
 />
 
-Welcome to Dux! This guide will help you get started with installing and configuring the Dux suite on your system.
-
 ## Quick Installation
 
-The fastest way to get started is with our one-line installer:
+Run the installer:
 
 ```bash
 curl -fsSL https://install.duxlabs.dev | sh
@@ -41,21 +39,21 @@ curl -fsSL https://install.duxlabs.dev | sh
   <figcaption>Dux interactive installer</figcaption>
 </figure>
 
-This will:
+The installer will:
 
 - Install all dependencies for your distribution
-- Set up Dux Modular Shell, dsearch, matugen, and other optional enrichments.
+- Set up Dux Modular Shell, dsearch, matugen, and optional components.
 - Configure your chosen compositor (niri, Hyprland) and terminal (Ghostty, Kitty, Alacritty)
 
 :::tip
 
-The installer adds the appropriate repository (AUR, COPR, OBS, or PPA) for your distro—updates are managed through your normal package manager afterwards. On Fedora Atomic and bootc images, the installer does not change the system image: it prints the `rpm-ostree install` commands to run, and after you reboot and run it again it picks up with your earlier choices. See [Fedora Atomic & bootc images](./duxinstall.mdx#fedora-atomic--bootc-images). If you install DMS directly from packages, run [`dms setup`](./dms/cli-setup.mdx) to generate starter compositor and terminal configs (niri/Hyprland only). You can also deploy individual configs like `dms setup binds` or `dms setup colors`. Other compositors like sway, mangowm, labwc, and Miracle WM are supported—see [manual configuration](./dms/installation.mdx#post-install).
+The installer adds the appropriate repository (AUR, COPR, OBS, or PPA) for your distro - updates are managed through your normal package manager afterwards. On Fedora Atomic and bootc images, the installer does not change the system image: it prints the `rpm-ostree install` commands to run, and after you reboot and run it again it picks up with your earlier choices. See [Fedora Atomic & bootc images](./duxinstall.mdx#fedora-atomic--bootc-images). If you install DMS directly from packages, run [`dms setup`](./dms/cli-setup.mdx) to generate starter compositor and terminal configs (niri/Hyprland only). You can also deploy individual configs like `dms setup binds` or `dms setup colors`. DMS also runs on other Wayland compositors with layer-shell support; see [manual configuration](./dms/compositors.mdx#other-compositors).
 
 :::
 
 ## Manual Installation
 
-Manual installation is also supported, and simple. See the installation section for each component:
+To install individual components, see:
 
 - [Dux Modular Shell Installation](./dms/installation.mdx)
 - [dsearch Installation](./dsearch/installation.mdx)

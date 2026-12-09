@@ -16,7 +16,7 @@ import Hero from '@site/src/components/Hero';
   hideTitle={true}
 />
 
-The `dms doctor` command diagnoses your DMS installation, verifies dependencies, and checks system configuration. Use it to troubleshoot issues or verify your setup is complete.
+Run `dms doctor` to check your DMS installation, dependencies, and system configuration.
 
 ## Usage
 
@@ -41,7 +41,7 @@ dms doctor -j        # JSON output for scripting
 
 ### Operating System
 
-All GNU/Linux distributions are supported - this information is purely informational.
+Reports the detected distribution.
 
 ### Architecture
 
@@ -61,7 +61,7 @@ DMS CLI is the backend and command-line interface for DMS. Its version should ma
 
 ### Quickshell
 
-Quickshell is the framework DMS is built on. DMS runs it from **dux-qt-base**, Dux's fork of Quickshell built as a shared library (`libdux-qt-base.so.0`). The `dms` binary loads the library itself and runs the UI in its own process, so no `quickshell` package or `qs` binary is needed. This check reports the version of that runtime; `dms doctor --verbose` also shows which library file is in use.
+DMS is built on Qt and runs its UI through **dux-qt-base**, a Qt Quick runtime built as a shared library (`libdux-qt-base.so.0`). The `dms` binary loads the library itself and runs the UI in its own process, so no `quickshell` package or `qs` binary is needed. This check reports the version of that runtime; `dms doctor --verbose` also shows which library file is in use.
 
 **Not installed** means `dms` found no `libdux-qt-base.so.0`, and `dms run` will not start without it. Running the UI on upstream Quickshell with `dms run --qs-child` is unsupported, and the doctor still reports dux-qt-base as missing. See [UI runtime](./cli-process-management.mdx#ui-runtime).
 
@@ -128,9 +128,9 @@ Checks whether the DMS package repositories on this system still point at the le
 
 ## Compositor Checks
 
-All wayland compositors that implement the [layer shell protocol](https://wayland.app/protocols/wlr-layer-shell-unstable-v1) are supported, with varying feature sets.
+All Wayland compositors that implement the [layer shell protocol](https://wayland.app/protocols/wlr-layer-shell-unstable-v1) are supported, with varying feature sets.
 
-### Supported Compositors
+### Detected Compositors {#supported-compositors}
 
 | Compositor | Detection | Version Parsing |
 |------------|-----------|-----------------|
@@ -222,7 +222,7 @@ Required for external monitor brightness control, on most distributions requires
 
 ### qt6-imageformats
 
-Qt image format plugins adding WebP, TIFF, GIF, JP2, and ICNS support — used for wallpapers, notification images, and previews.
+Qt image format plugins adding WebP, TIFF, GIF, JP2, and ICNS support - used for wallpapers, notification images, and previews.
 
 | Distribution | Package |
 |------|---------|
@@ -250,7 +250,7 @@ Detected terminals (in priority order): `ghostty`, `kitty`, `alacritty`, `foot`,
 
 ### matugen
 
-DMS leverages Matugen with custom color enrichment (dank16) to generate themes for itself and various applications, terminals and IDEs.
+DMS uses Matugen and dank16 to generate colors for the shell, applications, terminals, and editors.
 
 ### cava
 
@@ -264,10 +264,10 @@ Required to enrich calendar with events from local, CalDAV, or other sources sup
 
 Required for dynamic GTK3 theming: DMS copies the theme (light and dark variants) into `~/.local/share/themes` and patches the copies with your generated colors, so GTK3 apps follow the system color-scheme live. The row shows which mode is active:
 
-- **Installed** (user copy) — dynamic theming is active.
-- **Installed** (system copy) — installed via your package manager; DMS creates the user copy the next time GTK theming applies.
-- **Missing adw-gtk3(-dark)** — only one variant found; dynamic theming needs both.
-- **Not installed** — GTK3 falls back to a global `dank-colors.css` import; colors still apply, without live light/dark switching.
+- **Installed** (user copy) - dynamic theming is active.
+- **Installed** (system copy) - installed via your package manager; DMS creates the user copy the next time GTK theming applies.
+- **Missing adw-gtk3(-dark)** - only one variant found; dynamic theming needs both.
+- **Not installed** - GTK3 falls back to a global `dank-colors.css` import; colors still apply, without live light/dark switching.
 
 | Distribution | Package |
 |------|---------|
@@ -275,7 +275,7 @@ Required for dynamic GTK3 theming: DMS copies the theme (light and dark variants
 | Fedora | `adw-gtk3-theme` |
 | NixOS | `adw-gtk3` |
 
-Debian, Ubuntu, and openSUSE do not package it; extract an [upstream release](https://github.com/lassekongo83/adw-gtk3/releases) into `~/.local/share/themes` instead — DMS uses it from there directly.
+Debian, Ubuntu, and openSUSE do not package it; extract an [upstream release](https://github.com/lassekongo83/adw-gtk3/releases) into `~/.local/share/themes` instead - DMS uses it from there directly.
 
 See [Application Themes](./application-themes.mdx#gtk-applications) for details.
 
@@ -406,7 +406,7 @@ It reports OK with `Provided by DMS`, and Info when gnome-control-center or anot
 Used to set the Qt platform theme - usually one of `gtk3`, `qt6ct`, `qtengine`, or `kde`. This will define how QT applications are themed. Including some elements of DMS (such as icon themes)
 
 :::warning[qt6ct vs qt6ct-kde]
-`qt6ct-kde` is the **package name** (AUR), not a theme value — the value Qt expects is `qt6ct`. With `qt6ct-kde` set as the value, Qt apps load no platform theme at all: palettes stay unstyled and icon lookups fail, which shows up in Quickshell tray menus as black/magenta placeholder icons. `dms doctor` flags this misconfiguration and prints the fix.
+`qt6ct-kde` is the **package name** (AUR), not a theme value - the value Qt expects is `qt6ct`. With `qt6ct-kde` set as the value, Qt apps load no platform theme at all: palettes stay unstyled and icon lookups fail, which shows up in Quickshell tray menus as black/magenta placeholder icons. `dms doctor` flags this misconfiguration and prints the fix.
 :::
 
 When the variable is set, `dms doctor` also verifies that the plugin it names actually exists in the plugin directory Qt searches (asked via `qmake`/`qtpaths`), warning with the expected path on a miss. Without Qt development tools installed, the check reports "Cannot verify" instead of guessing.
@@ -432,7 +432,7 @@ With `qtengine`, it checks the Qt5 and Qt6 plugins and whether `~/.config/qtengi
 
 ### QS_ICON_THEME
 
-Optional environment variable to set the icon theme for DMS only. Will not effect other applications.
+Sets the icon theme for DMS only.
 
 ### XDG_MENU_PREFIX {/* #xdg-menu-prefix */}
 

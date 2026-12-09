@@ -32,7 +32,7 @@ Before switching `dms`, the current settings, plugins, themes, session and cache
 
 Only a change to `dms` takes a backup. Switching `quickshell`, `dms-greeter` or another package alone does not touch your settings, so no archive is written. The archives use the `dms backup` format and can be restored at any time with `dms backup restore <archive>`.
 
-**Going to beta is safe.** Beta upgrades your settings the same way a new release would.
+Beta upgrades your settings the same way a new release would.
 
 **Going back to stable can lose options.** Stable does not know settings added or renamed on beta and drops them on its next save. When a backup from your last stable run exists, `dms switch stable` offers to restore it after the switch. Your beta settings stay in the beta backup, so switching to beta again and restoring that archive with `dms backup restore` is always possible. With `-y` the current settings are kept and no restore is offered.
 

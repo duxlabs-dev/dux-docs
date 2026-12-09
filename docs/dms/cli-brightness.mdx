@@ -15,7 +15,7 @@ import Hero from '@site/src/components/Hero';
   hideTitle={true}
 />
 
-The `dms brightness` command provides a unified interface for controlling brightness across different device types. It's a replacement for tools like `brightnessctl` and `ddcutil`, supporting backlight devices, LEDs, and DDC/I2C monitors.
+Use `dms brightness` to list, read, and set brightness for backlights, LEDs, and DDC/I2C monitors.
 
 ## Overview
 
@@ -24,13 +24,6 @@ The `dms brightness` command provides a unified interface for controlling bright
 - **LED devices**: Keyboard backlights, indicator LEDs (e.g., `asus::kbd_backlight`, `phy0-led`)
 - **DDC/I2C monitors**: External monitors via DDC/CI protocol (requires `--ddc` flag)
 - **Software (gamma) devices**: Outputs with no backlight and no DDC/CI, such as OLED panels without a working backlight device or monitors without DDC/CI. Dimmed through the gamma ramp by the running shell, not the standalone CLI (see [Software Brightness](#software-brightness))
-
-**Key Features**:
-- List all brightness devices with current values
-- Get and set brightness for specific devices
-- Support for exponential brightness scaling for more natural perception
-- Fast operation for backlight/LED devices
-- Optional DDC/I2C support for external monitors
 
 ## Quick Start
 
@@ -104,8 +97,6 @@ dms brightness list
 # Include external DDC/I2C monitors (slower)
 dms brightness list --ddc
 ```
-
-**Note**: The `--ddc` flag causes the command to scan for external monitors via DDC/I2C, which takes longer than listing backlight/LED devices.
 
 ### `dms brightness get`
 
@@ -212,8 +203,6 @@ dms brightness get ddc:monitor-name --ddc
 dms brightness set ddc:monitor-name 60 --ddc
 ```
 
-**Note**: DDC operations are slower than backlight operations due to the I2C communication protocol. Expect a slight delay when setting brightness on external monitors.
-
 ## Software Brightness
 
 Monitors that have neither a backlight nor DDC/CI, such as OLED panels without a working backlight device or monitors without DDC/CI, get a `software:<output>` device. It dims the output by scaling its gamma ramp instead of driving hardware.
@@ -279,21 +268,6 @@ dms ipc call night gamma        # print the current value
 
 Values range from 0.5 to 2.0, 1.0 is neutral. The same sliders are in Settings > Displays > Gamma Control. Setting both back to 1.0 with night mode off and no output software-dimmed releases the gamma protocol so tools like wl-gammarelay can bind it again.
 
-## Comparison with Other Tools
-
-### vs brightnessctl
-
-- **Same functionality** for backlight and LED devices
-- **Simpler device identification** (class:name format)
-- **Exponential scaling** built-in
-- **DDC/I2C support** in the same tool
-
-### vs ddcutil
-
-- **Same functionality** for DDC/I2C monitors
-- **Faster** for simple brightness operations
-- **Unified interface** with backlight devices
-
 ## Troubleshooting
 
 ### Permission Denied
@@ -342,16 +316,6 @@ If external monitors don't respond:
 dms brightness [command] [flags]
 ```
 
-**Available Commands**:
-- `list`: List all brightness devices
-- `get <device_id>`: Get brightness for a device
-- `set <device_id> <percent>`: Set brightness for a device
-
 **Global Flags**:
 - `-c, --config <path>`: Specify custom DMS config directory
 - `-h, --help`: Show help
-
-**Command-Specific Flags**:
-- `--ddc`: Include DDC/I2C monitors (available on all commands)
-- `--exponential`: Use exponential scaling (set command only)
-- `--exponent <value>`: Custom exponent value (set command only, default: 1.2)

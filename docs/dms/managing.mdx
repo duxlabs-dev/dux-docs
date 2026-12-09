@@ -16,11 +16,9 @@ import Hero from '@site/src/components/Hero';
   hideTitle={true}
 />
 
-This guide covers how to manage, update, and configure Dux Modular Shell after installation.
-
 ## Service Management
 
-DMS can run as a systemd user service or be launched manually. The `dms` CLI handles both transparently - commands like `dms restart` work regardless of how DMS was started.
+DMS can run as a systemd user service or start from your compositor. `dms restart` works with either method.
 
 :::tip[Dux Installer Users]
 
@@ -30,7 +28,7 @@ If you installed via the [Dux Installer](../duxinstall.mdx), DMS is configured a
 
 ### Systemd (Recommended)
 
-Systemd provides automatic startup, proper session integration, and logging via journalctl.
+Systemd manages startup and session lifetime, with logs available through `journalctl`.
 
 **Enable and start:**
 
@@ -65,7 +63,7 @@ If using systemd, remove any `dms run` / `spawn "dms" "run"` lines from your com
 
 #### niri: Per-Session Control
 
-niri has proper systemd session integration. You can make DMS only start under niri (not Plasma, GNOME, etc.):
+To start DMS with niri only:
 
 ```bash
 dms systemd enable --compositor niri
@@ -140,7 +138,7 @@ dms kill
 
 ## UI Configuration Directory
 
-The Quickshell UI is embedded in the `dms` binary and extracted at runtime, so no separate shell installation is required. The config directory resolves in order:
+The QML UI is embedded in the `dms` binary and extracted at runtime, so no separate shell installation is required. The config directory resolves in order:
 
 1. `-c <dir>` on any `dms` command
 2. `DMS_SHELL_DIR` environment variable
@@ -163,7 +161,7 @@ Configs at `~/.config/quickshell/dms` or in system XDG paths are no longer disco
 
 :::info[Config Directory Migration]
 
-Starting in v2.0, user configuration directories have moved from `~/.config/DankMaterialShell` to `~/.config/dms` (and similarly under `~/.local/state/dms`, `~/.cache/dms`, and `~/.local/share/dms`). On first launch, DMS automatically migrates existing configuration and leaves a compatibility symlink behind (`~/.config/DankMaterialShell -> dms`), ensuring older scripts and companion tools continue to work seamlessly.
+Starting in v2.0, user configuration directories have moved from `~/.config/DankMaterialShell` to `~/.config/dms` (and similarly under `~/.local/state/dms`, `~/.cache/dms`, and `~/.local/share/dms`). On first launch, DMS automatically migrates existing configuration and leaves a compatibility symlink behind (`~/.config/DankMaterialShell -> dms`), so older scripts and companion tools can use the old paths.
 
 :::
 
@@ -244,7 +242,7 @@ By default, your DMS settings are stored in `settings.json`. You may opt to spli
     DMS will now automatically source all `json` files from `config.d/`. You can proceed moving your settings from `settings.json` to your desired files.
 
 :::note
-Keep in mind that it is recommend to save a duplicate of the moved settings before removing the original values from their old file.
+Back up your settings before moving them.
 :::
 
 ### File order
@@ -317,10 +315,7 @@ dms
 
 ## After Updating
 
-1. Restart DMS: `dms restart`
-2. Check [release notes](https://github.com/duxlabs-dev/dux-shell/releases) for breaking changes
-3. Review Settings if new options are available
-4. Update plugins if needed
+Run `dms restart` and check the [release notes](https://github.com/duxlabs-dev/dux-shell/releases) for breaking changes.
 
 ## Uninstalling
 

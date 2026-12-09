@@ -15,16 +15,7 @@ import Hero from '@site/src/components/Hero';
   hideTitle={true}
 />
 
-The `dms` command provides process management functionality for running, restarting, and killing Dux Modular Shell instances. These commands manage the DMS backend server, which in turn spawns and manages the UI process as a child, configuring IPC communication between them.
-
-## Overview
-
-Dux Modular Shell consists of a Go backend server that spawns and manages the UI frontend as a child process. The UI runs on **dux-qt-base** (`libdux-qt-base.so.0`), Dux's fork of Quickshell built as a shared library, which `dms` loads into its own UI process (`dms qs`). No `quickshell` package or separate `qs` process is involved. The process management commands orchestrate both components:
-- Launching the DMS backend server
-- Spawning the UI as a child process with DMS configuration
-- Configuring IPC communication between backend and frontend
-- Restarting both processes to apply configuration changes
-- Managing daemon and session modes
+Use `dms run`, `dms restart`, and `dms kill` to start, restart, and stop the backend and UI.
 
 ## Quick Start
 
@@ -82,7 +73,7 @@ dms run --session
 
 ### UI runtime
 
-The UI runs on dux-qt-base, the DMS build of Quickshell, loaded as a library inside the `dms` process. `dms run` looks for `libdux-qt-base.so.0` embedded in `dms`, next to the `dms` binary, then in the system library directories. If none is found, it refuses to start and asks you to install the `dux-qt-base` package.
+The Qt Quick UI runs on dux-qt-base, loaded as a library inside the `dms` process. `dms run` looks for `libdux-qt-base.so.0` embedded in `dms`, next to the `dms` binary, then in the system library directories. If none is found, it refuses to start and asks you to install the `dux-qt-base` package.
 
 `--qs-child` runs upstream Quickshell as the UI process instead. This is unsupported: features that need dux-qt-base are missing or degrade to warnings. Use it only when dux-qt-base is not packaged for your system.
 
@@ -115,18 +106,6 @@ dms restart [flags]
 dms restart
 ```
 
-**What it does**:
-1. Terminates the DMS backend server (which also kills its UI child process)
-2. Cleans up any orphaned UI processes if needed
-3. Relaunches the backend, which spawns a fresh UI instance
-4. Re-establishes IPC communication
-
-**Use cases**:
-- After modifying DMS configuration files
-- After updating themes or plugins
-- When the shell becomes unresponsive
-- After applying compositor changes that affect DMS
-
 ### `dms kill`
 
 Kill the DMS backend server (which automatically terminates its UI child process) without restarting.
@@ -144,12 +123,6 @@ dms kill [flags]
 # Kill all DMS instances
 dms kill
 ```
-
-**Use cases**:
-- Stopping DMS before logging out
-- Cleaning up stuck processes
-- Switching to a different desktop environment
-- Troubleshooting process issues
 
 ## Running DMS at Login
 
@@ -319,18 +292,9 @@ When the compositor exits, the DMS backend should automatically terminate, which
 dms [command] [flags]
 ```
 
-**Process Management Commands**:
-- `run [flags]`: Launch the DMS backend and UI
-- `restart`: Kill and relaunch DMS
-- `kill`: Kill all running DMS instances
-
 **Global Flags**:
 - `-c, --config <path>`: Specify custom DMS config directory
 - `-h, --help`: Show help
-
-**Run Command Flags**:
-- `-d, --daemon`: Run in daemon mode
-- `--session`: Session managed mode
 
 ## Other CLI Commands
 

@@ -53,7 +53,7 @@ Dux Greeter is available in the AUR as a prebuilt binary package or a source (`-
 paru -S dux-greeter-bin
 ```
 
-`dux-greeter-bin` installs a prebuilt binary from the latest tagged release, so there is nothing to compile. This is the fastest way to install and the recommended option for most users.
+`dux-greeter-bin` installs a prebuilt binary from the latest tagged release.
 
 </TabItem>
 <TabItem value="git" label="Latest Development Build">
@@ -355,7 +355,7 @@ NixOS has dedicated documentation with two installation methods:
 
 :::note
 
-Install Dux Greeter from our R2-backed Dux Labs XBPS repository or build it from source. Stable and git packages conflict; both provide `/usr/bin/dms-greeter`.
+Install Dux Greeter from the Dux XBPS repository or build it from source. Stable and git packages conflict; both provide `/usr/bin/dms-greeter`.
 
 :::
 
@@ -490,7 +490,7 @@ If you previously added a manual `/usr/lib/sysusers.d/dms-greeter.conf` workarou
 ### Dux Installer Users
 (Niri and Hyprland users only)
 
-`dms-greeter` is an **opt-in** component in the Dux Installer. It can be toggled on during the installation process, but is skipped by default to ensure users consciously choose to enable it (since it replaces your current display manager).
+`dms-greeter` is optional in the Dux Installer and off by default. Enabling it replaces your current display manager.
 
 
 If you enable `dms-greeter` in the Dux Installer, the full greeter setup (permissions, ACLs, greetd configuration, service enablement) runs automatically at the end of the install process. No further steps are required.
@@ -568,7 +568,7 @@ After installing the package, run these two commands to complete setup:
 dms-greeter enable
 ```
 
-This will:
+The installer will:
 - Configure `/etc/greetd/config.toml` with the correct compositor command
 - Disable conflicting display managers (gdm, lightdm, sddm)
 - Enable and start the greetd service
@@ -579,7 +579,7 @@ This will:
 dms-greeter sync
 ```
 
-This will:
+The installer will:
 - Install `acl` (if not already installed)
 - Add your user to the `greeter` group (if needed)
 - Set up ACL permissions on parent directories for greeter access

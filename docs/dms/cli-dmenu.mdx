@@ -106,7 +106,7 @@ printf '%s\n' a b c | dms dmenu --format d
 | `--dump` | Apply `--select` against the item list and print the result immediately; no UI is ever shown |
 | `--print-info` | Also print an accepted row's `info` metadata on a second line |
 
-`--dump` is useful for testing a filter non-interactively, or for scripts that want dmenu's `--select` filtering behavior without paying for a picker UI at all.
+`--dump` is useful for testing a filter non-interactively, or for scripts that want dmenu's `--select` filtering behavior without opening the picker.
 
 ```bash
 # Print every item containing "firefox", no UI shown

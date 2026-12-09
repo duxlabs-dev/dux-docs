@@ -17,7 +17,7 @@ import Hero from '@site/src/components/Hero';
   hideTitle={true}
 />
 
-Dux Modular Shell (dms) is a Wayland desktop shell built with [Quickshell](https://quickshell.org/) and [Go](https://go.dev/). It serves a purpose similar to GNOME Shell or KDE Plasma, providing a unified interface for launching applications, managing windows, managing hardware interfaces, notifications, and much more.
+Dux Modular Shell (DMS) is a Wayland desktop shell built with Qt and [Go](https://go.dev/), using [dux-qt-base](../qtbase/index.mdx). It runs on any Wayland compositor with layer-shell support and provides the bar, launcher, notifications, lock screen, and system controls. Feature availability varies by compositor; see [Compositor Setup](./compositors.mdx).
 
 ## General Features
 
@@ -42,13 +42,11 @@ Dux Modular Shell (dms) is a Wayland desktop shell built with [Quickshell](https
 - System sounds (such as notifications, volume changes, etc.)
 - Mpris media controls with audio visualization
 - Browser picker modal for URL handling with default browser selection
-- Dozens of widgets and plugins available to allow virtually any feature you can imagine.
-
-*There's really too much to list, but those are some of the highlights!*
+- Plugins for additional widgets and launcher functions
 
 ## Architecture
 
-Dux Modular Shell uses a client-server architecture where a Go backend (`dms`) manages system integrations and spawns the Quickshell-based UI as a child process. The UI runs on dux-qt-base, Dux's fork of Quickshell built as a shared library that `dms` loads itself (`dms qs`), so no separate `quickshell` install is needed. Communication happens over Unix socket using REQ/REP and PUB/SUB patterns.
+Dux Modular Shell uses a client-server architecture where a Go backend (`dms`) manages system integrations and spawns the Qt Quick UI as a child process. That process (`dms qs`) loads [dux-qt-base](../qtbase/index.mdx) as a shared library. Communication happens over Unix socket using REQ/REP and PUB/SUB patterns.
 
 <div style={{overflowX: 'auto', maxWidth: '100%'}}>
 
@@ -57,7 +55,7 @@ flowchart TB
     DMS[dms]
 
     subgraph UI[" "]
-        QS["dux-qt-base<br/>Quickshell runtime, Qt6"]
+        QS["dux-qt-base<br/>Qt Quick runtime"]
         QML[QML App]
         SOCK[Unix Socket<br/>REQ/REP & PUB/SUB]
     end
@@ -114,19 +112,12 @@ flowchart TB
 
 </div>
 
-**Key Points:**
-
-- **dms** spawns the UI as a child process, running on **dux-qt-base** (Dux's Quickshell fork, loaded as a shared library)
-- **dms** and **Quickshell** both integrate with Wayland and D-Bus APIs independently
-- **dms** fills gaps that Quickshell doesn't handle natively
-- Communication between QML app and dms backend happens via Unix socket
-
 ### Component Overview
 
 | Component | Role |
 | --- | --- |
-| **Dux Modular Shell - Quickshell** | Frontend powering widgets, modals, and user experience. |
-| **dux-qt-base** | Dux's fork of Quickshell, built as a shared library that `dms` loads to run the frontend. |
+| **Dux Modular Shell - UI** | Qt Quick frontend for widgets, modals, and settings. |
+| **dux-qt-base** | Qt Quick runtime loaded by `dms` to run the frontend. |
 | **Dux Modular Shell - Backend (cli)** | Bridges DBus, Wayland, and plugin APIs - also a management CLI |
 | **dgop** | System telemetry library built into the backend for resource widgets. |
 | **dsearch** | Optional filesystem search engine used by the Spotlight launcher. |
@@ -169,6 +160,4 @@ The desktop entry file (`dms-open.desktop`) follows the [freedesktop.org Desktop
 
 ## Next Steps
 
-Continue with [Installation](./installation.mdx) to get Dux Modular Shell running on your system.
-
-Dux Modular Shell is open source and welcomes contributions ranging from core code changes to new widgets and plugins to documentation improvements.
+See [Installation](./installation.mdx).

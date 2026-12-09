@@ -1,6 +1,6 @@
 ---
 title: Usage
-description: Launch DGOP and manage system power
+description: Query system metrics with the dgop CLI and API
 sidebar_position: 4
 ---
 
@@ -35,11 +35,9 @@ The `dgop` API provides a documentation endpoint, with a full openapi 3.1 specif
   <figcaption>Interactive OpenAPI documentation interface</figcaption>
 </figure>
 
-It is guaranteed to be up to date so it's the best way to reference API usage.
-
 ## CLI Usage
 
-Dux GOP provides a comprehensive command-line interface for querying system metrics. All commands support JSON output via the `--json` flag for easy integration with scripts and applications.
+Use the CLI to query system metrics. Add `--json` for JSON output.
 
 ### Basic Commands
 
@@ -134,7 +132,7 @@ dgop meta --modules cpu,processes --json
 dgop meta --modules cpu,processes --cpu-cursor abc123 --proc-cursor def456 --json
 ```
 
-This ensures CPU percentages reflect actual usage between samples rather than system-wide averages.
+CPU percentages are calculated over the interval between calls.
 
 ### Interactive Monitor
 

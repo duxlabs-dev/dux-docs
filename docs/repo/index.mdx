@@ -21,8 +21,7 @@ import TabItem from '@theme/TabItem';
 
 # Dux Labs Package Repository
 
-The **Dux Labs Repository** provides pre-built packages for **Dux Modular Shell** and **niri**! \
-Dux Modular Shell is now available on more distributions than ever before!
+The **Dux Labs Repository** provides packages for Dux Modular Shell, its companion apps, and niri.
 
 - [**Arch Linux**](https://archlinux.org/) | [**Fedora**](https://fedoraproject.org/) | [**Enterprise Linux 10**](https://www.centos.org/) | [**OpenSUSE**](https://www.opensuse.org/)
 - [**Debian**](https://www.debian.org/) | [**Ubuntu**](https://ubuntu.com/) | [**Linux Mint**](https://linuxmint.com/) | [**Void Linux**](https://voidlinux.org/)
@@ -39,7 +38,7 @@ Dux Modular Shell is now available on more distributions than ever before!
 - [**Niri-git**](https://github.com/niri-wm/niri): Development build of niri
 
 ### Core Framework
-- [**dux-qt-base**](https://github.com/duxlabs-dev/dux-qt-base): Dux's fork of Quickshell built as a shared library (`libdux-qt-base.so.0`). `dms`, `dfiles`, `dedit`, `dcal`, and `dms-greeter` load it and run their UI in their own process, so they no longer need a `quickshell` package or a `qs` executable
+- [**dux-qt-base**](https://github.com/duxlabs-dev/dux-qt-base): Dux's fork of Quickshell built as a shared library (`libdux-qt-base.so.0`). `dms`, `dfiles`, `dedit`, `dcal`, and `dms-greeter` load it and run their UI in their own process, so they no longer need a `quickshell` package or a `qs` executable. See [Dux Qt Base](../qtbase/index.mdx) to run your own QML on it
 - [**dux-qt-base-git**](https://github.com/duxlabs-dev/dux-qt-base): Development build of dux-qt-base
 
 The DMS, Dux Files, Dux Edit, Dux Calendar, and Dux Greeter packages pull dux-qt-base in automatically, so you normally never install it by hand. Its package name depends on the distribution:
@@ -65,11 +64,11 @@ The legacy `avengemedia` repositories (COPR `avengemedia/*`, OBS `home:AvengeMed
 
 ### Utilities
 - [**dgop**](https://github.com/duxlabs-dev/dux-gop): Stateless CPU/GPU monitor system by Dux Labs
-- [**dsearch**](https://github.com/duxlabs-dev/dux-search): a Blazingly fast filesystem search tool by Dux Labs
-- [**Dux Calendar**](https://github.com/duxlabs-dev/dux-calendar) (`dcal`): Standalone calendar app for Local, Google, Microsoft, CalDAV, and iCloud — packages **`dcal`** and **`dcal-git`**
-- [**Dux Files**](https://github.com/duxlabs-dev/dux-files) (`dfiles`): File manager with the Dux Modular Shell look — packages **`dux-files`** and **`dux-files-git`**
-- [**Dux Edit**](https://github.com/duxlabs-dev/dux-edit) (`dedit`): Text and document editor with the Dux Modular Shell look — packages **`dux-edit`** and **`dux-edit-git`**
-- [**Dux Icons**](https://github.com/duxlabs-dev/dux-icons) (`dux-icons`): Icon theme generator that follows your Material colors — package **`dux-icons`** (stable only)
+- [**dsearch**](https://github.com/duxlabs-dev/dux-search): An indexed filesystem search service
+- [**Dux Calendar**](https://github.com/duxlabs-dev/dux-calendar) (`dcal`): Standalone calendar app for Local, Google, Microsoft, CalDAV, and iCloud - packages **`dcal`** and **`dcal-git`**
+- [**Dux Files**](https://github.com/duxlabs-dev/dux-files) (`dfiles`): File manager with the Dux Modular Shell look - packages **`dux-files`** and **`dux-files-git`**
+- [**Dux Edit**](https://github.com/duxlabs-dev/dux-edit) (`dedit`): Text and document editor with the Dux Modular Shell look - packages **`dux-edit`** and **`dux-edit-git`**
+- [**Dux Icons**](https://github.com/duxlabs-dev/dux-icons) (`dux-icons`): Icon theme generator that follows your Material colors - package **`dux-icons`** (stable only)
 - [**matugen**](https://github.com/InioX/matugen): Material Design 3 color palette generator for themes
 - [**xWayland-Satellite**](https://github.com/Supreeeme/xwayland-satellite): XWayland integration tool
 - [**xWayland-Satellite-git**](https://github.com/Supreeeme/xwayland-satellite): Development build of xWayland-Satellite
@@ -78,7 +77,7 @@ The legacy `avengemedia` repositories (COPR `avengemedia/*`, OBS `home:AvengeMed
 
 ### Installing Dux Modular Shell (DMS)
 
-For complete DMS installation instructions including repository setup, see the [Dux Modular Shell Installation Guide](../dms/installation.mdx).
+For DMS and repository setup, see the [Dux Modular Shell Installation Guide](../dms/installation.mdx).
 
 :::tip[Quick Start]
 
@@ -132,7 +131,7 @@ The new names exist only in the `duxlabs` repositories (`home:duxlabs-dev` on OB
 
 ### Installing Standalone Packages
 
-All packages in the Dux Labs repository can be installed independently. First, add the Dux Labs repository for your distribution, then install the packages you need.
+Add the repository for your distribution, then install the packages you need.
 
 :::note[xwayland-satellite is automatic]
 
@@ -463,8 +462,6 @@ Package availability may vary by distribution. Some packages may only be availab
 
 Niri packages are available in both stable and development variants. Supported on distributions where niri is not available in the official repositories.
 
-**xWayland-Satellite** is automatically installed as a dependency when installing **niri** or **niri-git**, providing XWayland integration out of the box.
-
 [**Wiki**](https://yalter.github.io/niri/) | [**GitHub**](https://github.com/niri-wm/niri)
 
 ## Repository Links
@@ -519,4 +516,4 @@ If you encounter issues with the repositories or packages:
 
 ## Contributing
 
-Interested in maintaining packages for other distributions? Contributions to the Dux Labs repository are welcome! Check out the [Contributing Guide](../contributing.mdx) to get started.
+To contribute packages, see [Contributing](../contributing.mdx).
