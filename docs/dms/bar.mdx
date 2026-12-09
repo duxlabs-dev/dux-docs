@@ -12,7 +12,8 @@ Each bar has its own interaction settings under **Settings → Bar → General**
 
 **Scroll wheel** (on by default) sets what scrolling over the bar does on each axis:
 
-- **Vertical** (default **Workspace**) and **Horizontal (Shift + scroll)** (default **Focus window**) offer **None**, **Workspace**, **Focus window** (on compositors that support stepping window focus), **Volume** and **Brightness** (when a brightness device is available).
+- **Vertical** (default **Workspace**) and **Horizontal** (default **Focus window**) offer **None**, **Workspace**, **Focus window** (on compositors that support stepping window focus), **Volume** and **Brightness** (when a brightness device is available).
+- Horizontal scroll responds to horizontal scroll input, such as a tilt wheel or a sideways touchpad swipe. `Shift + scroll` only triggers it while a DMS window holds keyboard focus, because Wayland delivers keyboard modifiers only to the focused client.
 - **Volume** scrolling uses the global **Volume step** setting under **Settings → Media Player**, shared with widgets that scroll volume.
 - **Brightness step** (`1%`–`25%`, default `5%`) is saved per bar. Scrolling brightness on a bar (or on its **Battery** or **Control Center** widget) adjusts the brightness devices pinned to that bar's screen, or that screen's matching/default device when nothing is pinned; see [Pinned Devices](./cli-brightness#pinned-devices).
 - **Extend to screen edge** (on by default) includes the outer gap between the bar and the screen edge in the scroll area. Hidden on Island bars and while **Frame** is on.
@@ -26,7 +27,7 @@ Turn a widget's toggle off here — or turn off **Scroll wheel** (or set **Scrol
 
 **Media** starts with **Scroll wheel** set to **Nothing** (off) by default, so scrolling over it uses the bar's scroll action until you enable it.
 
-If a widget only handles vertical scrolling, **Shift + scroll** (horizontal) over that widget still passes through to the bar's horizontal scroll action.
+If a widget only handles vertical scrolling, horizontal scroll over that widget still passes through to the bar's horizontal scroll action.
 
 ## Click actions
 

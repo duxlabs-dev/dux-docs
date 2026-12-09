@@ -257,9 +257,15 @@ hl.bind("SHIFT + XF86MonBrightnessDown", hl.dsp.exec_cmd("dms ipc call brightnes
 
 When there is more than one brightness device, the brightness page in the Control Center has a pin button on each device. Pins belong to the screen the Control Center is open on, and decide what that screen's brightness controls change: the Control Center slider, scrolling on the bar (when its [scroll action](./bar#scroll-wheel) is **Brightness**) or on its **Control Center** or **Battery** widget, and `dms ipc call brightness set|increment|decrement` without a device while that screen has focus.
 
-Pin more than one device to move them together, for example a laptop panel and two external monitors. The most recently pinned device leads. The others follow at the same position within their own brightness range, so the first change brings them all to the same relative level. The on-screen display slider after a change and the Dank Island brightness control move the same devices.
+Pin a single device to lock the controls to that monitor, which is useful in multi-DDC setups. Pin two or more devices to move them together, for example a laptop panel and two external monitors. The most recently pinned device leads. The others follow at the same position within their own brightness range, so the first change brings them all to the same relative level. The on-screen display slider after a change and the Dank Island brightness control move the same devices.
 
-The **Clear All** button next to the close button in the page header clears every pin of that screen. Selecting a device that is not pinned on that screen clears its pins too, so the controls follow the selected device. Passing a device to the IPC call still changes only that device.
+Without a pin, the slider and brightness keys/IPC match the current monitor (the screen Control Center is open on, or the focused monitor for brightness keys/IPC): the internal panel, the software output matching it, or the sole external DDC monitor. This is the same device bar scroll uses.
+
+Clicking an unpinned device row temporarily switches only that Control Center slider to that device without removing saved pins or changing its configured target. Closing the Control Center, switching screens, toggling edit mode, or clicking back onto a configured or pinned device restores the slider.
+
+By default, each Control Center brightness slider uses **Screen / Pinned** in edit mode, following the screen's pinned devices or matching the current monitor automatically. Selecting a specific device in edit mode binds that slider to that device instead of screen pins.
+
+The **Clear All** button next to the close button in the page header clears every pin of that screen. Passing a device to the IPC call still changes only that device.
 
 ## Gamma and Contrast
 

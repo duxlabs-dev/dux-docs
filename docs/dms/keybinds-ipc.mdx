@@ -119,7 +119,7 @@ dms ipc call brightness toggleExponential
 dms ipc call brightness set 40 "software:DP-2"
 ```
 
-Without a device, `set`, `increment` and `decrement` change the devices pinned to the focused screen in the Control Center brightness page, or the default device when nothing is pinned. See [Pinned Devices](./cli-brightness.mdx#pinned-devices).
+Without a device, `set`, `increment` and `decrement` change the devices pinned to the focused screen in the Control Center brightness page. When nothing is pinned they match the focused monitor: the internal panel, the software output matching it, or the sole external DDC monitor, the same device bar scroll uses. See [Pinned Devices](./cli-brightness.mdx#pinned-devices).
 
 ### night
 
