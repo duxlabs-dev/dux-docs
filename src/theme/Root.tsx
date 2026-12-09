@@ -39,15 +39,19 @@ export default function Root({ children }: { children: React.ReactNode }) {
     // Wait for tabs to remount after hydration.
     const timer = setTimeout(() => {
       const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
-      let panel = target?.closest<HTMLElement>('[role="tabpanel"]');
+      if (!target) return;
+
+      let panel = target.closest<HTMLElement>('[role="tabpanel"]');
       let opened = false;
 
       while (panel) {
         const content = panel.parentElement;
+        if (!content) break;
+
         if (panel.hidden) {
           const index = Array.from(content.children).indexOf(panel);
           content.parentElement
-            .querySelector(':scope > [role="tablist"]')
+            ?.querySelector(':scope > [role="tablist"]')
             ?.querySelectorAll<HTMLElement>(':scope > [role="tab"]')
             [index]?.click();
           opened = true;
