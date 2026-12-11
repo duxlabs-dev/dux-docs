@@ -2,9 +2,11 @@
 title: Dux Edit
 description: standalone text and document editor for Linux with the look and feel of Dux Modular Shell
 sidebar_position: 1
+image: img/dedit-hero-dark.png
 ---
 
 import Hero from '@site/src/components/Hero';
+import ThemedImage from '@theme/ThemedImage';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
 <Hero
@@ -44,12 +46,15 @@ Dux Edit is a text editor for Linux. Use it for notes, config files, scripts, an
 Built with Qt and [Go](https://go.dev/), using [dux-qt-base](../qtbase/index.mdx) for the UI. The core is pure Go with no cgo.
 
 <figure style={{ textAlign: 'center' }}>
-  <img
-    src={useBaseUrl('/img/dedit.png')}
-    alt="Dux Edit editing a Markdown file with four open tabs, the toolbar, the formatting toolbar and the status bar"
-    style={{ maxWidth: '640px', width: '100%', borderRadius: '12px' }}
+  <ThemedImage
+    alt="Dux Edit in light and dark themes, editing and previewing a Markdown document"
+    sources={{
+      light: useBaseUrl('/img/dedit-hero-light.png'),
+      dark: useBaseUrl('/img/dedit-hero-dark.png'),
+    }}
+    style={{ maxWidth: '1080px', width: '100%', borderRadius: '12px' }}
   />
-  <figcaption>Dux Edit editing a Markdown file.</figcaption>
+  <figcaption>Dux Edit editing and previewing a Markdown file in light and dark themes.</figcaption>
 </figure>
 
 ## Features
