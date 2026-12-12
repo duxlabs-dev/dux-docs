@@ -333,6 +333,19 @@ If in use, DMS lifecycle will be managed by systemd. This is optional, DMS can a
 
 The detail line lists the compositor units that want the service (`Wanted by niri.service`). When the service is not running and the compositor you are logged into does not want it, the check reports `Nothing starts dms.service with hyprland-session.target. Run 'dms systemd enable'.` See [Systemd service](./cli-systemd.mdx).
 
+### Autostart {/* #autostart */}
+
+Reports what starts the XDG autostart entries. See [Autostart Apps](./autostart.mdx).
+
+| Status | Message | Meaning |
+|--------|---------|---------|
+| 🟢 OK | `systemd (<unit>)` | The compositor session unit wants `xdg-desktop-autostart.target`. |
+| ⚪ Info | `From next login (<unit>)` | The hook is in place and takes effect at the next login. |
+| 🟢 OK | `Started by DMS` | systemd cannot start them here, so DMS does. |
+| 🟡 Warning | `Not started` | The session unit does not want the target. Run `dms autostart fix`. |
+| ⚪ Info | `Not started by DMS on this compositor` | Nothing starts the entries on this compositor. |
+| ⚪ Info | `Couldn't read the systemd state` | systemd did not answer in time, so DMS does not start them. |
+
 ### graphical-session.target
 
 Only reported when `dms.service` is installed and enabled. Warns with `Inactive` when the target exists but is not active in the current session.
