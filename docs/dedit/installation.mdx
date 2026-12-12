@@ -25,7 +25,7 @@ Dux Edit installs a single `dux-edit` binary with the UI embedded, a `dedit` ali
 ## Requirements
 
 - dux-qt-base 0.4.3 or newer, Dux's build of [Quickshell](https://quickshell.org) that runs the UI: `dux-qt-base` on Arch, Fedora and Void, `libdux-qt-base0` on openSUSE, Debian, Ubuntu and PikaOS, from the [Dux repositories](../repo/index.mdx). Building with `QTBASE=1` embeds the runtime instead.
-- Go 1.27+ (build from source only; the binary is pure Go with no cgo)
+- Go 1.27.3 or newer (build from source only; the binary is pure Go with no cgo)
 
 Optional:
 
@@ -37,7 +37,7 @@ Optional:
 
 ## Distribution Packages
 
-Each Dux repository ships two packages: `dux-edit` follows tagged releases, and `dux-edit-git` builds from upstream `master`. They conflict, so install one. Both pull in dux-qt-base automatically, and on most distributions they also recommend polkit and hunspell with an English dictionary.
+The stable package follows tagged releases (`dux-edit`, or `dux-edit-bin` on Arch). The `dux-edit-git` package builds from upstream `master`; Void carries only the stable package. Where both are available, they conflict, so install one. They pull in dux-qt-base automatically, and on most distributions they also recommend polkit and hunspell. Install Hunspell dictionaries for the languages you want to spellcheck.
 
 ### Arch Linux
 

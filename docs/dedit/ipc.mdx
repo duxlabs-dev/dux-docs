@@ -91,11 +91,12 @@ Shortcuts inside the window are in [Keyboard](./keyboard.mdx).
 
 | Method | Params |
 | --- | --- |
+| `ui.launch` | Show a hidden window, or open a new window |
 | `ui.show` | Show the window, creating it if needed |
 | `ui.hide` | Close the window and stay resident |
 | `ui.toggle` | Show or hide the window |
 | `ui.open` | `paths` (absolute paths; empty opens a new draft), `positions` (one `{line, column}` object per path; nonnegative integers, 1-based, 0 for unset), `line`, `column` (1-based, first path), `simple` |
-| `ui.quit` | Quit the app |
+| `ui.quit` | Quit the app after the UI checks for unsaved work. `confirmed` is the UI's own acknowledgment |
 
 ## Documents
 
@@ -104,13 +105,13 @@ Shortcuts inside the window are in [Keyboard](./keyboard.mdx).
 | `doc.open` | `path`, `swapId` (draft or recovery swap to load), `encoding`, `elevated` (read through polkit), `force` (skip the large file confirmation): both `path` and `swapId` empty opens a new draft. A file's result carries `indentStyle` and `indentWidth` from `.editorconfig` or a modeline when known |
 | `doc.edit` | `docId*`, `version*`, `start*`, `removed*`, `text*`, `length*`, `undoSteps`, `redo`: apply one text change to the mirror |
 | `doc.reset` | `docId*`, `version*`, `text*`, `conflict`: replace the mirror after a resync event |
-| `doc.save` | `docId*`, `version*`, `md5`, `path` (save as), `encoding`, `bom`, `eol` (`lf\|crlf\|cr`), `elevated`, `force` (overwrite a file changed on disk), `overwrite` (replace an existing file on save as) |
+| `doc.save` | `docId*`, `version*`, `md5`, `path` (save as), `encoding`, `bom`, `eol` (`lf\|crlf\|cr`), `elevated`, `force` (overwrite a file changed on disk), `recreate` (restore a deleted file only if it is still missing), `overwrite` (replace an existing file on save as) |
 | `doc.reload` | `docId*`, `encoding`: re-read the file, dropping unsaved edits |
 | `doc.close` | `docId*`, `discard` (delete its swap), `version`, `md5` |
 | `doc.setTitle` | `docId*`, `title*`: name a draft |
 | `doc.text` | `docId*`: current mirror text |
 | `doc.matchBracket` | `docId*`, `version*`, `offset*`, `first*`, `last*`: match the bracket beside the cursor, ignoring strings and comments |
-| `doc.flush` | Write pending swaps now |
+| `doc.flush` | `docId` (only this document), `version` (wait for this version of it): write pending swaps now |
 | `recovery.list` | Swaps no open document or live instance owns |
 | `recovery.discard` | `swapId*` |
 
