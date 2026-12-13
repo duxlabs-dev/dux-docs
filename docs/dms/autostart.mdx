@@ -38,33 +38,26 @@ In the **Entries** card, the toggle disables an entry without deleting it by set
 
 ## How entries start
 
-DMS only writes the files, it does not launch them.
+DMS writes the files, and one of these starts them at login. **Settings → Applications → Autostart apps** shows which one in the **Started by** row.
 
-On systemd, `systemd-xdg-autostart-generator` turns each entry into an
-`app-<name>@autostart.service` unit at login. These units start when the session activates
-`xdg-desktop-autostart.target`.
+| Setup | Started by |
+|-------|------------|
+| uwsm | uwsm, nothing to set up |
+| systemd with a session unit that wants `xdg-desktop-autostart.target` | systemd (`systemd-xdg-autostart-generator` turns each entry into an `app-<name>@autostart.service`) |
+| Hyprland, niri or Mango without systemd or without a usable session unit | DMS, see [When DMS starts the entries](#when-dms-starts-the-entries) |
+| Any other compositor | Nothing: you start the entries yourself, for example with `dex -a` from the compositor config. With systemd the page shows a warning |
 
-Without systemd, something else has to run the entries, for example `dex -a` started from your
-compositor config.
+The Hyprland, niri and Mango session units are `hyprland-session.target`, `niri.service` and `mango-session.target`. The installer hooks the target onto the one of your compositor, which takes effect from the next login.
 
 ## Target not active
 
-If the page says `xdg-desktop-autostart.target` is not active, your session does not start the
-target, so no entry runs at login. Check it with:
+When systemd could start the entries but the session unit does not pull in `xdg-desktop-autostart.target`, the page shows a banner with a **Setup** button. It runs:
 
 ```bash
-systemctl --user is-active xdg-desktop-autostart.target
+dms autostart fix
 ```
 
-The target cannot be started by hand (`RefuseManualStart=yes`), a session has to pull it in.
-Run your compositor as a systemd session if it supports one, or add the target to your
-compositor session target. Find the session target with:
-
-```bash
-systemctl --user list-units --type=target --state=active
-```
-
-Then add a drop-in to it, replacing `<session>` with its name, for example `hyprland-session`:
+The entries run from the next login. To do it by hand, add the target to the session unit:
 
 ```bash
 systemctl --user edit <session>.target
@@ -75,14 +68,35 @@ systemctl --user edit <session>.target
 Wants=xdg-desktop-autostart.target
 ```
 
-Log out and back in. DMS checks the target once at startup.
+Replace `<session>` with `hyprland-session`, or use `niri.service` or `mango-session.target`. Log out and back in.
+
+## When DMS starts the entries
+
+Where systemd cannot start them, DMS does it once per login, with the same rules as the systemd generator: `Hidden`, `OnlyShowIn`, `NotShowIn`, `TryExec` and start conditions are respected. This covers:
+
+- No systemd
+- Mango before 0.17.1
+- A Hyprland config that never starts `hyprland-session.target`
+- niri started without `niri.service`
+
+If you already run `dex -a` or exec lines for these entries on such a setup, remove them, or the apps start twice.
+
+## Command line
+
+```bash
+dms autostart status [--json]   # what starts the entries
+dms autostart fix               # hook xdg-desktop-autostart.target onto the session unit
+dms autostart entries [--json]  # the entries that apply to this session
+```
+
+`dms doctor` shows the same state in its [Autostart row](./cli-doctor.mdx#autostart).
 
 ## Tray icons
 
 If apps started at login are missing from the system tray, they probably started before DMS.
 **Tray icon fix → Generate override** writes
 `~/.config/systemd/user/app-@autostart.service.d/override.conf` with `After=dms.service`, so
-autostart entries wait for DMS. The card is only shown on systemd.
+autostart entries wait for DMS. The card is only shown when systemd starts the entries.
 
 ## Troubleshooting
 
