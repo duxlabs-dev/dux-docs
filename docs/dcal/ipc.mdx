@@ -64,7 +64,7 @@ If the calendar window isn't open yet, it launches and navigates once loaded.
 | `events.get`    | `uid*`, `calendarId`, `start` (occurrence start RFC3339 for recurring events) |
 | `events.create` | `calendarId*`, `summary*`, `start*`, `end*`, `description`, `location`, `allDay`, `status` (`confirmed\|tentative\|cancelled`), `reminders`, `recurrence` (RRULE list) |
 | `events.update` | `id*`, plus any of the create fields, plus `scope` (`series\|occurrence`) and `occurrenceStart` (RFC3339 - the edited occurrence's original start) |
-| `events.delete` | `id*`                                                                      |
+| `events.delete` | `id*`, plus `occurrenceStart` (RFC3339 - the occurrence's original start, to delete one occurrence) |
 | `events.rsvp`   | `id*`, `response*` (`accept\|decline\|tentative`) - reply to a meeting invitation |
 
 `events.update` accepts a `scope` for recurring events. `scope` is optional; omit it to keep the legacy update of the row.
@@ -77,6 +77,8 @@ When a series edit starts from an existing exception, that exception is collapse
 :::note
 `scope=occurrence` is currently supported for **Local** and **CalDAV** calendars.
 :::
+
+`events.delete` removes the whole event by default. To remove one occurrence of a recurring series, pass `occurrenceStart` with that occurrence's original start. Deleting a customised occurrence by its `id` removes only that occurrence and keeps the series.
 
 ### Tasks
 
