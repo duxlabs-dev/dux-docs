@@ -26,9 +26,12 @@ The system monitor opens with `dms ipc call processlist focusOrToggle` (bound to
 | Disks | Each drive's health, SMART values, read/write chart and partitions. A sleeping hard drive is not woken up here. |
 | System | Software, hardware and sensor readings. **Copy summary** copies a short overview, **Copy report** everything as Markdown. Neither includes the hostname, user name or network names. |
 
-Processes of the same program are merged into one row that shows their total. **Memory** is each process's own share
-of the memory it uses, so shared libraries aren't counted once per process. A drive's **Wear** is the share of its
-rated write endurance used up.
+Processes of the same program are merged into one row that shows their total. An app's other processes join its row
+too, whatever they run: a browser's sandboxes, an editor's language servers, the shell in a terminal. Another app
+started from it keeps its own row, and a helper with a hidden desktop entry (`NoDisplay=true`) joins the row under its
+own name and icon. The arrow before a merged row lists each process with its own values, and a search lists every
+matching process on its own. **Memory** is each process's own share of the memory it uses, so shared libraries aren't
+counted once per process. A drive's **Wear** is the share of its rated write endurance used up.
 
 A GPU is only read once **GPU Monitoring** is on in its Performance pane, or while a System Monitor widget or card
 shows it. Until then a sleeping GPU is not woken up, and its per-process use and sensor readings stay empty.
@@ -95,7 +98,7 @@ warns that this usually ends the session and offers a restart instead.
 
 **Pause** freezes a process and everything it started until **Resume**, which can save power while a game sits idle. Paused rows are dimmed and show a pause icon. Session processes and DMS itself can't be paused. Pausing a single program inside a terminal hands the terminal back to the shell, the same as pressing Ctrl+Z.
 
-**Priority** sets the nice value of a process and all its threads, from **Maximum** (-19) to **Lowest** (19). **Highest** (-12) is about what compositors usually get; **Maximum** is marked with a warning, since it ranks a process above the compositor and the shell and can make the desktop stutter. On a merged row it applies to every process in the row. The expanded row shows the current level, and the optional **Priority** column sorts by it. Raising the priority or changing another user's process needs authentication, or [Unlock](#unlock).
+**Priority** sets the nice value of a process and all its threads, from **Maximum** (-19) to **Lowest** (19). **Highest** (-12) is about what compositors usually get; **Maximum** is marked with a warning, since it ranks a process above the compositor and the shell and can make the desktop stutter. On a merged row it applies to every process of the row's program; the app's other processes keep their own priority. The expanded row shows the current level, and the optional **Priority** column sorts by it. Raising the priority or changing another user's process needs authentication, or [Unlock](#unlock).
 
 ## Unlock
 
