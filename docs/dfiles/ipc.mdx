@@ -61,7 +61,8 @@ Results print as JSON. Params marked `*` are required. List params take a JSON a
 | `files.watch` | Same as `files.list` without `cursor`; streams changes on `files:<watchId>` |
 | `files.unwatch` | `watchId*` |
 | `files.stat` | `path*` |
-| `files.preview` | `path*`, `maxBytes` (default 16384, max 262144): head of a text file; binary content is flagged instead of returned |
+| `files.preview` | `path*`, `maxBytes` (default 16384, max 262144), `lineOffset`, `lineLimit` (default 500, max 2000): head of a text file, or with `lineOffset` a window of lines with `totalLines` and `hasMore` (counted up to 200000 lines); binary content is flagged instead of returned |
+| `files.previewRich` | `path*`, `mime`, `sheet`, `page`, `offset`, `limit` (default 500, max 2000): Markdown, HTML, CSV/TSV, XLSX/ODS, DOCX/ODT/RTF and PPTX/ODP as a `document`, `table` or `slides` result with an outline and warnings; tables page with `offset` and `limit` over the first 50000 rows; remote images are never fetched |
 | `files.imageSize` | `path*`: pixel size from the header for png, jpeg, gif, webp, bmp and tiff |
 | `files.count` | `paths*`, `includeHidden`: child counts, capped at 10000 |
 | `files.thumbnail` | `paths*`, `size` (`normal\|large\|x-large\|xx-large`), `watchId`: cache paths, generating what is missing |
