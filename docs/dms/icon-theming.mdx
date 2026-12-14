@@ -117,6 +117,8 @@ In Themed, Monochrome and Glass, each app's glyph comes from the first of these 
 6. The app's SVG icon in one color. Where it mixes light and dark parts, the smaller side is cut out so the tile shows through
 7. As a last resort, such as for a bitmap icon without a cut-out, the app's icon in two tones of its tile, as in Tinted
 
+Steps 5 and 6 are used only when the glyph stays readable at dock size. Otherwise the app moves on to the next step.
+
 From a terminal, each option is a setting:
 
 ```bash

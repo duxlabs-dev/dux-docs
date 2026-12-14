@@ -42,6 +42,7 @@ From a checkout without installing, `go run ./cmd/dux-icons` takes the same opti
 | `--glyph HEX` | Color of marks drawn on the tile |
 | `--back HEX` | Folder back color, default is a darker `--tile` |
 | `--app-style NAME` | How app icons are drawn: `color` keeps each app's artwork in its own colors, `tinted` repaints it in tones between its tile and glyph colors, `themed` and `monochrome` draw each app as a one-color glyph on its tile, `glass` draws that glyph on a see-through glass tile |
+| `--auto-cutout`, `--no-auto-cutout` | In `themed`, `monochrome` and `glass`, cut a one-color glyph out of a bitmap logo when no tiles file supplies one. On by default |
 | `--shape NAME` | Tile shape: `circle`, `squircle`, `rounded`, `square`, `hexagon`, `cookie` or `clover` |
 | `--gradient`, `--no-gradient` | Shade the tile from lighter at the top to darker at the bottom, or keep it flat |
 | `--files-style NAME` | `standard` puts files and folders on the tile like every other icon. `color` draws colored folders and gives each file type its own color |
@@ -58,6 +59,7 @@ From a checkout without installing, `go run ./cmd/dux-icons` takes the same opti
 | `--small-sizes`, `--no-small-sizes` | Also write app icons for 16, 22 and 24 pixel panels, flat and with the logo filling more of the tile |
 | `--symbolic`, `--no-symbolic` | Also write `<app>-symbolic` icons that panels recolor |
 | `--folder-colors`, `--no-folder-colors` | Also write `folder-red`, `folder-blue` and the other names file managers use for colored folders |
+| `--inherits THEMES` | Comma-separated icon themes to fall back to, in order, for icons Dux Icons does not draw. Themes that are not installed are skipped, and `hicolor` always comes last. Default `Adwaita,hicolor` |
 | `--palette FILE` | JSON file with `tile` and `glyph` |
 | `--out DIR` | Where to write the theme |
 | `--name NAME` | Theme name written to `index.theme` |
@@ -80,9 +82,11 @@ In `themed`, `monochrome` and `glass`, each app's glyph comes from the first of 
 2. The symbolic icon the app ships
 3. A symbolic icon for the app in an installed icon theme, such as Papirus
 4. The app's own SVG icon in one color, with the solid background shape behind its logo removed
-5. A cut-out of the app's logo, from a tiles file
+5. A cut-out of the app's logo, from a tiles file or cut from its bitmap logo
 6. The app's SVG icon in one color. Where it mixes light and dark parts, the smaller side is cut out so the tile shows through
 7. As a last resort, such as for a bitmap icon without a cut-out, the app's icon in two tones of its tile, as in Tinted
+
+Steps 5 and 6 are used only when the glyph stays readable at dock size. Otherwise the app moves on to the next step.
 
 Themed and Monochrome differ only in their colors. DMS gives Themed a tile in your theme color and Monochrome a near-gray one. On its own, `dux-icons` uses `--tile` and `--glyph` for both, so pass gray colors for a monochrome look.
 
@@ -133,7 +137,7 @@ The build remembers where it found each app's icon in `$XDG_CACHE_HOME/dux-icons
 | `tokens` | The Material roles behind `@tile`, `@glyph` and optionally `@back` |
 | `layout` | How far content sits inside the tile |
 | `overrides` | Layout changes for icons matching a name pattern |
-| `inherits` | The themes used for anything Dux Icons does not provide |
+| `inherits` | The themes used for anything Dux Icons does not provide, `Adwaita` then `hicolor` by default |
 
 ## Drawing an Icon
 
