@@ -424,15 +424,15 @@ export default function Home() {
                     <ChevronRight size={16} className={styles.preconfiguredArrow} />
                   </a>
                   <a
-                    href="https://fedoraproject.org/spins/miraclewm/"
+                    href="https://rakuos.org/"
                     target="_blank"
                     rel="noopener noreferrer"
                     className={styles.preconfiguredCard}
                   >
-                    <img src="/img/fedora-mark.svg" alt="Fedora" className={styles.preconfiguredLogo} />
+                    <img src="/img/rakuos.png" alt="RakuOS" className={styles.preconfiguredLogo} />
                     <div className={styles.preconfiguredInfo}>
-                      <span className={styles.preconfiguredName}>Fedora Miracle Spin</span>
-                      <span className={styles.preconfiguredDesc}>Official Fedora Spin with MiracleWM + Dux Modular Shell</span>
+                      <span className={styles.preconfiguredName}>RakuOS</span>
+                      <span className={styles.preconfiguredDesc}>Fedora-based hybrid atomic OS with niri + Dux Modular Shell</span>
                     </div>
                     <ChevronRight size={16} className={styles.preconfiguredArrow} />
                   </a>
