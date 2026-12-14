@@ -84,6 +84,7 @@ Every feature is on by default, and some bring their own dependencies. Turn off 
 
 | Feature | Flag to turn it off | Needs |
 | --- | --- | --- |
+| Crash handler | `-DCRASH_HANDLER=OFF` | `cpptrace`, built with libunwind |
 | Wayland | `-DWAYLAND=OFF` | `wayland`, `wayland-scanner`, `wayland-protocols` 1.41 or newer |
 | Screencopy | `-DSCREENCOPY=OFF` | `libgbm`, `egl`, `vulkan-headers` |
 | Render control | `-DWAYLAND_RENDER_CONTROL=OFF` | `libgbm`, `vulkan-headers` |

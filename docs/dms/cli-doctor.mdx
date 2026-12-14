@@ -67,7 +67,7 @@ DMS is built on Qt and runs its UI through **dux-qt-base**, a Qt Quick runtime b
 
 `dms` uses the first runtime it finds:
 
-1. A copy embedded in the `dms` binary (only in source builds made with `make QTBASE=1`)
+1. A copy embedded in the `dms` binary (the Nix package, and source builds: `make` embeds one when no dux-qt-base is installed, or with `QTBASE=1`)
 2. `libdux-qt-base.so.0` next to the `dms` binary, or in `../lib/dms/` relative to it
 3. The system library path (`LD_LIBRARY_PATH`, directories listed in `ld.so.conf`, then `/usr/lib` and `/lib` or their `lib64` variants)
 

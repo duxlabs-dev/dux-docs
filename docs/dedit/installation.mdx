@@ -24,7 +24,7 @@ Dux Edit installs a single `dux-edit` binary with the UI embedded, a `dedit` ali
 
 ## Requirements
 
-- dux-qt-base 0.4.3 or newer, Dux's build of [Quickshell](https://quickshell.org) that runs the UI: `dux-qt-base` on Arch, Fedora and Void, `libdux-qt-base0` on openSUSE, Debian, Ubuntu and PikaOS, from the [Dux repositories](../repo/index.mdx). Building with `QTBASE=1` embeds the runtime instead.
+- dux-qt-base 0.4.3 or newer, Dux's build of [Quickshell](https://quickshell.org) that runs the UI: `dux-qt-base` on Arch, Fedora and Void, `libdux-qt-base0` on openSUSE, Debian, Ubuntu and PikaOS, from the [Dux repositories](../repo/index.mdx). A source build embeds the runtime when it is not installed.
 - Go 1.27.3 or newer (build from source only; the binary is pure Go with no cgo)
 
 Optional:
@@ -197,7 +197,7 @@ make
 sudo make install
 ```
 
-`make` builds `core/bin/dux-edit` with the UI embedded. `make QTBASE=1` also builds dux-qt-base from the submodule and embeds it. `make install` puts these under `/usr/local` (change it with `PREFIX`, and stage with `DESTDIR`):
+`make` builds `core/bin/dux-edit` with the UI embedded. When no dux-qt-base is installed, it also builds dux-qt-base from the submodule (needs CMake, Ninja and its [build dependencies](../qtbase/installation.mdx#build-from-source)) and embeds it; `QTBASE=0` or `QTBASE=1` forces either way. `make install` puts these under `/usr/local` (change it with `PREFIX`, and stage with `DESTDIR`):
 
 | File | Location |
 | --- | --- |

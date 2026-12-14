@@ -745,17 +745,13 @@ In an existing clone, run `git submodule update --init` instead - `make install`
 
 ```bash
 cd ~/dms
+make
 sudo make install
 ```
 
-This build loads an installed `libdux-qt-base.so.0`. Without a dux-qt-base package, either embed the runtime in the `dms` binary:
+`make` uses an installed `libdux-qt-base.so.0`. When none is installed, it builds the runtime from the submodule (needs CMake, Ninja and its [build dependencies](../qtbase/installation.mdx#build-from-source)) and embeds it in the `dms` binary. `QTBASE=0` or `QTBASE=1` forces either way.
 
-```bash
-cd ~/dms
-make QTBASE=1 && sudo make install
-```
-
-or build and install the library from the submodule:
+To install the library system-wide instead of embedding it, build it from the submodule before running `make`:
 
 ```bash
 cd ~/dms/dux-qt-base
@@ -764,7 +760,7 @@ sudo just install
 sudo ldconfig
 ```
 
-`just install` uses the `/usr/local` prefix, and `/usr/local/lib` is only searched if `ld.so.conf` lists it, which not every distribution does. dux-qt-base uses private Qt APIs, so rebuild it after every Qt update. `dms doctor` shows which runtime is in use.
+`just release` builds the crash handler, which needs cpptrace. Without it, run `just configure release -DCRASH_HANDLER=OFF` and `just build` instead. `just install` uses the `/usr/local` prefix, and `/usr/local/lib` is only searched if `ld.so.conf` lists it, which not every distribution does. dux-qt-base uses private Qt APIs, so rebuild it after every Qt update. `dms doctor` shows which runtime is in use.
 
 The QML UI is embedded into the `dms` binary at build time. The shell runs from the embedded UI unless `-c` or `DMS_SHELL_DIR` points elsewhere. The login screen is a separate binary from [dux-greeter](https://github.com/duxlabs-dev/dux-greeter) with its own embedded UI.
 

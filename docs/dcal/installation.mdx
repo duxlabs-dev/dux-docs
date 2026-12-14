@@ -257,7 +257,7 @@ make
 sudo make install
 ```
 
-`make` uses the installed dux-qt-base library. `make QTBASE=1` instead builds it from the `dux-qt-base` submodule (needs CMake, Ninja and the Qt 6 development packages) and embeds it in `dcal`.
+`make` uses the installed dux-qt-base library. When none is installed, it builds it from the `dux-qt-base` submodule (needs CMake, Ninja and its [build dependencies](../qtbase/installation.mdx#build-from-source)) and embeds it in `dcal`. `QTBASE=0` or `QTBASE=1` forces either way.
 
 This installs:
 

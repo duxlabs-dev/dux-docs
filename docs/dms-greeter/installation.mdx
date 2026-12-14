@@ -514,12 +514,12 @@ curl -fsSL https://github.com/duxlabs-dev/dux-greeter/releases/latest/download/d
 sudo install -Dm755 dms-greeter-linux-amd64 /usr/local/bin/dms-greeter
 ```
 
-Or build it from source (requires go and make). `make build` uses the installed dux-qt-base library; `make build QTBASE=1` instead builds it from the `dux-qt-base` submodule (needs CMake, Ninja and the Qt 6 development packages) and embeds it in `dms-greeter`:
+Or build it from source (requires go and make). `make` uses the installed dux-qt-base library. When none is installed, it builds it from the `dux-qt-base` submodule (needs CMake, Ninja and its [build dependencies](../qtbase/installation.mdx#build-from-source)) and embeds it in `dms-greeter`:
 
 ```bash
 git clone --recurse-submodules https://github.com/duxlabs-dev/dux-greeter.git
 cd dux-greeter
-make build
+make
 sudo make install
 ```
 
