@@ -38,7 +38,7 @@ Colorful has no matugen flag because matugen has no equivalent. The five `--pref
 
 The five `--prefer` modes need matugen 4.1 or newer and fall back to Dominant on anything older.
 
-Set it at **Settings → Theme & Colors → Source Color**.
+Set it at **Settings → Appearance → Theme & colors → Source color**.
 
 ## Surface Tint
 
@@ -57,7 +57,7 @@ The setting applies to every theme DMS generates: the shell, GTK, Qt, terminals,
 
 ## Terminal Opacity and Colors
 
-**Settings → Wallpaper & colors → App theming → Portal & terminals** has two terminal options.
+**Settings → Appearance → App theming → Portal & terminals** has two terminal options.
 
 **Opacity** makes the terminal background translucent while text stays opaque. DMS adds the terminal's own opacity setting to the theme file it generates. At 100 it writes nothing and your terminal config applies.
 
@@ -175,9 +175,12 @@ When Matugen is enabled, these files are regenerated on every theme change, unle
 - `~/.config/gtk-4.0/dank-colors.css`
 - `~/.config/qt5ct/colors/matugen.conf`
 - `~/.config/qt6ct/colors/matugen.conf`
-- `~/.config/qtengine/config.json` (when `QT_QPA_PLATFORMTHEME=qtengine`)
+- `~/.local/share/color-schemes/DankMatugen.colors` (the KDE color scheme Qt apps use)
+- qtengine's config, `~/.config/qtengine/config.json` by default: only its color scheme and icon theme, while qtengine is in use (see [qtengine](#option-3-qtengine))
 
-The **Apply GTK colors** and **Apply Qt colors** buttons in **Settings → Wallpaper & colors → App theming** point applications at these files. You only need to press them once.
+The **Apply GTK colors** and **Apply Qt colors** buttons are in **Settings → Appearance → App theming**. You only need to press them once.
+
+**Apply Qt colors** points qt5ct and qt6ct (whichever is installed) at `DankMatugen.colors`, sets up the Qt platform theme (see [qtengine](#option-3-qtengine)) and updates qtengine's config. Outside Plasma it also sets the color scheme KDE apps such as Dolphin use, by writing `ColorScheme=DankMatugen` under `[UiSettings]` in `~/.config/kdeglobals` (with `kwriteconfig6` or `kwriteconfig5` installed). KDE apps read it when they start, so reopen them. To go back to Breeze, remove that line.
 
 ## GTK Applications
 
@@ -196,7 +199,7 @@ environment.systemPackages = [ pkgs.adw-gtk3 ];
 
 ### Enable via Settings
 
-1. Open **Settings → Wallpaper & colors → App theming**
+1. Open **Settings → Appearance → App theming**
 2. Click **Apply GTK colors** under **GTK & Qt**
 
 With adw-gtk3 installed, DMS copies the theme (light and dark variants) into `~/.local/share/themes`, patches the copies with your generated colors, and sets the GTK theme to `adw-gtk3` or `adw-gtk3-dark`. GTK3 applications then switch between light and dark live without a restart. When the system theme updates, the copy refreshes on the next theme apply; a copy you created yourself is never touched.
@@ -222,7 +225,7 @@ DMS treats either file carrying this import as opted in, including a `gtk.css` s
 
 ## Qt Applications
 
-Qt theming offers three approaches: basic GTK passthrough, dedicated Qt control via qt6ct, or qtengine for both Qt5 and Qt6.
+Qt theming offers three approaches: basic GTK passthrough, dedicated Qt control via qt6ct, or qtengine for both Qt5 and Qt6, which **Apply Qt colors** sets up for you.
 
 :::tip[Systemd / Dux Installer Users]
 
@@ -258,7 +261,7 @@ hl.env("QT_QPA_PLATFORMTHEME_QT6", "gtk3")
 
 ### Option 2: Dedicated Qt Control (Advanced)
 
-Use qt6ct to configure Qt colors and styles.
+Use qt6ct to configure Qt colors and styles. With qtengine also installed, **Apply Qt colors** can set the variable for you (see [qtengine](#option-3-qtengine)).
 
 **Install qt6ct:**
 
@@ -324,18 +327,14 @@ hl.env("QT_QPA_PLATFORMTHEME_QT6", "qt6ct")
 **Enable Qt Theming:**
 
 1. Log out and back in (for environment.d changes) or restart your compositor
-2. Open **Settings → Wallpaper & colors → App theming**
+2. Open **Settings → Appearance → App theming**
 3. Click **Apply Qt colors** under **GTK & Qt**
 
-This links the generated matugen color files to qt5ct/qt6ct configurations.
-
-Outside Plasma it also sets the color scheme KDE apps such as Dolphin use, by writing `ColorScheme=DankMatugen` under `[UiSettings]` in `~/.config/kdeglobals`. KDE apps read it when they start, so reopen them. To go back to Breeze, remove that line.
+See [Generated Files](#generated-files) for what it changes.
 
 ### Option 3: qtengine
 
-[qtengine](https://github.com/kossLAN/qtengine) is a single platform theme plugin that serves both Qt5 and Qt6, so it needs neither the qt5ct/qt6ct split nor `qt6ct-kde`.
-
-Worth considering if qt6ct's menu positioning bug affects you, or if GTK passthrough leaves your Qt applications without the matugen accent color.
+[qtengine](https://github.com/kossLAN/qtengine) is one platform theme plugin for both Qt5 and Qt6, so it needs no separate qt5ct and qt6ct setup.
 
 **Install qtengine:**
 
@@ -347,77 +346,52 @@ paru -S qtengine
 # Follow instructions at https://github.com/kossLAN/qtengine
 ```
 
-**Configure Environment:**
+On Arch, install `qtengine` rather than `qtengine-git`: the `-git` package puts its Qt5 plugin in `/usr/lib/qt5/plugins`, where Arch's Qt5 doesn't look, so Qt5 apps stay unthemed.
 
-One value covers both toolkits, so no `QT_QPA_PLATFORMTHEME_QT6` is needed.
+**Set it up:**
 
-If you manage DMS with systemd (including Dux Installer users), edit `~/.config/environment.d/90-dms.conf`:
-```ini title="~/.config/environment.d/90-dms.conf"
-QT_QPA_PLATFORMTHEME=qtengine
-```
+1. Open **Settings → Appearance → App theming**
+2. Click **Apply Qt colors** under **GTK & Qt**
+3. Confirm with **Setup**
 
-You can also run `systemctl --user edit dms` and add `Environment=QT_QPA_PLATFORMTHEME=qtengine` under `[Service]`. This only affects DMS and apps it launches, whereas `90-dms.conf` applies to all user sessions.
+DMS then adds `QT_QPA_PLATFORMTHEME=qtengine` to its environment, writes qtengine's config and restarts. Qt apps that were already open need one restart.
 
-:::warning[KDE/Plasma Users]
+When qt5ct or qt6ct is installed too, the first click opens a popup with **qtengine**, **qt5ct / qt6ct** and **Don't change** instead. **qt5ct / qt6ct** sets `QT_QPA_PLATFORMTHEME=qt5ct`, which loads qt5ct in Qt5 apps and qt6ct in Qt6 apps. **Don't change** leaves the variable as it is. After one is picked, Apply Qt colors just applies the colors. While there is a choice, the **Qt theme engine** dropdown under **GTK & Qt** changes it later.
 
-Setting `QT_QPA_PLATFORMTHEME` in `environment.d` will break KDE/Plasma sessions. Instead, use `systemctl --user edit dms` and add the environment variable there:
+DMS's value wins over one you set yourself, in your compositor config or elsewhere, for example `~/.config/environment.d/` or a `systemctl --user edit dms` override. To keep yours, cancel the dialog or choose **Don't change**.
 
-```bash
-systemctl --user edit dms
-```
+On niri, Hyprland and mangowm, DMS also writes the variable to a file of its own and adds a line to your compositor config that loads it, so apps started by keybinds get it too:
 
-Add the following:
+| Compositor | File DMS writes | Line DMS adds to your config |
+|---|---|---|
+| niri | `~/.config/niri/dms/environment.kdl` | `include "dms/environment.kdl"` |
+| Hyprland | `~/.config/hypr/dms/environment.lua` | `require("dms.environment")` |
+| mangowm | `~/.config/mango/dms/environment.conf` | `source=./dms/environment.conf`, or `source = "./dms/environment.conf"` under `[global]` in `config.toml` |
 
-```ini
-[Service]
-Environment=QT_QPA_PLATFORMTHEME=qtengine
-```
+The line goes at the end of the main config, so a `QT_QPA_PLATFORMTHEME` line you add after it wins. DMS doesn't create a main config: if you run on the system one (such as `/etc/mango`), copy it to your home first. If the line goes missing, a **First Time Setup** banner under **GTK & Qt** on the App theming page adds it back. On other compositors, add `QT_QPA_PLATFORMTHEME=qtengine` to the compositor's own environment for apps started by keybinds (see [Basic Integration](./compositors.mdx#basic-integration)).
 
-Then restart:
+With only qtengine installed, if DMS already runs with `QT_QPA_PLATFORMTHEME=qtengine`, for example from qtengine's NixOS module, **Apply Qt colors** skips the setup and only applies.
 
-```bash
-systemctl --user restart dms.service
-```
+To turn it off, uninstall the plugin. DMS stops setting the variable and empties its file from the table above on its next start. Apps started by keybinds lose the variable right away on niri and after a compositor restart on mangowm. On Hyprland, they and DMS keep it until you log out (also after picking **Don't change** in the dropdown), and so does DMS on any compositor when the compositor starts DMS instead of systemd. qtengine's config file is left as it is.
 
-:::
+**Config file:** DMS writes the file qtengine reads, `$QTENGINE_CONFIG` when set, otherwise `~/.config/qtengine/config.json`. It only sets two values, so the style, fonts and other settings stay as you left them:
 
-Otherwise, add to your compositor config:
+- `theme.colorScheme`: `~/.local/share/color-schemes/DankMatugen.colors`, the DMS colors written by the **KColorScheme** template
+- `theme.iconTheme`: the icon theme picked in DMS
 
-**niri:**
-```kdl
-environment {
-  QT_QPA_PLATFORMTHEME "qtengine"
-}
-```
+The **qtengine** template keeps both in sync on every theme change. Both templates are on by default, under **Matugen templates** on the App theming page. A new config file starts as a copy of the system config (`/etc/xdg/qtengine/config.json`) or of qtengine's example config, and gets the Breeze style if it has none and Breeze is installed.
 
-**Hyprland:**
-```lua
-hl.env("QT_QPA_PLATFORMTHEME", "qtengine")
-```
+New DMS colors reach running Qt Widgets apps such as Dolphin live. Qt Quick apps currently pick them up only after a restart.
 
-**Enable Qt Theming:**
+qtengine's NixOS module is the exception to the above: DMS's copy replaces the module's config, so later module changes don't reach it. Either make those changes in the copy, or set `theme.colorScheme` in the module to the `DankMatugen.colors` path, turn the **qtengine** template off and delete the copy. **Apply Qt colors** creates the copy again, so don't press it afterward. A config DMS can't write, such as a link into the Nix store, is left alone and **Apply Qt colors** shows a warning. Set `theme.colorScheme` there yourself, and the warning goes away.
 
-1. Log out and back in, or restart your compositor
-2. Open **Settings → Theme & Colors**
-3. Leave **qtengine** enabled under the matugen templates
+#### Style
 
-DMS then writes `~/.config/qtengine/config.json` on every theme change, pointing it at the generated color scheme and keeping the icon theme in sync. Running applications repaint on their own; no restart needed.
+Styles that paint with the palette, such as Fusion, Breeze and Darkly, keep DMS colors. Kvantum paints with its own theme's colors instead.
 
-Settings you put in that file yourself are preserved. DMS only manages `theme.colorScheme` and `theme.iconTheme`, so `theme.style`, the font entries and the `misc` block stay as you left them.
+To change the style, set `"style"` under `"theme"` in the config file (replace the value if there is one), for example `"style": "Fusion"`, then restart your Qt apps. Style names are not case-sensitive. Fusion is built into Qt. Other styles are plugins, found in `/usr/lib/qt6/plugins/styles/` on Arch (the path differs on other distributions), and Qt5 apps need the Qt5 build of the style too, such as `breeze5` on Arch. `QT_STYLE_OVERRIDE` replaces the style set here.
 
-:::warning[Arch: Qt5 plugin path]
-
-Older versions of these docs recommended symlinking the Qt5 plugin into `/usr/lib/qt/plugins`, as a workaround for a bug in the AUR package. The package installed the plugin to `/usr/lib/qt5/plugins`, where Qt5 applications could not find it. This is fixed in `qtengine` 0.2.3-3, which installs to the correct directory, so the workaround is no longer needed.
-
-The leftover symlinks conflict with the fixed package, and pacman stops the upgrade with a `conflicting files` error. If they were created, remove them before upgrading:
-
-```sh
-sudo rm /usr/lib/qt/plugins/platformthemes/libqt5engine-plugin.so /usr/lib/qt/plugins/styles/libqt5engine-style.so
-```
-
-Run `dms doctor` afterwards to check that the plugin is found.
-
-:::
+KDE apps such as Dolphin take their style from `widgetStyle` under `[KDE]` in `~/.config/kdeglobals` instead. Outside Plasma, **Apply Qt colors** copies the style from the config file there, so click it again after changing the style.
 
 ### Dolphin File Manager
 
@@ -698,15 +672,18 @@ Reload or restart the terminal to apply colors.
 **GTK apps not themed:**
 - Verify adw-gtk3 is installed: `dms doctor` lists it under **Optional Features → adw-gtk3**
 - Check the import is present: `grep dank-colors ~/.config/gtk-4.0/gtk.css ~/.config/gtk-3.0/gtk.css`
-- Press **Apply GTK colors** again in **Settings → Wallpaper & colors → App theming**
+- Press **Apply GTK colors** again in **Settings → Appearance → App theming**
 - Make sure the **GTK** template is on under **Matugen templates**
 - On GTK older than 4.22, restart GTK4 apps that were open during the theme change
 
 **Qt apps not themed:**
-- Verify environment variables are set in compositor config
-- Restart compositor session after changing environment
+- Run `dms doctor` and check the Qt rows under **Environment** ([details](./cli-doctor.mdx#qt_qpa_platformtheme))
+- Make sure **Run DMS templates** and the **qtengine** and **KColorScheme** templates are on under **Matugen templates**
+- If **Apply Qt colors** shows **Failed to apply Qt colors**, the message below it says why, for example a qtengine config DMS can't read or write
 - Check `qt6ct` is installed if using Option 2
-- Press **Apply Qt colors** in **Settings → Wallpaper & colors → App theming**
+- With qtengine and qt5ct / qt6ct installed, check the **Qt theme engine** dropdown under **GTK & Qt** is not on **Don't change**
+- If you set `QT_QPA_PLATFORMTHEME` yourself, log out and back in after changing it
+- Press **Apply Qt colors** in **Settings → Appearance → App theming**
 
 **Firefox theme not working:**
 - Verify `about:config` settings are correct
