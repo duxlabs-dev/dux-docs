@@ -27,8 +27,9 @@ Qt6 applications, including Dux Modular Shell, look for icon themes based on you
 - **gtk3**: Reads from GTK settings (`~/.config/gtk-3.0/settings.ini`)
 - **qt6ct**: Reads from qt6ct configuration (`~/.config/qt6ct/qt6ct.conf`)
 - **kde**: Reads from KDE Plasma settings (`~/.config/kdeglobals`)
+- **qtengine**: Reads `theme.iconTheme` from its own config file (`~/.config/qtengine/config.json` unless `QTENGINE_CONFIG` points elsewhere). See [qtengine](./application-themes.mdx#option-3-qtengine)
 
-DMS leaves these files alone until you pick a theme under **Settings → Appearance → Icons**. Picking one writes it to GTK, qt5ct, qt6ct and KDE's `kdeglobals`, and saves the theme it replaced to `~/.config/gtk-3.0/icon-theme.dms-backup`. Choosing **System Default** puts that saved theme back, unless another tool changed the icon theme in the meantime. While **System Default** is selected, DMS follows icon theme changes made through GSettings (GNOME Settings, `gsettings set org.gnome.desktop.interface icon-theme`) as they happen, when a settings portal that exposes the GNOME interface settings is running, such as `xdg-desktop-portal-gnome` or `xdg-desktop-portal-gtk`. When no portal provides the icon theme, DMS reads it from `settings.ini` instead, at startup and when you choose **System Default**.
+DMS leaves these files alone until you pick a theme under **Settings → Appearance → Icons**. Picking one writes it to GTK, qt5ct, qt6ct and KDE's `kdeglobals`, and to the qtengine config when qtengine is active and its template is on, and saves the theme it replaced to `~/.config/gtk-3.0/icon-theme.dms-backup`. Choosing **System Default** puts that saved theme back, unless another tool changed the icon theme in the meantime. While **System Default** is selected, DMS follows icon theme changes made through GSettings (GNOME Settings, `gsettings set org.gnome.desktop.interface icon-theme`) as they happen, when a settings portal that exposes the GNOME interface settings is running, such as `xdg-desktop-portal-gnome` or `xdg-desktop-portal-gtk`. When no portal provides the icon theme, DMS reads it from `settings.ini` instead, at startup and when you choose **System Default**.
 
 KDE apps such as Dolphin read the icon theme once, when they start. Reopen them to see a new theme or new folder colors.
 
@@ -268,7 +269,7 @@ echo $QT_QPA_PLATFORMTHEME
 
 :::tip[Dux Installer Users]
 
-The Dux Installer only sets `QT_QPA_PLATFORMTHEME=gtk3` for non-systemd sessions, in the compositor config (niri's `environment` block, Hyprland's `hl.env`). With the default systemd setup it is not set; add it to a file in `~/.config/environment.d/` or override it per-service with `systemctl --user edit dms` (only affects DMS and apps it launches).
+For non-systemd sessions, the Dux Installer sets `QT_QPA_PLATFORMTHEME` and `QT_QPA_PLATFORMTHEME_QT6` to `gtk3` in the compositor config (niri's `environment` block, Hyprland's `hl.env`). With the default systemd setup it is not set; add it to a file in `~/.config/environment.d/` or override it for DMS alone with `systemctl --user edit dms`.
 
 :::
 
