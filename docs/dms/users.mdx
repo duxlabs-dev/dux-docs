@@ -1,0 +1,40 @@
+---
+title: Users & accounts
+description: Edit user accounts, groups and passwords from Settings
+sidebar_position: 5
+---
+
+import Hero from '@site/src/components/Hero';
+
+<Hero
+  asciiArt={`██████╗ ███╗   ███╗███████╗
+██╔══██╗████╗ ████║██╔════╝
+██║  ██║██╔████╔██║███████╗
+██║  ██║██║╚██╔╝██║╚════██║
+██████╔╝██║ ╚═╝ ██║███████║
+╚═════╝ ╚═╝     ╚═╝╚══════╝`}
+  hideTitle={true}
+/>
+
+**Settings -> Users & accounts** shows your own account on top and the other user accounts below. Selecting an account opens its page, where it can be edited, locked or deleted, and **Add user** creates a new one. Changes are only applied with **Save**. Until then each changed row can be reset on its own, **Discard** resets all of them, and the list marks the account with an **Unsaved changes** badge.
+
+| Row | What it changes | Notes |
+|-----|-----------------|-------|
+| Profile | The picture shown for the account | Click the picture to pick one. Once one is set, the click offers **Select Profile Image** and **Clear**. Stored for the login screen. Other users' pictures can't be changed on BSD. |
+| Avatar ring | The ring around your picture | Only on your own page. Applies right away. |
+| Username | The login name | Only when adding a user |
+| Name | The full name of the account | |
+| Account type | Standard or administrator | Administrators are in the `wheel` group, or `sudo` where there is no `wheel` group. The only administrator can't be demoted. |
+| Password | The account password | On an existing account **Change password** shows the new password fields. They need the same text in **Confirm password**. A locked account stays locked after its password changes. Typed passwords are forgotten when Settings closes. |
+| Shell | The login shell | |
+| Allow greeter login access | Adds the account to the greeter group (`greeter`, `greetd` or `_greeter`) | See [Multi-user systems](../dms-greeter/configuration.mdx#multi-user-systems). |
+| Locked | Stops the account from logging in | Only shown when AccountsService is available. You can't lock yourself or the only administrator. |
+| Groups | The groups the account belongs to | Applies after the next login. Groups starting with `_` and the groups of system accounts only show when searched for. |
+
+The **Details** card shows whether the account is **Logged in** (Yes or No), plus its UID and home directory. The logged-in row needs `loginctl`.
+
+**Delete user** opens a confirmation that removes the account and its home directory, unless **Keep home directory** is on. You can't delete yourself or the only administrator.
+
+Accounts managed by another service (systemd-homed, LDAP) only show their profile.
+
+Saving and deleting ask for an administrator password through Polkit. Without Polkit only your own account is listed.
