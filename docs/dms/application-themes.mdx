@@ -378,7 +378,7 @@ With only qtengine installed, if DMS already runs with `QT_QPA_PLATFORMTHEME=qte
 
 To turn it off, uninstall the plugin. DMS stops setting the variable and empties its file from the table above on its next start. Apps started by keybinds lose the variable right away on niri and after a compositor restart on mangowm. On Hyprland, they and DMS keep it until you log out (also after picking **Don't change** in the dropdown), and so does DMS on any compositor when the compositor starts DMS instead of systemd. qtengine's config file is left as it is.
 
-**Config file:** DMS writes the file qtengine reads, `$QTENGINE_CONFIG` when set, otherwise `~/.config/qtengine/config.json`. It only sets two values, so the style, fonts and other settings stay as you left them:
+**Config file:** DMS writes the file qtengine reads, `$QTENGINE_CONFIG` when set, otherwise `~/.config/qtengine/config.json`. It only sets two values, so the fonts and other settings stay as you left them (the style has [its own dropdown](#qt-theme)):
 
 - `theme.colorScheme`: `~/.local/share/color-schemes/DankMatugen.colors`, the DMS colors written by the **KColorScheme** template
 - `theme.iconTheme`: the icon theme picked in DMS
@@ -389,13 +389,23 @@ New DMS colors reach running Qt Widgets apps such as Dolphin live. Qt Quick apps
 
 qtengine's NixOS module is the exception to the above: DMS's copy replaces the module's config, so later module changes don't reach it. Either make those changes in the copy, or set `theme.colorScheme` in the module to the `DankMatugen.colors` path, turn the **qtengine** template off and delete the copy. **Apply Qt colors** creates the copy again, so don't press it afterward. A config DMS can't write, such as a link into the Nix store, is left alone and **Apply Qt colors** shows a warning. Set `theme.colorScheme` there yourself, and the warning goes away.
 
-#### Style
+### Qt theme
 
-Styles that paint with the palette, such as Fusion, Breeze and Darkly, keep DMS colors. Kvantum paints with its own theme's colors instead.
+The **Qt theme** dropdown under **GTK & Qt** picks the style Qt apps are drawn in, for example Breeze or Fusion. It shows up when DMS runs with qtengine or qt6ct.
 
-To change the style, set `"style"` under `"theme"` in the config file (replace the value if there is one), for example `"style": "Fusion"`, then restart your Qt apps. Style names are not case-sensitive. Fusion is built into Qt. Other styles are plugins, found in `/usr/lib/qt6/plugins/styles/` on Arch (the path differs on other distributions), and Qt5 apps need the Qt5 build of the style too, such as `breeze5` on Arch. `QT_STYLE_OVERRIDE` replaces the style set here.
+It lists Fusion, which is built into Qt, and every Qt6 style that is installed. Qt5 apps need the Qt5 build of the style too, such as `breeze5` on Arch, and use Fusion without it.
 
-KDE apps such as Dolphin take their style from `widgetStyle` under `[KDE]` in `~/.config/kdeglobals` instead. Outside Plasma, **Apply Qt colors** copies the style from the config file there, so click it again after changing the style.
+Restart open Qt apps after changing it.
+
+| File | Setting | When |
+|---|---|---|
+| qtengine's config file | `style` under `"theme"` | with qtengine |
+| `~/.config/qt6ct/qt6ct.conf` and `~/.config/qt5ct/qt5ct.conf` | `style` under `[Appearance]` | with qt5ct / qt6ct, the qt5ct file only if qt5ct is installed |
+| `~/.config/kdeglobals` | `widgetStyle` under `[KDE]` | outside Plasma, for KDE apps such as Dolphin (needs `kwriteconfig6` or `kwriteconfig5`) |
+
+With qtengine, **Apply Qt colors** also copies the style from its config to `kdeglobals`, so click it after editing the config by hand.
+
+Styles that paint with the palette, such as Fusion, Breeze and Darkly, keep DMS colors. Kvantum paints with its own theme's colors instead. `QT_STYLE_OVERRIDE` replaces the style picked here.
 
 ### Dolphin File Manager
 
