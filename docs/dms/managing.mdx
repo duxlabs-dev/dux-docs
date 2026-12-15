@@ -171,7 +171,7 @@ DMS and its themed applications need certain environment variables set. Where th
 
 :::tip[Dux Installer Users]
 
-The Dux Installer creates `~/.config/environment.d/90-dms.conf`, which is loaded by systemd for all user sessions. It sets `ELECTRON_OZONE_PLATFORM_HINT` and `TERMINAL` and no Qt platform theme. To pick one (e.g., qt6ct), add `QT_QPA_PLATFORMTHEME` to this file. For qtengine, use **Apply Qt colors** instead, see [qtengine](./application-themes.mdx#option-3-qtengine).
+The Dux Installer creates `~/.config/environment.d/90-dms.conf`, which is loaded by systemd for all user sessions. It sets `ELECTRON_OZONE_PLATFORM_HINT` and `TERMINAL` and no Qt platform theme. For qtengine, qt5ct or qt6ct, use [**Apply Qt colors**](./application-themes.mdx#qt-applications). For another one, add `QT_QPA_PLATFORMTHEME` to this file.
 
 You can also run `systemctl --user edit dms` and add `Environment=VAR=Value` lines under `[Service]`. This only affects DMS and apps it launches, whereas `90-dms.conf` applies to all user sessions.
 

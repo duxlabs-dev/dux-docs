@@ -255,7 +255,7 @@ See [Managing Your Installation](./dms/managing.mdx) for details on switching be
 
 ### Environment Variables
 
-The installer creates `~/.config/environment.d/90-dms.conf` with `ELECTRON_OZONE_PLATFORM_HINT` and `TERMINAL`. It sets no Qt platform theme. To pick one (e.g., `qt6ct`), add `QT_QPA_PLATFORMTHEME` to this file and log out/in for the change to take effect. For qtengine, use **Apply Qt colors** instead, see [qtengine](./dms/application-themes.mdx#option-3-qtengine).
+The installer creates `~/.config/environment.d/90-dms.conf` with `ELECTRON_OZONE_PLATFORM_HINT` and `TERMINAL`. It sets no Qt platform theme. For qtengine, qt5ct or qt6ct, use [**Apply Qt colors**](./dms/application-themes.mdx#qt-applications). For another one, add `QT_QPA_PLATFORMTHEME` to this file and log out/in for the change to take effect.
 
 You can also run `systemctl --user edit dms` and add `Environment=VAR=Value` lines under `[Service]`. This only affects DMS and apps it launches, whereas `90-dms.conf` applies to all user sessions.
 

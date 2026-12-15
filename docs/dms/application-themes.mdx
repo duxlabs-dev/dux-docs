@@ -225,7 +225,7 @@ DMS treats either file carrying this import as opted in, including a `gtk.css` s
 
 ## Qt Applications
 
-Qt theming offers three approaches: basic GTK passthrough, dedicated Qt control via qt6ct, or qtengine for both Qt5 and Qt6, which **Apply Qt colors** sets up for you.
+Qt theming offers three approaches: basic GTK passthrough, dedicated Qt control via qt6ct, or qtengine for both Qt5 and Qt6. **Apply Qt colors** sets up the last two for you.
 
 :::tip[Systemd / Dux Installer Users]
 
@@ -261,7 +261,7 @@ hl.env("QT_QPA_PLATFORMTHEME_QT6", "gtk3")
 
 ### Option 2: Dedicated Qt Control (Advanced)
 
-Use qt6ct to configure Qt colors and styles. With qtengine also installed, **Apply Qt colors** can set the variable for you (see [qtengine](#option-3-qtengine)).
+Use qt6ct to configure Qt colors and styles.
 
 **Install qt6ct:**
 
@@ -276,9 +276,19 @@ sudo dnf install qt6ct
 # Follow instructions at https://www.opencode.net/trialuser/qt6ct
 ```
 
-**Configure Environment:**
+**Set it up:**
 
-If you manage DMS with systemd (including Dux Installer users), edit `~/.config/environment.d/90-dms.conf`:
+1. Open **Settings → Appearance → App theming**
+2. Click **Apply Qt colors** under **GTK & Qt**
+3. Confirm with **Setup**
+
+DMS then adds `QT_QPA_PLATFORMTHEME=qt5ct` to its environment and restarts. That value loads qt5ct in Qt5 apps and qt6ct in Qt6 apps, so it is right with only qt6ct installed too. Apps started by keybinds get it the same way as with [qtengine](#option-3-qtengine), where you also find how to turn it off. See [Generated Files](#generated-files) for what else it changes.
+
+If `QT_QPA_PLATFORMTHEME` is already `qt5ct` or `qt6ct`, **Apply Qt colors** skips the setup and only applies the colors. With qtengine installed too, it opens the popup described under [qtengine](#option-3-qtengine) instead. With only qt5ct installed, DMS doesn't set the variable, since Qt6 apps can't use it.
+
+**Set the variable yourself:**
+
+To set it for your whole session instead, do this before you click **Apply Qt colors**. If you manage DMS with systemd (including Dux Installer users), edit `~/.config/environment.d/90-dms.conf`:
 ```ini title="~/.config/environment.d/90-dms.conf"
 QT_QPA_PLATFORMTHEME=qt6ct
 ```
@@ -324,13 +334,7 @@ hl.env("QT_QPA_PLATFORMTHEME", "qt6ct")
 hl.env("QT_QPA_PLATFORMTHEME_QT6", "qt6ct")
 ```
 
-**Enable Qt Theming:**
-
-1. Log out and back in (for environment.d changes) or restart your compositor
-2. Open **Settings → Appearance → App theming**
-3. Click **Apply Qt colors** under **GTK & Qt**
-
-See [Generated Files](#generated-files) for what it changes.
+Log out and back in (for environment.d changes) or restart your compositor, then click **Apply Qt colors**.
 
 ### Option 3: qtengine
 
@@ -356,7 +360,7 @@ On Arch, install `qtengine` rather than `qtengine-git`: the `-git` package puts 
 
 DMS then adds `QT_QPA_PLATFORMTHEME=qtengine` to its environment, writes qtengine's config and restarts. Qt apps that were already open need one restart.
 
-When qt5ct or qt6ct is installed too, the first click opens a popup with **qtengine**, **qt5ct / qt6ct** and **Don't change** instead. **qt5ct / qt6ct** sets `QT_QPA_PLATFORMTHEME=qt5ct`, which loads qt5ct in Qt5 apps and qt6ct in Qt6 apps. **Don't change** leaves the variable as it is. After one is picked, Apply Qt colors just applies the colors. While there is a choice, the **Qt theme engine** dropdown under **GTK & Qt** changes it later.
+When qt6ct is installed too, the first click opens a popup with **qtengine**, **qt5ct / qt6ct** and **Don't change** instead. **qt5ct / qt6ct** sets `QT_QPA_PLATFORMTHEME=qt5ct`, which loads qt5ct in Qt5 apps and qt6ct in Qt6 apps. **Don't change** leaves the variable as it is. After one is picked, Apply Qt colors just applies the colors. While there is a choice, the **Qt theme engine** dropdown under **GTK & Qt** changes it later.
 
 DMS's value wins over one you set yourself, in your compositor config or elsewhere, for example `~/.config/environment.d/` or a `systemctl --user edit dms` override. To keep yours, cancel the dialog or choose **Don't change**.
 
@@ -368,7 +372,7 @@ On niri, Hyprland and mangowm, DMS also writes the variable to a file of its own
 | Hyprland | `~/.config/hypr/dms/environment.lua` | `require("dms.environment")` |
 | mangowm | `~/.config/mango/dms/environment.conf` | `source=./dms/environment.conf`, or `source = "./dms/environment.conf"` under `[global]` in `config.toml` |
 
-The line goes at the end of the main config, so a `QT_QPA_PLATFORMTHEME` line you add after it wins. DMS doesn't create a main config: if you run on the system one (such as `/etc/mango`), copy it to your home first. If the line goes missing, a **First Time Setup** banner under **GTK & Qt** on the App theming page adds it back. On other compositors, add `QT_QPA_PLATFORMTHEME=qtengine` to the compositor's own environment for apps started by keybinds (see [Basic Integration](./compositors.mdx#basic-integration)).
+The line goes at the end of the main config, so a `QT_QPA_PLATFORMTHEME` line you add after it wins. DMS doesn't create a main config: if you run on the system one (such as `/etc/mango`), copy it to your home first. If the line goes missing, a **First Time Setup** banner under **GTK & Qt** on the App theming page adds it back. On other compositors, add the variable (`qtengine` or `qt5ct`) to the compositor's own environment for apps started by keybinds (see [Basic Integration](./compositors.mdx#basic-integration)).
 
 With only qtengine installed, if DMS already runs with `QT_QPA_PLATFORMTHEME=qtengine`, for example from qtengine's NixOS module, **Apply Qt colors** skips the setup and only applies.
 
@@ -681,7 +685,7 @@ Reload or restart the terminal to apply colors.
 - Make sure **Run DMS templates** and the **qtengine** and **KColorScheme** templates are on under **Matugen templates**
 - If **Apply Qt colors** shows **Failed to apply Qt colors**, the message below it says why, for example a qtengine config DMS can't read or write
 - Check `qt6ct` is installed if using Option 2
-- With qtengine and qt5ct / qt6ct installed, check the **Qt theme engine** dropdown under **GTK & Qt** is not on **Don't change**
+- With qtengine and qt6ct installed, check the **Qt theme engine** dropdown under **GTK & Qt** is not on **Don't change**
 - If you set `QT_QPA_PLATFORMTHEME` yourself, log out and back in after changing it
 - Press **Apply Qt colors** in **Settings → Appearance → App theming**
 
