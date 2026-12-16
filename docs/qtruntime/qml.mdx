@@ -1,6 +1,6 @@
 ---
 title: QML additions
-description: What dux-qt-base adds to the Quickshell QML API
+description: What dux-qt-runtime adds to the Quickshell QML API
 sidebar_position: 4
 ---
 
@@ -10,7 +10,7 @@ import Hero from '@site/src/components/Hero';
 
 # QML additions
 
-dux-qt-base keeps the Quickshell QML API. The [Quickshell docs](https://quickshell.org) cover the imports, the config format, pragmas and IPC. This page lists what the fork adds.
+dux-qt-runtime keeps the Quickshell QML API. The [Quickshell docs](https://quickshell.org) cover the imports, the config format, pragmas and IPC. This page lists what the fork adds.
 
 ## Icons
 
@@ -83,7 +83,7 @@ The runtime does these on its own:
 
 ## Editor tooling
 
-The library installs type information for the `Quickshell` modules under `<datadir>/dux-qt-base/qml/`, so `qmllint` and `qmlls` work without upstream Quickshell. The `tooling` subcommand writes the `.qmlls.ini` that points at it:
+The library installs type information for the `Quickshell` modules under `<datadir>/dux-qt-runtime/qml/`, so `qmllint` and `qmlls` work without upstream Quickshell. The `tooling` subcommand writes the `.qmlls.ini` that points at it:
 
 ```bash
 dms qs tooling -p ~/myshell

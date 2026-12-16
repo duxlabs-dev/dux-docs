@@ -1,6 +1,6 @@
 ---
 title: Windows and macOS
-description: What dux-qt-base builds on Windows and macOS and what differs from Linux
+description: What dux-qt-runtime builds on Windows and macOS and what differs from Linux
 sidebar_position: 6
 ---
 
@@ -29,9 +29,9 @@ Any build without Wayland gets this version of the module, Linux included.
 
 | Platform | Library | Notes |
 | --- | --- | --- |
-| Linux and the BSDs | `libdux-qt-base.so.0` | |
-| Windows | `dux-qt-base.dll` | Import library `libdux-qt-base.a`. Installed to `bin/` |
-| macOS | `libdux-qt-base.0.dylib` | |
+| Linux and the BSDs | `libdux-qt-runtime.so.0` | |
+| Windows | `dux-qt-runtime.dll` | Import library `libdux-qt-runtime.a`. Installed to `bin/` |
+| macOS | `libdux-qt-runtime.0.dylib` | |
 
 On Windows the dll needs the Qt libraries, plugins and QML modules at runtime, plus the toolchain's C++ runtime. With llvm-mingw that is `libc++.dll` and `libunwind.dll`.
 

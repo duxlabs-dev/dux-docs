@@ -200,7 +200,7 @@ systemd.user.services.niri-flake-polkit.enable = false;
 
 :::info[NixOS vs home-manager module]
 The configuration options below work for **both** the NixOS module and the home-manager module. However, note that:
-- **NixOS module**: Installs packages system-wide; the shell UI and its dux-qt-base runtime are embedded in the `dms` package
+- **NixOS module**: Installs packages system-wide; the shell UI and its dux-qt-runtime are embedded in the `dms` package
 - **Home-manager module**: Additionally supports plugins, default settings, and default session configuration
 :::
 
@@ -224,24 +224,24 @@ programs.dank-material-shell = {
 };
 ```
 
-### Custom dux-qt-base Package
+### Custom dux-qt-runtime Package
 
 :::info[Quickshell runtime]
 
-The Dux Modular Shell flake builds `dms` against dux-qt-base, Dux's fork of Quickshell built as a shared library, and embeds it in the `dms` package. No `quickshell` package is needed. By default the flake builds the `dux-qt-base` it pins against your nixpkgs. No additional configuration is needed.
+The Dux Modular Shell flake builds `dms` against dux-qt-runtime, Dux's fork of Quickshell built as a shared library, and embeds it in the `dms` package. No `quickshell` package is needed. By default the flake builds the `dux-qt-runtime` it pins against your nixpkgs. No additional configuration is needed.
 
 :::
 
-If you need to override the dux-qt-base package:
+If you need to override the dux-qt-runtime package:
 
 ```nix
 programs.dank-material-shell = {
   enable = true;
-  duxQtBase.package = pkgs.dux-qt-base; # or your custom package
+  duxQtRuntime.package = pkgs.dux-qt-runtime; # or your custom package
 };
 ```
 
-The old `quickshell.package` option has been removed. Setting it now fails evaluation with a message pointing to `duxQtBase.package`.
+The old `quickshell.package` option has been removed. Setting it now fails evaluation with a message pointing to `duxQtRuntime.package`.
 
 ### Settings (home-manager only)
 
@@ -415,7 +415,7 @@ For a complete list of available options, check the module files in the Dux Modu
 
 ## Binary Cache
 
-dux-qt-base, the Quickshell runtime built into Dux Modular Shell, takes a while to build from source. CI publishes `x86_64-linux` and `aarch64-linux` builds of every commit on `master` to `nix-cache.duxlabs.dev`, built against the latest `nixos-unstable` and `nixos-26.05` channel commits. Releases up to 2.1 use Quickshell from nixpkgs and don't need the cache.
+dux-qt-runtime, the Quickshell runtime built into Dux Modular Shell, takes a while to build from source. CI publishes `x86_64-linux` and `aarch64-linux` builds of every commit on `master` to `nix-cache.duxlabs.dev`, built against the latest `nixos-unstable` and `nixos-26.05` channel commits. Releases up to 2.1 use Quickshell from nixpkgs and don't need the cache.
 
 Add the cache to your NixOS configuration:
 

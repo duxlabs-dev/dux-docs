@@ -99,18 +99,18 @@ programs.dms-greeter = {
     path = "/tmp/dms-greeter.log";
   };
 
-  # Custom dux-qt-base runtime library, built into dms-greeter (optional,
-  # needs a dux-qt-base flake input that follows your nixpkgs; defaults to
+  # Custom dux-qt-runtime library, built into dms-greeter (optional,
+  # needs a dux-qt-runtime flake input that follows your nixpkgs; defaults to
   # the one dux-greeter pins, built against your nixpkgs)
-  duxQtBase.package = inputs.dux-qt-base.packages.${pkgs.stdenv.hostPlatform.system}.dux-qt-base;
+  duxQtRuntime.package = inputs.dux-qt-runtime.packages.${pkgs.stdenv.hostPlatform.system}.dux-qt-runtime;
 };
 ```
 
-The greeter no longer uses a Quickshell package. The old `quickshell.package` option is removed; evaluation fails with a message pointing to `duxQtBase.package`.
+The greeter no longer uses a Quickshell package. The old `quickshell.package` option is removed; evaluation fails with a message pointing to `duxQtRuntime.package`.
 
 ## Binary Cache
 
-dux-qt-base, the Quickshell runtime built into Dux Greeter, takes a while to build from source. CI publishes `x86_64-linux` and `aarch64-linux` builds of every commit on `master` to `nix-cache.duxlabs.dev`, built against the latest `nixos-unstable` and `nixos-26.05` channel commits. Releases up to 2.1 use Quickshell from nixpkgs and don't need the cache.
+dux-qt-runtime, the Quickshell runtime built into Dux Greeter, takes a while to build from source. CI publishes `x86_64-linux` and `aarch64-linux` builds of every commit on `master` to `nix-cache.duxlabs.dev`, built against the latest `nixos-unstable` and `nixos-26.05` channel commits. Releases up to 2.1 use Quickshell from nixpkgs and don't need the cache.
 
 Add the cache to your NixOS configuration:
 
