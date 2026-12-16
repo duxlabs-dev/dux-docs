@@ -38,27 +38,27 @@ The **Dux Labs Repository** provides packages for Dux Modular Shell, its compani
 - [**Niri-git**](https://github.com/niri-wm/niri): Development build of niri
 
 ### Core Framework
-- [**dux-qt-base**](https://github.com/duxlabs-dev/dux-qt-base): Dux's fork of Quickshell built as a shared library (`libdux-qt-base.so.0`). `dms`, `dfiles`, `dedit`, `dcal`, and `dms-greeter` load it and run their UI in their own process, so they no longer need a `quickshell` package or a `qs` executable. See [Dux Qt Base](../qtbase/index.mdx) to run your own QML on it
-- [**dux-qt-base-git**](https://github.com/duxlabs-dev/dux-qt-base): Development build of dux-qt-base
+- [**dux-qt-runtime**](https://github.com/duxlabs-dev/dux-qt-runtime): Dux's fork of Quickshell built as a shared library (`libdux-qt-runtime.so.0`). `dms`, `dfiles`, `dedit`, `dcal`, and `dms-greeter` load it and run their UI in their own process, so they no longer need a `quickshell` package or a `qs` executable. See [Dux Qt Runtime](../qtruntime/index.mdx) to run your own QML on it
+- [**dux-qt-runtime-git**](https://github.com/duxlabs-dev/dux-qt-runtime): Development build of dux-qt-runtime
 
-The DMS, Dux Files, Dux Edit, Dux Calendar, and Dux Greeter packages pull dux-qt-base in automatically, so you normally never install it by hand. Its package name depends on the distribution:
+The DMS, Dux Files, Dux Edit, Dux Calendar, and Dux Greeter packages pull dux-qt-runtime in automatically, so you normally never install it by hand. Its package name depends on the distribution:
 
 | Distribution | Stable | Development |
 | --- | --- | --- |
-| Arch Linux (AUR) | `dux-qt-base` or `dux-qt-base-bin` | `dux-qt-base-git` |
-| Fedora / Enterprise Linux (COPR `duxlabs/dux-repo`) | `dux-qt-base` | `dux-qt-base-git` |
-| openSUSE (OBS `home:duxlabs-dev:dux-repo`) | `libdux-qt-base0` | `libdux-qt-base0-git` |
-| Debian (OBS `home:duxlabs-dev:dux-repo`) | `libdux-qt-base0` | `libdux-qt-base0-git` |
-| Ubuntu (PPA `ppa:duxlabs/dux-repo`) | `libdux-qt-base0` | `libdux-qt-base0-git` |
-| Void Linux | `dux-qt-base` | |
+| Arch Linux (AUR) | `dux-qt-runtime` or `dux-qt-runtime-bin` | `dux-qt-runtime-git` |
+| Fedora / Enterprise Linux (COPR `duxlabs/dux-repo`) | `dux-qt-runtime` | `dux-qt-runtime-git` |
+| openSUSE (OBS `home:duxlabs-dev:dux-repo`) | `libdux-qt-runtime0` | `libdux-qt-runtime0-git` |
+| Debian (OBS `home:duxlabs-dev:dux-repo`) | `libdux-qt-runtime0` | `libdux-qt-runtime0-git` |
+| Ubuntu (PPA `ppa:duxlabs/dux-repo`) | `libdux-qt-runtime0` | `libdux-qt-runtime0-git` |
+| Void Linux | `dux-qt-runtime` | |
 | PikaOS | `libdux-qt-base0` (PikaOS repository) | |
 | AerynOS | `dux-qt-base` (AerynOS repository) | |
 
-dux-qt-base installs no `qs` binary, desktop file, or QML files, so it does not conflict with `quickshell` or `quickshell-git`. If another shell still needs Quickshell, keep it; otherwise you can uninstall it. dux-qt-base uses private Qt APIs and must be rebuilt after Qt updates; the Dux Labs repositories rebuild it automatically.
+dux-qt-runtime installs no `qs` binary, desktop file, or QML files, so it does not conflict with `quickshell` or `quickshell-git`. If another shell still needs Quickshell, keep it; otherwise you can uninstall it. dux-qt-runtime uses private Qt APIs and must be rebuilt after Qt updates; the Dux Labs repositories rebuild it automatically.
 
 :::warning[Legacy AvengeMedia repositories]
 
-The legacy `avengemedia` repositories (COPR `avengemedia/*`, OBS `home:AvengeMedia:*`, `ppa:avengemedia/*`) are deprecated and do not carry dux-qt-base. Their `-git` packages are frozen at the last Quickshell-based build. Switch to the `duxlabs` repositories with [`dms migrate dux`](../dms/cli-migrate.mdx) to keep receiving updates.
+The legacy `avengemedia` repositories (COPR `avengemedia/*`, OBS `home:AvengeMedia:*`, `ppa:avengemedia/*`) are deprecated and do not carry dux-qt-runtime. Their `-git` packages are frozen at the last Quickshell-based build. Switch to the `duxlabs` repositories with [`dms migrate dux`](../dms/cli-migrate.mdx) to keep receiving updates.
 
 :::
 
@@ -170,7 +170,7 @@ paru -S dux-shell-git dux-gop-git dux-search-git dux-calendar-git dux-greeter-gi
 | Dux Greeter | `dux-greeter-bin` (AUR) | `dux-greeter-git` (AUR) |
 | Dux Edit | `dux-edit-bin` (AUR) | `dux-edit-git` (AUR) |
 | Dux Icons | `dux-icons` (AUR) | none |
-| dux-qt-base | `dux-qt-base` or `dux-qt-base-bin` (AUR) | `dux-qt-base-git` (AUR) |
+| dux-qt-runtime | `dux-qt-runtime` or `dux-qt-runtime-bin` (AUR) | `dux-qt-runtime-git` (AUR) |
 
 `niri` and the other compositors are available from the official Arch repositories. See the [Arch & Derivatives](../dms/installation.mdx?distro=arch#arch--derivatives) installation guide for details.
 
@@ -206,7 +206,7 @@ sudo dnf distro-sync niri
 
 ### Debian
 
-The Dux Labs OBS repository provides **niri**, **libdux-qt-base0**, and other companions. Dux apps no longer need `quickshell`, so you do not need the Debian backports package for DMS; if you installed `quickshell` only for DMS, you can remove it with `sudo apt remove quickshell`.
+The Dux Labs OBS repository provides **niri**, **libdux-qt-runtime0**, and other companions. Dux apps no longer need `quickshell`, so you do not need the Debian backports package for DMS; if you installed `quickshell` only for DMS, you can remove it with `sudo apt remove quickshell`.
 
 Select your release, then choose stable or development packages.
 
@@ -501,7 +501,7 @@ The packaging configurations and build scripts are maintained in the official Du
 :::note[Official Dux Labs packages]
 
 **Official Dux Labs packages**: `dms`, `dms-cli`, `dux-gop`, `dsearch`, `dcal`, `dcal-git`, `dux-files`, `dux-files-git`, `dux-edit`, `dux-edit-git`, `dux-icons`, `dux-greeter`, `dux-greeter-git`, `dms-color-picker`, and `dms clipboard` are developed and maintained by the Dux Labs team under the MIT License. External packages in these repositories are maintained by Dux Labs, but originate from upstream projects by their respective authors, credited in the package listings. They are considered unofficial Dux Labs packages unless stated otherwise by the project authors.
-Packages retain their upstream licenses: Niri (GPL-3.0), Quickshell and dux-qt-base (LGPL-3.0), Matugen (GPL-2.0), Cliphist (GPL-3.0).
+Packages retain their upstream licenses: Niri (GPL-3.0), Quickshell and dux-qt-runtime (LGPL-3.0), Matugen (GPL-2.0), Cliphist (GPL-3.0).
 
 :::
 

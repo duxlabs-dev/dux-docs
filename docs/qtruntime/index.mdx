@@ -1,5 +1,5 @@
 ---
-title: Dux Qt Base
+title: Dux Qt Runtime
 description: A Qt Quick runtime that apps load as a shared library
 sidebar_position: 1
 ---
@@ -10,20 +10,26 @@ import Head from '@docusaurus/Head';
 <Hero hideTitle={false} />
 
 <Head>
-<title>Dux Qt Base, a Qt Quick runtime for apps and shells</title>
-<meta property="og:title" content="Dux Qt Base" />
-<meta name="description" content="Dux Qt Base is a Qt Quick runtime built as a shared library with a C entry point. Apps and shells load it and run their UI in their own process, with no qs executable." />
+<title>Dux Qt Runtime, a Qt Quick runtime for apps and shells</title>
+<meta property="og:title" content="Dux Qt Runtime" />
+<meta name="description" content="Dux Qt Runtime is a Qt Quick runtime built as a shared library with a C entry point. Apps and shells load it and run their UI in their own process, with no qs executable." />
 </Head>
 
-# Dux Qt Base
+# Dux Qt Runtime
 
-dux-qt-base is the Qt Quick runtime behind the Dux apps. It is a fork of [Quickshell](https://quickshell.org) built as a shared library, `libdux-qt-base.so.0`, with a C entry point. A program loads the library, calls one function, and its QML runs in that program's own process and under its own name.
+dux-qt-runtime is the Qt Quick runtime behind the Dux apps. It is a fork of [Quickshell](https://quickshell.org) built as a shared library, `libdux-qt-runtime.so.0`, with a C entry point. A program loads the library, calls one function, and its QML runs in that program's own process and under its own name.
 
 `dms`, `dfiles`, `dedit`, `dcal` and `dms-greeter` all work this way. None of them needs a `quickshell` package or a `qs` executable.
 
+:::note[Renamed from dux-qt-base]
+dux-qt-runtime was called dux-qt-base, with `dqb_*` functions. On Linux and the BSDs the library also installs `libdux-qt-base.so.0`, so apps built before the rename keep running.
+
+dnf, zypper, `apt upgrade` and xbps replace the old packages on a normal upgrade. `apt-get upgrade` holds them back, use `apt-get dist-upgrade`. AUR helpers do not replace AUR packages, so install the new one and let it remove the old: `paru -S dux-qt-runtime-git` (or `dux-qt-runtime`, `dux-qt-runtime-bin`).
+:::
+
 ## What you get
 
-- **One function to call**: `dqb_main(argc, argv)` takes the same command line as `qs` and returns its exit status. See [Wrappers](./wrappers.mdx).
+- **One function to call**: `dqr_main(argc, argv)` takes the same command line as `qs` and returns its exit status. See [Wrappers](./wrappers.mdx).
 - **No executable of its own**: The package installs a library, a header and a pkg-config file. It installs no `qs` binary, desktop file or icon, so it does not conflict with `quickshell`.
 - **QML modules built in**: The `Quickshell` modules are compiled into the library. The QML files it installs are type information for linters and editors, and are never loaded at runtime.
 - **The Quickshell API**: The upstream QML imports, config format, pragmas, IPC commands, runtime paths and plugin support are kept. The [Quickshell docs](https://quickshell.org) apply.
@@ -32,7 +38,7 @@ dux-qt-base is the Qt Quick runtime behind the Dux apps. It is a fork of [Quicks
 
 ## Who it is for
 
-- **You use a Dux app**: You do not need this section. The app's package pulls dux-qt-base in.
+- **You use a Dux app**: You do not need this section. The app's package pulls dux-qt-runtime in.
 - **You write a shell or an app in QML**: Start with [Wrappers](./wrappers.mdx). A wrapper is a few lines in the language you already use, and several need no compiler.
 - **You package it**: See [Installation](./installation.mdx) for what lands on disk and how to split it.
 
@@ -46,9 +52,9 @@ dux-qt-base is the Qt Quick runtime behind the Dux apps. It is a fork of [Quicks
 
 ## Contributing
 
-- **Source Code**: [GitHub Repository](https://github.com/duxlabs-dev/dux-qt-base)
+- **Source Code**: [GitHub Repository](https://github.com/duxlabs-dev/dux-qt-runtime)
 - **Issues**: Report bugs and request features on GitHub
 
 ## License
 
-dux-qt-base is released under LGPL-3.0-only, the same license as Quickshell. If you distribute an app linked to the library, include both license texts and a notice that the app uses it under the LGPL. See section 4 of the [LICENSE](https://github.com/duxlabs-dev/dux-qt-base/blob/master/LICENSE) for the full terms.
+dux-qt-runtime is released under LGPL-3.0-only, the same license as Quickshell. If you distribute an app linked to the library, include both license texts and a notice that the app uses it under the LGPL. See section 4 of the [LICENSE](https://github.com/duxlabs-dev/dux-qt-runtime/blob/master/LICENSE) for the full terms.

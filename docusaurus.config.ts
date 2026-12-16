@@ -398,6 +398,10 @@ const config: Config = {
       {
         redirects: [{from: '/blog/v1-7-release', to: '/blog/v2-0-release'}],
         createRedirects(existingPath: string) {
+          const qtRuntime = existingPath.match(/^(\/docs\/(?:[\d.]+\/)?)qtruntime(\/.*)?$/);
+          if (qtRuntime) {
+            return [`${qtRuntime[1]}qtbase${qtRuntime[2] ?? ''}`];
+          }
           const map: [string, string[]][] = [
             ['/docs/dms/', ['/docs/dankmaterialshell/']],
             ['/docs/dms-greeter/', ['/docs/dankgreeter/']],

@@ -1,6 +1,6 @@
 ---
 title: Wrappers
-description: Start the dux-qt-base runtime from Python, Ruby, bash, LuaJIT, Bun, C, C++, Go or Rust
+description: Start dux-qt-runtime from Python, Ruby, bash, LuaJIT, Bun, C, C++, Go or Rust
 sidebar_position: 3
 ---
 
@@ -12,25 +12,25 @@ import TabItem from '@theme/TabItem';
 
 # Wrappers
 
-Load dux-qt-base in your program and call `dqb_main` with command-line arguments. The examples below show wrappers in languages that can call C.
+Load dux-qt-runtime in your program and call `dqr_main` with command-line arguments. The examples below show wrappers in languages that can call C.
 
 ## The C API
 
 ```c
-#include <dux-qt-base/dux_qt_base.h>
+#include <dux-qt-runtime/dux_qt_runtime.h>
 
-int dqb_main(int argc, char** argv);
-const char* dqb_version(void);
-const char* dqb_git_revision(void);
+int dqr_main(int argc, char** argv);
+const char* dqr_version(void);
+const char* dqr_git_revision(void);
 ```
 
-`dqb_main` runs the Quickshell command line and returns its exit status. Three rules apply:
+`dqr_main` runs the Quickshell command line and returns its exit status. Three rules apply:
 
 - Pass `argv[0]`, the program name, the same way `main` receives it.
 - Call it on the main thread.
 - Call it once per process.
 
-It returns when the shell exits. `dqb_version` and `dqb_git_revision` return the version and commit the library was built from.
+It returns when the shell exits. `dqr_version` and `dqr_git_revision` return the version and commit the library was built from.
 
 ## A config to run
 
@@ -45,7 +45,7 @@ FloatingWindow {
 
 	Text {
 		anchors.centerIn: parent
-		text: "hello from dux-qt-base"
+		text: "hello from dux-qt-runtime"
 		color: palette.windowText
 	}
 }
@@ -55,9 +55,9 @@ The wrappers pass their arguments through, so they take the `qs` command line: `
 
 ## Without a compiler
 
-These need only the library package. They open `libdux-qt-base.so.0` by name, so no header or pkg-config file is involved.
+These need only the library package. They open `libdux-qt-runtime.so.0` by name, so no header or pkg-config file is involved.
 
-<Tabs groupId="qtbase-script">
+<Tabs groupId="qtruntime-script">
 <TabItem value="python" label="Python" default>
 
 Uses `ctypes` from the standard library.
@@ -70,13 +70,13 @@ import sys
 
 signal.signal(signal.SIGINT, signal.SIG_DFL)
 
-lib = ctypes.CDLL("libdux-qt-base.so.0")
-lib.dqb_main.argtypes = [ctypes.c_int, ctypes.POINTER(ctypes.c_char_p)]
-lib.dqb_main.restype = ctypes.c_int
+lib = ctypes.CDLL("libdux-qt-runtime.so.0")
+lib.dqr_main.argtypes = [ctypes.c_int, ctypes.POINTER(ctypes.c_char_p)]
+lib.dqr_main.restype = ctypes.c_int
 
 args = [arg.encode() for arg in sys.argv]
 argv = (ctypes.c_char_p * (len(args) + 1))(*args, None)
-sys.exit(lib.dqb_main(len(args), argv))
+sys.exit(lib.dqr_main(len(args), argv))
 ```
 
 ```bash
@@ -95,12 +95,12 @@ require "fiddle"
 
 %w[INT TERM].each { |name| Signal.trap(name, "SYSTEM_DEFAULT") }
 
-lib = Fiddle.dlopen("libdux-qt-base.so.0")
-dqb_main = Fiddle::Function.new(lib["dqb_main"], [Fiddle::TYPE_INT, Fiddle::TYPE_VOIDP], Fiddle::TYPE_INT)
+lib = Fiddle.dlopen("libdux-qt-runtime.so.0")
+dqr_main = Fiddle::Function.new(lib["dqr_main"], [Fiddle::TYPE_INT, Fiddle::TYPE_VOIDP], Fiddle::TYPE_INT)
 
 args = [$PROGRAM_NAME, *ARGV].map { |arg| Fiddle::Pointer[arg] }
 argv = [*args.map(&:to_i), 0].pack("J*")
-exit dqb_main.call(args.size, argv)
+exit dqr_main.call(args.size, argv)
 ```
 
 ```bash
@@ -126,10 +126,10 @@ exec python3 -c '
 import ctypes, signal, sys
 
 signal.signal(signal.SIGINT, signal.SIG_DFL)
-lib = ctypes.CDLL("libdux-qt-base.so.0")
+lib = ctypes.CDLL("libdux-qt-runtime.so.0")
 args = [arg.encode() for arg in sys.argv[1:]]
 argv = (ctypes.c_char_p * (len(args) + 1))(*args, None)
-sys.exit(lib.dqb_main(len(args), argv))
+sys.exit(lib.dqr_main(len(args), argv))
 ' "$0" "$@"
 ```
 
@@ -148,10 +148,10 @@ Uses the built-in `ffi` library. Plain Lua has no FFI.
 local ffi = require("ffi")
 
 ffi.cdef([[
-	int dqb_main(int argc, char** argv);
+	int dqr_main(int argc, char** argv);
 	void (*signal(int signum, void (*handler)(int)))(int);
 ]])
-local lib = ffi.load("libdux-qt-base.so.0")
+local lib = ffi.load("libdux-qt-runtime.so.0")
 
 local argc = #arg + 1
 local argv = ffi.new("char*[?]", argc + 1)
@@ -164,7 +164,7 @@ end
 local SIGINT = 2
 ffi.C.signal(SIGINT, nil)
 
-os.exit(lib.dqb_main(argc, argv))
+os.exit(lib.dqr_main(argc, argv))
 ```
 
 ```bash
@@ -181,13 +181,13 @@ Uses `bun:ffi`.
 #!/usr/bin/env bun
 import { dlopen, FFIType, ptr } from "bun:ffi";
 
-const { symbols } = dlopen("libdux-qt-base.so.0", {
-	dqb_main: { args: [FFIType.i32, FFIType.ptr], returns: FFIType.i32 },
+const { symbols } = dlopen("libdux-qt-runtime.so.0", {
+	dqr_main: { args: [FFIType.i32, FFIType.ptr], returns: FFIType.i32 },
 });
 
 const args = process.argv.slice(1).map((arg) => Buffer.from(arg + "\0"));
 const argv = new BigUint64Array([...args.map((arg) => BigInt(ptr(arg))), 0n]);
-process.exit(symbols.dqb_main(args.length, ptr(argv)));
+process.exit(symbols.dqr_main(args.length, ptr(argv)));
 ```
 
 ```bash
@@ -200,7 +200,7 @@ chmod +x run.js
 
 ### Signals
 
-Python, Ruby and LuaJIT install their own signal handlers. In testing those handlers did not run while `dqb_main` was running: Ctrl+C had no effect on any of the three, and Ruby also ignored `SIGTERM`. The lines that reset `SIGINT`, and `TERM` for Ruby, put the default behavior back. Keep the resets so these signals can stop the shell.
+Python, Ruby and LuaJIT install their own signal handlers. In testing those handlers did not run while `dqr_main` was running: Ctrl+C had no effect on any of the three, and Ruby also ignored `SIGTERM`. The lines that reset `SIGINT`, and `TERM` for Ruby, put the default behavior back. Keep the resets so these signals can stop the shell.
 
 Bun and the compiled wrappers stopped on both signals with no extra code.
 
@@ -208,17 +208,17 @@ Bun and the compiled wrappers stopped on both signals with no extra code.
 
 These need the [development files](./installation.mdx#packages).
 
-<Tabs groupId="qtbase-compiled">
+<Tabs groupId="qtruntime-compiled">
 <TabItem value="c" label="C" default>
 
 ```c title="main.c"
-#include <dux-qt-base/dux_qt_base.h>
+#include <dux-qt-runtime/dux_qt_runtime.h>
 
-int main(int argc, char** argv) { return dqb_main(argc, argv); }
+int main(int argc, char** argv) { return dqr_main(argc, argv); }
 ```
 
 ```bash
-cc main.c $(pkg-config --cflags --libs dux-qt-base) -o myshell
+cc main.c $(pkg-config --cflags --libs dux-qt-runtime) -o myshell
 ./myshell -p shell.qml
 ```
 
@@ -228,13 +228,13 @@ cc main.c $(pkg-config --cflags --libs dux-qt-base) -o myshell
 The header is `extern "C"`, so the C source compiles unchanged.
 
 ```cpp title="main.cpp"
-#include <dux-qt-base/dux_qt_base.h>
+#include <dux-qt-runtime/dux_qt_runtime.h>
 
-int main(int argc, char** argv) { return dqb_main(argc, argv); }
+int main(int argc, char** argv) { return dqr_main(argc, argv); }
 ```
 
 ```bash
-c++ main.cpp $(pkg-config --cflags --libs dux-qt-base) -o myshell
+c++ main.cpp $(pkg-config --cflags --libs dux-qt-runtime) -o myshell
 ./myshell -p shell.qml
 ```
 
@@ -247,8 +247,8 @@ With cgo. `LockOSThread` in `init` keeps `main` on the main thread.
 package main
 
 /*
-#cgo pkg-config: dux-qt-base
-#include <dux-qt-base/dux_qt_base.h>
+#cgo pkg-config: dux-qt-runtime
+#include <dux-qt-runtime/dux_qt_runtime.h>
 */
 import "C"
 
@@ -264,7 +264,7 @@ func main() {
 	for i, arg := range os.Args {
 		argv[i] = C.CString(arg)
 	}
-	os.Exit(int(C.dqb_main(C.int(len(os.Args)), &argv[0])))
+	os.Exit(int(C.dqr_main(C.int(len(os.Args)), &argv[0])))
 }
 ```
 
@@ -281,9 +281,9 @@ For an app, see [Go apps](#go-apps) below. It needs no cgo.
 ```rust title="main.rs"
 use std::ffi::{c_char, c_int, CString};
 
-#[link(name = "dux-qt-base")]
+#[link(name = "dux-qt-runtime")]
 unsafe extern "C" {
-    fn dqb_main(argc: c_int, argv: *mut *mut c_char) -> c_int;
+    fn dqr_main(argc: c_int, argv: *mut *mut c_char) -> c_int;
 }
 
 fn main() {
@@ -291,7 +291,7 @@ fn main() {
     let mut argv: Vec<*mut c_char> = args.iter().map(|arg| arg.as_ptr().cast_mut()).collect();
     argv.push(std::ptr::null_mut());
 
-    let status = unsafe { dqb_main(args.len() as c_int, argv.as_mut_ptr()) };
+    let status = unsafe { dqr_main(args.len() as c_int, argv.as_mut_ptr()) };
     std::process::exit(status);
 }
 ```
@@ -319,25 +319,25 @@ The same works in any wrapper. `argv[0]` stays first, then `-p` and the path, th
 
 ## Go apps
 
-The Dux apps are written in Go and use the [`qtbase`](https://github.com/duxlabs-dev/dux-go) package from `github.com/duxlabs-dev/dux-go/qtbase`. It needs no cgo. The app starts another instance of itself with a `qs` subcommand, and that instance loads the library with purego. The app's other commands never load Qt.
+The Dux apps are written in Go and use the [`qtruntime`](https://github.com/duxlabs-dev/dux-go) package from `github.com/duxlabs-dev/dux-go/qtruntime`. It needs no cgo. The app starts another instance of itself with a `qs` subcommand, and that instance loads the library with purego. The app's other commands never load Qt.
 
 The package looks for the library in this order:
 
 1. A library embedded in the app and extracted at startup.
-2. `libdux-qt-base.so.0` in the executable's directory.
-3. `../lib/<binary name>/libdux-qt-base.so.0`, relative to that directory.
-4. `libdux-qt-base.so.0` through the system loader.
+2. `libdux-qt-runtime.so.0` in the executable's directory.
+3. `../lib/<binary name>/libdux-qt-runtime.so.0`, relative to that directory.
+4. `libdux-qt-runtime.so.0` through the system loader.
 
 ## Version checks
 
 ```python
-lib.dqb_version.restype = ctypes.c_char_p
-lib.dqb_git_revision.restype = ctypes.c_char_p
-print(lib.dqb_version().decode(), lib.dqb_git_revision().decode())
+lib.dqr_version.restype = ctypes.c_char_p
+lib.dqr_git_revision.restype = ctypes.c_char_p
+print(lib.dqr_version().decode(), lib.dqr_git_revision().decode())
 ```
 
 Every wrapper also answers `--version`, which prints both.
 
 ## Other platforms
 
-The library is `dux-qt-base.dll` on Windows and `libdux-qt-base.0.dylib` on macOS. Load it by that name there. See [Windows and macOS](./platforms.mdx).
+The library is `dux-qt-runtime.dll` on Windows and `libdux-qt-runtime.0.dylib` on macOS. Load it by that name there. See [Windows and macOS](./platforms.mdx).
