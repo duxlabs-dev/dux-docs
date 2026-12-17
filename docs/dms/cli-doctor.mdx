@@ -410,6 +410,14 @@ In a niri session, doctor checks that apps can register global shortcuts through
 
 It reports OK with `Provided by DMS`, and Info when gnome-control-center or another process provides the prompts instead of DMS.
 
+In a Hyprland session, doctor checks that apps can register global shortcuts through xdg-desktop-portal-hyprland and that the keys chosen for them can be saved. It warns when:
+
+- `xdg-desktop-portal-hyprland not found`: Install xdg-desktop-portal-hyprland.
+- `Hyprland config is not hyprland.lua`: The chosen keys can only be saved in a Lua config.
+- `DMS binds not included in hyprland.lua`: The chosen keys are saved in the DMS binds and do nothing until `hyprland.lua` includes them.
+
+It reports OK with `Provided by xdg-desktop-portal-hyprland`.
+
 ---
 
 ## Environment Variables
