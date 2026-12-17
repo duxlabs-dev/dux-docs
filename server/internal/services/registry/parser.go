@@ -92,15 +92,46 @@ func pluginsByID(plugins []models.Plugin) map[string]models.Plugin {
 	return byID
 }
 
+// Each Dux app other than the shell has its own registry folder, which DMS releases that only
+// read plugins/ never see. requires is the entry field holding the app version a plugin needs.
+type appFolder struct{ path, id, name, requires string }
+
+var appFolders = []appFolder{
+	{path: "edit/plugins", id: "dux-edit", name: "Dux Edit", requires: "requires_dux_edit"},
+}
+
+func isAppID(capability string) bool {
+	return slices.ContainsFunc(appFolders, func(app appFolder) bool { return app.id == capability })
+}
+
 func (p *Parser) fetchRegistryPlugins(ctx context.Context) ([]models.RegistryPlugin, error) {
+	plugins, err := p.fetchRegistryDir(ctx, "plugins", nil)
+	if err != nil {
+		return nil, err
+	}
+
+	for i := range appFolders {
+		appPlugins, err := p.fetchRegistryDir(ctx, appFolders[i].path, &appFolders[i])
+		if errors.Is(err, github.ErrNotFound) {
+			continue
+		}
+		if err != nil {
+			return nil, err
+		}
+		plugins = append(plugins, appPlugins...)
+	}
+	return plugins, nil
+}
+
+func (p *Parser) fetchRegistryDir(ctx context.Context, dir string, app *appFolder) ([]models.RegistryPlugin, error) {
 	client, err := p.getClient("github.com")
 	if err != nil {
 		return nil, err
 	}
 
-	contents, err := client.GetRepoContents(ctx, "duxlabs-dev", "dux-plugin-registry", "plugins")
+	contents, err := client.GetRepoContents(ctx, "duxlabs-dev", "dux-plugin-registry", dir)
 	if err != nil {
-		return nil, fmt.Errorf("failed to get plugins directory: %w", err)
+		return nil, fmt.Errorf("failed to get %s directory: %w", dir, err)
 	}
 
 	var plugins []models.RegistryPlugin
@@ -126,6 +157,16 @@ func (p *Parser) fetchRegistryPlugins(ctx context.Context) ([]models.RegistryPlu
 		if err := json.Unmarshal(fileData, &plugin); err != nil {
 			log.Warnf("Failed to parse %s: %v", content.Name, err)
 			continue
+		}
+
+		// The folder decides the app, not the entry's own capabilities.
+		plugin.Capabilities = slices.DeleteFunc(plugin.Capabilities, isAppID)
+		if app != nil {
+			var fields map[string]any
+			_ = json.Unmarshal(fileData, &fields)
+			requires, _ := fields[app.requires].(string)
+			plugin.Capabilities = append(plugin.Capabilities, app.id)
+			plugin.App = &models.PluginApp{ID: app.id, Name: app.name, Requires: requires}
 		}
 
 		plugins = append(plugins, plugin)
@@ -236,6 +277,7 @@ func buildPlugin(regPlugin models.RegistryPlugin, metadata models.PluginMetadata
 		Distro:       regPlugin.Distro,
 		Screenshot:   regPlugin.Screenshot,
 		RequiresDMS:  regPlugin.RequiresDMS,
+		App:          regPlugin.App,
 		Version:      metadata.Version,
 		Icon:         metadata.Icon,
 		Permissions:  metadata.Permissions,

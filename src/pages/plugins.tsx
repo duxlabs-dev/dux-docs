@@ -26,6 +26,7 @@ interface Plugin {
   icon?: string;
   permissions?: string[];
   requires_dms?: string;
+  app?: { id: string; name: string; requires?: string };
   updated_at: string;
   upvotes: number;
   issueUrl?: string;
@@ -463,6 +464,11 @@ export default function Plugins() {
   }, [plugins]);
 
   const categories = React.useMemo(() => categoryOptions(plugins), [plugins]);
+  const typeOptions = React.useMemo(() => {
+    const apps = new Map<string, string>();
+    plugins.forEach(plugin => plugin.app && apps.set(plugin.app.id, plugin.app.name));
+    return [...pluginTypes, ...Array.from(apps, ([id, label]) => ({ id, label }))];
+  }, [plugins]);
 
   useEffect(() => {
     const next = writeUrlFilters(location.search, {
@@ -843,7 +849,7 @@ export default function Plugins() {
             {activeTab === 'plugins' && (
               <div className={styles.filterRow}>
                 <FilterChipGroup label="Category" options={categories} selected={selectedCategories} onChange={setSelectedCategories} />
-                <FilterChipGroup label="Type" options={pluginTypes} selected={selectedTypes} onChange={setSelectedTypes} />
+                <FilterChipGroup label="Type" options={typeOptions} selected={selectedTypes} onChange={setSelectedTypes} />
                 <FilterChipGroup label="Compositor" options={compositors} selected={selectedCompositors} onChange={setSelectedCompositors} />
               </div>
             )}
@@ -935,7 +941,7 @@ export default function Plugins() {
                       <div className={styles.pluginCapabilities}>
                         {plugin.capabilities.slice(0, 2).map(cap => (
                           <span key={cap} className={styles.capability}>
-                            {pluginTypeLabel(cap)}
+                            {cap === plugin.app?.id ? plugin.app.name : pluginTypeLabel(cap)}
                           </span>
                         ))}
                         {plugin.capabilities.length > 2 && (
@@ -964,6 +970,12 @@ export default function Plugins() {
                       {viewMode === 'grid' && plugin.requires_dms && (
                         <div className={styles.pluginRequires}>
                           <strong>Requires DMS:</strong> {plugin.requires_dms}+
+                        </div>
+                      )}
+
+                      {viewMode === 'grid' && plugin.app?.requires && (
+                        <div className={styles.pluginRequires}>
+                          <strong>Requires {plugin.app.name}:</strong> {plugin.app.requires}
                         </div>
                       )}
 
