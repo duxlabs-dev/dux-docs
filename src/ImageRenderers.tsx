@@ -647,19 +647,12 @@ export const runtimeRelease = (): ReturnType<ImageRenderer> => [
     ))}
     <img src={teddyDamageDataUrl} width={420} height={483} style={{position: 'absolute', right: 32, top: 74}} />
     <div style={{display: 'flex', flexDirection: 'column', alignItems: 'flex-start', justifyContent: 'center', paddingLeft: 64, width: 740, height: '100%', position: 'relative'}}>
-      <div style={{display: 'flex', flexDirection: 'column', gap: 10, fontSize: 82, fontWeight: 800, lineHeight: 1, letterSpacing: '-0.04em'}}>
+      <div style={{display: 'flex', flexDirection: 'column', gap: 12, fontSize: 112, fontWeight: 800, lineHeight: 1, letterSpacing: '-0.04em'}}>
         <span>Dux Desktop</span>
-        <span style={{color: '#b998f3', fontSize: 152}}>2.2</span>
+        <span style={{color: '#b998f3', fontSize: 220}}>2.2</span>
       </div>
-      <div style={{display: 'flex', marginTop: 26, marginRight: '-0.3em', fontSize: 28, fontWeight: 700, lineHeight: 1, letterSpacing: '0.3em', color: '#cac0d4'}}>
+      <div style={{display: 'flex', marginTop: 34, marginRight: '-0.3em', fontSize: 44, fontWeight: 700, lineHeight: 1, letterSpacing: '0.3em', color: '#cac0d4'}}>
         TEDDY BEAR
-      </div>
-      <div style={{display: 'flex', alignItems: 'center', gap: 16, marginTop: 40, fontFamily: 'FiraCode Nerd Font Mono', fontSize: 23, fontWeight: 700}}>
-        <span style={{display: 'flex', padding: '10px 20px', borderRadius: 999, border: '3px solid #4a4055', color: '#cac0d4', textDecoration: 'line-through'}}>quickshell</span>
-        <svg width={40} height={40} viewBox="0 0 24 24" style={{display: 'flex'}}>
-          <path d="M4 12h14m-5-5 5 5-5 5" fill="none" stroke="#cac0d4" strokeWidth={2.25} strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-        <span style={{display: 'flex', padding: '13px 23px', borderRadius: 999, backgroundColor: '#9f7cf7', color: '#14111a'}}>dux-qt-runtime</span>
       </div>
     </div>
   </div>,
