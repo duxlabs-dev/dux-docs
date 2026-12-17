@@ -1,5 +1,7 @@
 .hero {
   --lit: #6b46c1;
+  --frost: rgb(255 255 255 / 0.7);
+  --frost-rim: rgb(255 255 255 / 0.9);
 
   display: flex;
   flex-direction: row-reverse;
@@ -18,6 +20,25 @@
 
 :global([data-theme='dark']) .hero {
   --lit: #9f7cf7;
+  --frost: rgb(199 182 255 / 0.12);
+  --frost-rim: rgb(199 182 255 / 0.22);
+}
+
+.frost {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(to bottom, var(--frost), transparent 22%),
+    radial-gradient(ellipse 55% 50% at 0% 0%, var(--frost), transparent 70%),
+    radial-gradient(ellipse 45% 45% at 100% 100%, var(--frost), transparent 70%);
+  border-radius: inherit;
+  box-shadow: inset 0 0 2.5rem var(--frost-rim);
+}
+
+.flake {
+  position: absolute;
+  color: var(--lit);
 }
 
 .bear {
@@ -132,6 +153,16 @@
   max-width: 32rem;
   margin: 0 auto;
   color: var(--md-sys-color-on-surface-variant);
+}
+
+.holidays {
+  margin: 1.5rem auto 0;
+  color: var(--lit);
+  font-size: clamp(1.375rem, 3vw, 1.875rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  text-wrap: balance;
 }
 
 @media (max-width: 600px) {

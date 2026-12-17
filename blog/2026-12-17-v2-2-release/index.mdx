@@ -129,13 +129,6 @@ Edit [NetworkManager](https://networkmanager.dev) connections from Settings ([Co
 
 <Screenshot light="/img/blog/v2.2/network-light.png" dark="/img/blog/v2.2/network-dark.png" alt="The settings editor for a Wi-Fi connection, with name, autoconnect, priority, metered and Wi-Fi options" caption="Editing a Wi-Fi connection in Settings." />
 
-### niri, Hyprland, and mangowm
-
-- [Compositor animation styles](/docs/dms/compositors#compositor-animations) for [niri](https://github.com/niri-wm/niri), [Hyprland](https://hyprland.org), and [mangowm](https://github.com/DreamMaoMao/mangowc).
-- A window scratchpad on niri.
-- Settings for additional niri options, including overview and workspace behavior.
-- Hyprland: switching workspaces can move focus to their output.
-
 ### Settings
 
 - **Input method:** an [fcitx5](https://fcitx-im.org) configuration page ([DaniCatGames](https://github.com/DaniCatGames)).
@@ -151,6 +144,57 @@ Edit [NetworkManager](https://networkmanager.dev) connections from Settings ([Co
 - **Weather:** pick a custom location on an offline map.
 - **[Autostart](/docs/dms/autostart):** entries now start on every setup.
 - **[Clipboard](/docs/dms/cli-clipboard):** Drag items to the bar widget to store in your clipboard.
+
+## niri integrations
+
+New integrations for [niri](https://github.com/niri-wm/niri) are included in this release.
+
+![Scratchpad, an app asking for global shortcuts, and dock window previews on niri](/img/blog/v2.2/niri-collage.webp)
+
+- A window [scratchpad](/docs/dms/keybinds-ipc#scratchpad).
+- Settings for additional niri options, including overview and workspace behavior.
+- [Compositor animation styles](/docs/dms/compositors#compositor-animations).
+
+### The next niri release
+
+DMS 2.2 is also **ready** for the **next niri release** with several new features and integrations that will be available once available and user's get the niri update.
+
+DMS shows these only when the running niri accepts them.
+
+- Window rules: VRR fullscreen only, on activation, pinch sensitivity, hide instead of black out, and multiple outputs.
+- Input: touchpad pinch sensitivity, focus follows mouse between monitors only, and tablet mapping to the focused window.
+- Displays: max bits per channel and VR headset (DRM lease) per output.
+- Layout: transparent fullscreen backdrop.
+- Keyboard shortcuts: release and non-consuming binds, binds on a lone modifier, and newer actions like Set Fullscreen.
+- Notification popups left out of screen shares and recordings. On 26.04 they are blacked out instead.
+- Typing in the overview opens the launcher without DMS holding keyboard focus.
+- Dock window previews through `ext-image-copy-capture`.
+
+## Other compositors
+
+Hyprland, mangowm, and Umbriel get new settings and fixes, and dux-qt-runtime adds protocol support that any compositor can use.
+
+- [Compositor animation styles](/docs/dms/compositors#compositor-animations) for [Hyprland](https://hyprland.org) and [mangowm](https://github.com/DreamMaoMao/mangowc).
+- Map a touchscreen to one display on niri, Hyprland, and mangowm in **Settings -> Input -> Mouse & touchpad**.
+- **Settings -> System & integrations -> Managed files** lists the config files DMS writes for niri, Hyprland, and mangowm. Stop managing one and your own settings take over.
+- Dock window previews on compositors that support toplevel capture through [ext-image-copy-capture](https://wayland.app/protocols/ext-image-copy-capture-v1) and [ext-foreign-toplevel-list](https://wayland.app/protocols/ext-foreign-toplevel-list-v1).
+- Apps launched from DMS get an [xdg-activation](https://wayland.app/protocols/xdg-activation-v1) token, so the compositor can focus the new window.
+- Region screenshots on multi-monitor wlroots compositors read display positions from the output manager, so the selection no longer spans every monitor.
+- Umbriel gets a similar launcher and overview integration to niri ([Reilly Brogan](https://github.com/ReillyBrogan))
+
+### Hyprland
+
+- Dock window previews through `hyprland-toplevel-export`.
+- **Fill gaps** in the workspace switcher shows the empty workspaces between used ones. It's off by default.
+- The default <kbd>Super</kbd>+<kbd>U</kbd>/<kbd>I</kbd> binds now reach empty workspaces.
+- The unlock transition plays on Hyprland, and DMS layers and the screenshot selector skip Hyprland's layer animations.
+- Special workspaces are tracked per monitor, and Hyprland 0.57 workspace and IPC fixes land in dux-qt-runtime.
+- Context menus act on the first click, and the launcher's context menu takes keyboard input.
+
+### mangowm
+
+- Named scratchpad window rules are written and removed with their binds.
+- The layout config is written only after settings load, and the notepad slideout gets keyboard focus.
 
 ## The Dux apps
 
@@ -641,6 +685,28 @@ Thanks to everyone updating translations on [POEditor](https://poeditor.com/join
 
 Thanks also to the package maintainers, plugin and theme authors, and everyone testing builds and reporting bugs. If we missed you, let us know on Discord or GitHub.
 
+## What's coming next?
+
+### Chores
+
+We aim to have **faster release cycles**, ideally a 4-6 week cadence, with more visible milestone tracking. This one took a little bit longer because of the new Qt runtime.
+
+### Apps
+
+- **Dux Connect** A service similar to KDE connect, syncing multiple devices together, lyrics integration, remote control, remote locking, etc.
+  - Flutter iOS and Android apps, planned to be delivered via App Store, Play Store, and F-Droid
+  - Desktop app and daemon, leveraging the dux-qt-runtime cross platform capability now - for Linux, BSD, MacOS, and Windows.
+  - This one has been in the works for months, long before 2.0. It should be released shortly prior to dux 2.3
+- **Dux Music** A music player with lyrics, youtube, and several integrations.
+  - [Conava](https://github.com/Conava) is the lead dev for the music player.
+- **Image & PDF Viewer** No ETA but there is work towards creating these from a few contributors.
+
+### Desktop Environment?
+
+People ask all the time but to us it basically already is, the only thing lacking to call it a DE is packaging and more preconfigured distribution installer profiles.
+
+In either case we're going to explore that and see about packaging larger meta packages (e.g. `dux-desktop`) that give a fully pre-configured DE type of environment.
+
 ## Resources
 
 <Resources />
@@ -650,4 +716,5 @@ Thanks also to the package maintainers, plugin and theme authors, and everyone t
 <ReleaseThankYou>
   <h2 className={heroStyles.thankYouTitle}>Thank <span className={heroStyles.accent}>you.</span></h2>
   <p className={heroStyles.thankYouText}>Thanks for using Dux Desktop and helping us build it.</p>
+  <p className={heroStyles.holidays}>Happy Holidays from us to you.</p>
 </ReleaseThankYou>
