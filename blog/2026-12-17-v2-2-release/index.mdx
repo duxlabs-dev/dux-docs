@@ -1,0 +1,653 @@
+---
+title: "Dux Desktop 2.2 Teddy Bear"
+description: "Dux Desktop 2.2 Teddy Bear adds dux-qt-runtime, a redesigned control center, config profiles, screen annotation, Dux Edit, and Dux Icons."
+slug: v2-2-release
+authors: duxlabs
+tags: [release, announcement]
+image: /img/blog/v2.2/og.png
+---
+
+import {NiriThanks, Resources, Screenshot} from './PostParts';
+import ReleaseHero, {ReleaseThankYou, heroStyles} from './ReleaseHero';
+import {ProcessDiagram} from './Runtime';
+
+<ReleaseHero />
+
+This release features numerous new features, designs, and bug fixes across the shell and apps. Two new apps, Dux Edit and Dux Icons, get their first release.
+
+DMS and all of the graphical apps no longer use Quickshell, they run on **[dux-qt-runtime](/docs/qtruntime)**.
+
+{/* truncate */}
+
+## dux-qt-runtime
+
+<ProcessDiagram />
+
+### Key Features
+
+- [Custom renderer](/docs/qtruntime/rendering) that only redraws what changed in a scene and syncs animations to screen refresh rate
+- [QML caching](/docs/dms/advanced-configuration#startup-cache), which drastically improves startup and loading times
+- Window capture through [ext-image-copy-capture](https://wayland.app/protocols/ext-image-copy-capture-v1) (Dock window previews for the upcoming niri release)
+- Lots of bug fixes across Hyprland IPC, PipeWire, tray, Bluetooth, and the lock screen
+
+The API remains compatible with Quickshell, most other quickshell projects should be able to run off of [the same runtime](/docs/qtruntime/wrappers).
+
+### Benchmark Results
+
+Overall users should see up to **3x faster startup times** for the shell and apps, up to **40% less memory** (system and vram), smoother animations, and significantly less CPU and GPU usage especially on larger animated windows and surfaces.
+
+| Metric | 2.1 / Quickshell | 2.2 / dux-qt-runtime | Change |
+| --- | --: | --: | --: |
+| Start to first layer surface | 3,277 ms | 1,035 ms | −68% |
+| Memory at idle | 372 MiB | 224 MiB | −40% |
+| GPU memory at idle | 398 MiB | 259 MiB | −35% |
+| CPU at idle | 0.44% | 0.34% | −23% |
+| CPU while opening panels | 16.3% | 12.7% | −22% |
+| CPU during a notification burst | 17.55% | 14.25% | −19% |
+| CPU with the media panel open | 21.27% | 12.07% | −43% |
+| GPU with the media panel open | 8.4% | 2.24% | −73% |
+
+<details>
+<summary>Test setup</summary>
+
+Measured on a Ryzen AI 9 HX 370 laptop with Radeon 890M graphics under a niri 26.04 development build, with 2560x1600 and 2560x1440 displays. DMS 2.1.2 on Quickshell 0.3.2 versus a 2.2 development build on dux-qt-runtime, default layouts, including the dock in 2.2. Three runs of each, alternated in one session; the table shows the median.
+
+Startup measures launch to the first additional top, overlay, or bottom layer surface, checked every 100 ms. It does not measure when every widget is ready. Memory is the combined PSS of the backend and UI processes. GPU memory is their resident VRAM and GTT. Both are sampled at the end of the three-minute startup and idle period. Idle CPU is measured over two minutes. The panel test toggles the control center, launcher, and notification center for one minute. The notification test sends 15 notifications. The media test plays a track in mpv with the dash media tab open for one minute, in a separate session. CPU is a percentage of one core. GPU is summed engine busy time from AMD fdinfo.
+
+These results cover this setup and these workloads. They do not isolate the runtime from other changes in 2.2.
+
+</details>
+
+## Dux Modular Shell
+
+### Control center
+
+The control center has a new design by Zurvan and Stumbling. Tiles can span multiple pages, and the widget picker stays beside the grid while you edit.
+
+- Move between pages by swiping, scrolling, <kbd>Ctrl</kbd>+<kbd>PgUp</kbd>/<kbd>PgDn</kbd>, or the page dots.
+- New Airplane Mode and screenshot tiles.
+
+<Screenshot light="/img/blog/v2.2/cc-light.png" dark="/img/blog/v2.2/cc-dark.png" alt="The control center in edit mode, with the widget picker docked to its left and page dots under the grid" caption="Editing the control center." />
+
+### Config profiles
+
+Save settings as profiles and switch between them from the profile picker. Try out a new rice and go back anytime, or share it with others. ([Conava](https://github.com/Conava)). See [config profiles](/docs/dms/config-profiles).
+
+<Screenshot light="/img/blog/v2.2/profiles-light.png" dark="/img/blog/v2.2/profiles-dark.png" alt="The profile picker in the dash, showing the Home profile between Work and Presentation" caption="The profile picker in the dash." />
+
+### Island and bar
+
+- Connected popouts for the bar and island ([Conava](https://github.com/Conava)).
+- Bar widgets and maximized windows stay clear of the MacBook notch.
+- A keyboard layout indicator ([vaniax17](https://github.com/vaniax17)).
+- Live activities: plugins and scripts can show progress and status in the island with `dms ipc call islandActivity` ([artrixdotdev](https://github.com/artrixdotdev)). Nothing built in publishes one yet.
+
+See [the island](/docs/dms/island).
+
+<Screenshot light="/img/blog/v2.2/island-light.png" dark="/img/blog/v2.2/island-dark.png" alt="The island with a download and a timer published as live activities from a script, then the timer expanded with Pause, +1 min and Cancel buttons" caption="Live activities published from a script, collapsed and expanded." />
+
+### System monitor and dash
+
+The [system monitor](/docs/dms/system-monitor) gets more controls and a shared widget for the bar and dash ([Conava](https://github.com/Conava)).
+
+- One system monitor bar widget and one dash card replace the separate monitor widgets.
+- A redesigned desktop widget.
+- [Pause processes, set their priority](/docs/dms/system-monitor#pausing-and-priority), and expand merged rows.
+- The dash gets a docked edit mode and a paged wallpaper grid.
+
+<Screenshot light="/img/blog/v2.2/sysmon-light.png" dark="/img/blog/v2.2/sysmon-dark.png" alt="The dash overview with a system monitor card showing CPU, memory, network and disk graphs" caption="The system monitor card in the dash." />
+
+### Appearance settings
+
+Appearance setings has been redesigend and revamped with separate pages for Colors, [Icons](/docs/dms/icon-theming), [Cursor](/docs/dms/icon-theming#cursor-themes), and Fonts. You can install and remove cursor themes there too.
+
+<Screenshot light="/img/blog/v2.2/appearance-light.png" dark="/img/blog/v2.2/appearance-dark.png" alt="Appearance settings with home and lock screen previews above the style options and profiles" caption="Appearance settings." />
+
+### Screenshots and annotation
+
+[Live capture](/docs/dms/cli-screenshot) adds line, pixelate, zoom, and stamp tools. You can also [draw directly over the screen](/docs/dms/cli-screenshot#draw-on-capture). Thanks to [bzbetty](https://github.com/bzbetty) for the draw-on-screen capture contribution.
+
+<Screenshot light="/img/blog/v2.2/annotate-light.png" dark="/img/blog/v2.2/annotate-dark.png" alt="A week view in Dux Calendar annotated with numbered stamps, an arrow, a zoom lens on the date and a pixelated event" caption="Stamps, arrow, zoom and pixelate in live capture." />
+
+### Lock screen
+
+- The desktop fades into the lock screen, with a matching unlock transition.
+- More appearance options such as backdrop blur strength and dimming
+- Blurred wallpaper on inactive monitors ([Artem Timofeev](https://github.com/atimofeev)).
+
+### Launcher
+
+- Drag apps into folders.
+- A new icons view.
+- Thumbnails for media files, and an option to hide app descriptions.
+
+<Screenshot light="/img/blog/v2.2/launcher-light.png" dark="/img/blog/v2.2/launcher-dark.png" alt="The launcher icons view with Office, Graphics, Code and System folders before the apps" caption="Folders in the launcher icons view." />
+
+### Network
+
+Edit [NetworkManager](https://networkmanager.dev) connections from Settings ([Conava](https://github.com/Conava)). See [network](/docs/dms/network).
+
+<Screenshot light="/img/blog/v2.2/network-light.png" dark="/img/blog/v2.2/network-dark.png" alt="The settings editor for a Wi-Fi connection, with name, autoconnect, priority, metered and Wi-Fi options" caption="Editing a Wi-Fi connection in Settings." />
+
+### niri, Hyprland, and mangowm
+
+- [Compositor animation styles](/docs/dms/compositors#compositor-animations) for [niri](https://github.com/niri-wm/niri), [Hyprland](https://hyprland.org), and [mangowm](https://github.com/DreamMaoMao/mangowc).
+- A window scratchpad on niri.
+- Settings for additional niri options, including overview and workspace behavior.
+- Hyprland: switching workspaces can move focus to their output.
+
+### Settings
+
+- **Input method:** an [fcitx5](https://fcitx-im.org) configuration page ([DaniCatGames](https://github.com/DaniCatGames)).
+- **Firewall:** a new configuration page ([DaniCatGames](https://github.com/DaniCatGames)).
+- **Fonts:** font pickers preview each font ([lung595](https://github.com/lung595)).
+- **Screen corners:** optional rounded corners ([elzastrelitzia](https://github.com/elzastrelitzia)).
+
+### More in DMS
+
+- **Clock:** show your local time zone, a second one inline, or extra ones on hover.
+- **Wallpaper:** light and dark folders, and video wallpapers can pause on battery.
+- **Audio:** per-device channel balance.
+- **Weather:** pick a custom location on an offline map.
+- **[Autostart](/docs/dms/autostart):** entries now start on every setup.
+- **[Clipboard](/docs/dms/cli-clipboard):** Drag items to the bar widget to store in your clipboard.
+
+## The Dux apps
+
+This release adds Dux Edit and Dux Icons, with updates to Files, Calendar, Greeter, GOP, and Search.
+
+### Dux Edit
+
+Dux Edit is a text and document editor for notes, config files, scripts, and Markdown. It has tabs, syntax highlighting, Markdown preview, spellcheck, and crash recovery.
+
+<Screenshot light="/img/dedit-hero-light.png" dark="/img/dedit-hero-dark.png" alt="Dux Edit in light and dark themes, editing and previewing a Markdown document" caption="Editing and previewing Markdown in Dux Edit." />
+
+See [Dux Edit](/docs/dedit).
+
+### Dux Icons
+
+Dux Icons generates an icon theme from your Material colors. Choose an app icon style and tile shape, with matching folder and file type icons.
+
+<Screenshot light="/img/dicons-styles-light.png" dark="/img/dicons-styles.png" alt="The same six apps in all five Dux Icons app styles" caption="App styles in Dux Icons." />
+
+<Screenshot light="/img/dicons-shapes-light.png" dark="/img/dicons-shapes.png" alt="Dux Icons folder, settings and file type icons in the tile shapes" caption="Tile shapes in wallpaper colors." />
+
+See [Dux Icons](/docs/dicons).
+
+### Dux Files
+
+The main window is redesigned around tabs, a navigation row, and a status bar. See [Dux Files](/docs/dfiles).
+
+<Screenshot light="/img/blog/v2.2/files-light.png" dark="/img/blog/v2.2/files-dark.png" alt="Dux Files with three tabs open, the home folder in grid view with colored folders, and the details pane" caption="The redesigned Dux Files window." />
+
+- Mount controls for `fstab` entries ([Apokalyptus](https://github.com/Apokalyptus)).
+- Set an image as wallpaper from the context menu, and app icons in **Open with**.
+- Choose the folder for startup, new windows, and new tabs ([Conava](https://github.com/Conava)).
+
+### Dux Calendar
+
+Event notifications include the time until the event starts. In week view, all-day rows with more than three events have an overflow popover. See [Dux Calendar](/docs/dcal).
+
+### Dux Greeter
+
+Video wallpapers use a cached still frame on the login screen ([KadirJeager](https://github.com/KadirJeager)). See [Dux Greeter](/docs/dms-greeter).
+
+### Dux GOP
+
+- Correct GPU names and no double-counting of shared GPU memory within a process ([Conava](https://github.com/Conava)).
+- Process lists for merged rows ([Conava](https://github.com/Conava)).
+- An explanation when network usage is unavailable for a process ([Conava](https://github.com/Conava)).
+- Per-process NVIDIA GPU usage from `nvidia-smi pmon` ([KadirJeager](https://github.com/KadirJeager)).
+
+See [Dux GOP](/docs/dgop).
+
+### Dux Search
+
+Background indexing failures now mark the affected index for a rebuild.
+
+See [Dux Search](/docs/dsearch).
+
+## New distributions
+
+The [Dux installer](/docs/duxinstall) now supports [Linux Mint](/docs/duxinstall#ubuntu) and [AerynOS](/docs/duxinstall#aerynos). Mint uses the Dux Ubuntu PPA. AerynOS uses its own packages through `moss`.
+
+## Fixes and polish
+
+Fixes across DMS and the suite:
+
+<details>
+<summary>Show fixes</summary>
+
+- A closed overlay dialog no longer holds the focus (contributed by **[Conava](https://github.com/Conava)** [dux-qml-common #45](https://github.com/duxlabs-dev/dux-qml-common/pull/45)).
+- Add hover feedback to process list column headers ([PR #4210](https://github.com/duxlabs-dev/dux-shell/pull/4210)).
+- Align PathBar suggestions width and fix exit easing curve ([dux-qml-common #69](https://github.com/duxlabs-dev/dux-qml-common/pull/69)).
+- Allow vertical FocusedApp hover highlight ([PR #4530](https://github.com/duxlabs-dev/dux-shell/pull/4530)).
+- Allow wheel scrolling over tiles in edit mode ([PR #4503](https://github.com/duxlabs-dev/dux-shell/pull/4503)).
+- Animate pills when workspaces are created or deleted (contributed by **[Conava](https://github.com/Conava)** [PR #4608](https://github.com/duxlabs-dev/dux-shell/pull/4608)).
+- Avoid clipping edit border during directional resize ([PR #4594](https://github.com/duxlabs-dev/dux-shell/pull/4594)).
+- Avoid open notepad slideout horizontally ([PR #4581](https://github.com/duxlabs-dev/dux-shell/pull/4581)).
+- Avoid placeholder flicker and spinner reload in island ([PR #4610](https://github.com/duxlabs-dev/dux-shell/pull/4610)).
+- Avoid placeholder flicker on ring or source reload ([dux-qml-common #77](https://github.com/duxlabs-dev/dux-qml-common/pull/77)).
+- Bar lyrics: sweep the word highlight right to left for RTL text (contributed by **[UsiFX](https://github.com/UsiFX)** [PR #4272](https://github.com/duxlabs-dev/dux-shell/pull/4272)).
+- Block background hover while search or path editor is active ([dux-files #140](https://github.com/duxlabs-dev/dux-files/pull/140)).
+- Bound the osd and toast surfaces to their content (contributed by **[tkroll-ionos](https://github.com/tkroll-ionos)** [PR #4329](https://github.com/duxlabs-dev/dux-shell/pull/4329)).
+- Build only the active layout picker preview, fix hover popouts hint (`e8d0329`).
+- Bump dux-gop (contributed by **[Conava](https://github.com/Conava)** [PR #4146](https://github.com/duxlabs-dev/dux-shell/pull/4146)).
+- Cap corner radius on 1.5-row tiles ([PR #4504](https://github.com/duxlabs-dev/dux-shell/pull/4504)).
+- Center grid & icon apps (`a265f0a`).
+- Clarify why network values are empty (contributed by **[Conava](https://github.com/Conava)** [PR #4615](https://github.com/duxlabs-dev/dux-shell/pull/4615)).
+- Clear qmllint warnings from url-loaded surfaces (`8247129`).
+- Clip content and edge fade to rounded popup corners ([dux-qml-common #71](https://github.com/duxlabs-dev/dux-qml-common/pull/71)).
+- Close hover popouts when the pointer moves onto the island (contributed by **[Conava](https://github.com/Conava)** [PR #4346](https://github.com/duxlabs-dev/dux-shell/pull/4346)).
+- Close menu before emitting valueChanged ([dux-qml-common #73](https://github.com/duxlabs-dev/dux-qml-common/pull/73)).
+- Close window immediately before quitting ([dux-files #133](https://github.com/duxlabs-dev/dux-files/pull/133)).
+- Control center: reset state after clicking away (contributed by **[cmleon51](https://github.com/cmleon51)** [PR #4205](https://github.com/duxlabs-dev/dux-shell/pull/4205)).
+- Copy only the image by default (`39aa72a`).
+- Count down break warning OSD remaining seconds ([PR #4450](https://github.com/duxlabs-dev/dux-shell/pull/4450)).
+- Decouple reduce motion from shell duration ([PR #4483](https://github.com/duxlabs-dev/dux-shell/pull/4483)).
+- Default BYMONTH from DTSTART for yearly BYMONTHDAY rules ([dux-calendar #179](https://github.com/duxlabs-dev/dux-calendar/pull/179)).
+- Defer detail reveal until band transition settles ([PR #4407](https://github.com/duxlabs-dev/dux-shell/pull/4407)).
+- Disable footer and border settings for the island (contributed by **[Conava](https://github.com/Conava)** [PR #4125](https://github.com/duxlabs-dev/dux-shell/pull/4125)).
+- Don't open on hover over a popout opened with a click (contributed by **[Conava](https://github.com/Conava)** [PR #4358](https://github.com/duxlabs-dev/dux-shell/pull/4358)).
+- Drain the delegate pool when switching between history and saved (contributed by **[Mario-Mohar](https://github.com/Mario-Mohar)** [PR #4268](https://github.com/duxlabs-dev/dux-shell/pull/4268)).
+- Drop accessible expanded properties missing in qt 6.11 regression (`4a51cd6`).
+- Drop zero-size tray state transition causing overlap ([PR #4448](https://github.com/duxlabs-dev/dux-shell/pull/4448)).
+- Eliminate desktop widget flicker when entering and exiting edit mode ([PR #4580](https://github.com/duxlabs-dev/dux-shell/pull/4580)).
+- Eliminate inset icon glitch on sudden value jumps ([dux-qml-common #46](https://github.com/duxlabs-dev/dux-qml-common/pull/46)).
+- Enable tabular figures on break countdown ([PR #4437](https://github.com/duxlabs-dev/dux-shell/pull/4437)).
+- Explain what the acceleration profiles do (contributed by **[Mario-Mohar](https://github.com/Mario-Mohar)** [PR #4127](https://github.com/duxlabs-dev/dux-shell/pull/4127)).
+- Fit seven-digit PIDs in the PID column (contributed by **[Conava](https://github.com/Conava)** [PR #4353](https://github.com/duxlabs-dev/dux-shell/pull/4353)).
+- Fit the column header hover to its label (contributed by **[Conava](https://github.com/Conava)** [PR #4616](https://github.com/duxlabs-dev/dux-shell/pull/4616)).
+- Fix "Permission denied" error when invoking dankHooks (contributed by **[chrchr](https://github.com/chrchr)** [dux-plugins #91](https://github.com/duxlabs-dev/dux-plugins/pull/91)).
+- Fix antipatterns (`fb70f72`).
+- Fix apple animated art not being loaded ever since 2.0 (`2a2d795`).
+- Fix band artifact for built-in icons (`4fbc926`).
+- Fix blurry floated labels ([dux-qml-common #74](https://github.com/duxlabs-dev/dux-qml-common/pull/74)).
+- Fix broken vendorHash for dux-shell (contributed by **[faukah](https://github.com/faukah)** [PR #4351](https://github.com/duxlabs-dev/dux-shell/pull/4351)).
+- Fix context menu actions needing two clicks on hyprland (contributed by **[Conava](https://github.com/Conava)** [PR #4429](https://github.com/duxlabs-dev/dux-shell/pull/4429)).
+- Fix ctrl+scroll zoom (contributed by **[Conava](https://github.com/Conava)** [dux-qml-common #39](https://github.com/duxlabs-dev/dux-qml-common/pull/39)).
+- Fix dropping files into native and flatpak browsers ([dux-files #96](https://github.com/duxlabs-dev/dux-files/pull/96)).
+- Fix false iwd connection failures when switching Wi-Fi (contributed by **[lu123bing](https://github.com/lu123bing)** [PR #4520](https://github.com/duxlabs-dev/dux-shell/pull/4520)).
+- Fix floating dot drag on hyprland w/touch (`6933f98`).
+- Fix hover popouts closing in the gap to the bar (contributed by **[Conava](https://github.com/Conava)** [PR #4258](https://github.com/duxlabs-dev/dux-shell/pull/4258)).
+- Fix index conflict (`6f5c999`).
+- Fix keybinds not working, and a few small issues (contributed by **[DaniCatGames](https://github.com/DaniCatGames)** [PR #4573](https://github.com/duxlabs-dev/dux-shell/pull/4573)).
+- Fix keyboard focus after closing the file picker (contributed by **[Conava](https://github.com/Conava)** [PR #4148](https://github.com/duxlabs-dev/dux-shell/pull/4148)).
+- Fix keyboard selection around the Super+Y search (contributed by **[Conava](https://github.com/Conava)** [PR #4440](https://github.com/duxlabs-dev/dux-shell/pull/4440)).
+- Fix lint (`8d1ab3e`).
+- Fix notifications overflow (contributed by **[debarchito](https://github.com/debarchito)** [dux-plugins #103](https://github.com/duxlabs-dev/dux-plugins/pull/103)).
+- Fix page disappearing when system tray icon isnt enabled, and add restart button (contributed by **[DaniCatGames](https://github.com/DaniCatGames)** [PR #4507](https://github.com/duxlabs-dev/dux-shell/pull/4507)).
+- Fix pill alignment and bar flicker in a bar (contributed by **[Conava](https://github.com/Conava)** [PR #4199](https://github.com/duxlabs-dev/dux-shell/pull/4199)).
+- Fix preview never rendering (pass chroma input as args) (contributed by **[samridh3215](https://github.com/samridh3215)** [dux-plugins #106](https://github.com/duxlabs-dev/dux-plugins/pull/106)).
+- Fix priority on merged rows and add finer presets (contributed by **[Conava](https://github.com/Conava)** [PR #4361](https://github.com/duxlabs-dev/dux-shell/pull/4361)).
+- Fix process names of dux apps (contributed by **[Conava](https://github.com/Conava)** [PR #4263](https://github.com/duxlabs-dev/dux-shell/pull/4263)).
+- Fix resizing the dash in edit mode (contributed by **[Conava](https://github.com/Conava)** [PR #4363](https://github.com/duxlabs-dev/dux-shell/pull/4363)).
+- Fix right click in submenu (contributed by **[LuckShiba](https://github.com/LuckShiba)** [PR #4231](https://github.com/duxlabs-dev/dux-shell/pull/4231)).
+- Fix star-history (`683ece0`).
+- Fix tab indexes (`e863d48`).
+- Fix the context menu offset on vertical bars (contributed by **[lu123bing](https://github.com/lu123bing)** [PR #4521](https://github.com/duxlabs-dev/dux-shell/pull/4521)).
+- Fix the disk stats layout and the disk order (contributed by **[Conava](https://github.com/Conava)** [PR #4128](https://github.com/duxlabs-dev/dux-shell/pull/4128)).
+- Fix the japanese tailscale online count (contributed by **[T4ko0522](https://github.com/T4ko0522)** [PR #4498](https://github.com/duxlabs-dev/dux-shell/pull/4498)).
+- Fix the system monitor popout not opening on qt 6.11 (contributed by **[Conava](https://github.com/Conava)** [PR #4444](https://github.com/duxlabs-dev/dux-shell/pull/4444)).
+- Fix unreadable dropdown/menu text on themed popups (contributed by **[tyleung](https://github.com/tyleung)** [PR #4525](https://github.com/duxlabs-dev/dux-shell/pull/4525)).
+- Fix VPN retry while a browser login is still waiting (contributed by **[Conava](https://github.com/Conava)** [PR #4464](https://github.com/duxlabs-dev/dux-shell/pull/4464)).
+- Fix window title with multiple screens in niri (contributed by **[salah-walid](https://github.com/salah-walid)** [PR #4526](https://github.com/duxlabs-dev/dux-shell/pull/4526)).
+- Fix wrong process icons (contributed by **[Conava](https://github.com/Conava)** [PR #4140](https://github.com/duxlabs-dev/dux-shell/pull/4140)).
+- Fixed width cells for the dash clock (`d95a41d`).
+- Fixed width cells for vertical variants (`5c7db60`).
+- Follow symlinked applications directories ([dux-files #124](https://github.com/duxlabs-dev/dux-files/pull/124)).
+- Guard column delegate bindings during teardown ([dux-qml-common #70](https://github.com/duxlabs-dev/dux-qml-common/pull/70)).
+- Handle Ethernet device selection and empty IP lists (contributed by **[franzgraf](https://github.com/franzgraf)** [PR #4574](https://github.com/duxlabs-dev/dux-shell/pull/4574)).
+- Hide blank default action buttons (contributed by **[faryvojnik](https://github.com/faryvojnik)** [PR #4426](https://github.com/duxlabs-dev/dux-shell/pull/4426)).
+- Hide close behavior under the service (contributed by **[Conava](https://github.com/Conava)** [dux-files #66](https://github.com/duxlabs-dev/dux-files/pull/66)).
+- Hide divider in SettingsInstanceActions when fixed ([PR #4547](https://github.com/duxlabs-dev/dux-shell/pull/4547)).
+- Hide passtrough gpus and fix small visual bugs (contributed by **[Conava](https://github.com/Conava)** [PR #4124](https://github.com/duxlabs-dev/dux-shell/pull/4124)).
+- Hide wluma screen capture from the privacy indicator (contributed by **[lung595](https://github.com/lung595)** [PR #4556](https://github.com/duxlabs-dev/dux-shell/pull/4556)).
+- Hold detail band height across section switches ([PR #4316](https://github.com/duxlabs-dev/dux-shell/pull/4316)).
+- Ignore intra-word underscores in markdown formatter ([PR #4436](https://github.com/duxlabs-dev/dux-shell/pull/4436)).
+- Improve contrast of DGridEditChrome corner buttons ([PR #4577](https://github.com/duxlabs-dev/dux-shell/pull/4577)).
+- Insert a space after commas from any provider (contributed by **[Ninadovski](https://github.com/Ninadovski)** [dux-go #5](https://github.com/duxlabs-dev/dux-go/pull/5)).
+- Inset desktop context menu input region from edges ([PR #4374](https://github.com/duxlabs-dev/dux-shell/pull/4374)).
+- Keep album artwork loaded while host window is visible ([PR #4597](https://github.com/duxlabs-dev/dux-shell/pull/4597)).
+- Keep auto-hiding widgets visible during inline bar editing ([PR #4462](https://github.com/duxlabs-dev/dux-shell/pull/4462)).
+- Keep back and forward buttons in compact windows (contributed by **[KIDult2226](https://github.com/KIDult2226)** [dux-files #144](https://github.com/duxlabs-dev/dux-files/pull/144)).
+- Keep CC icons visible at high widget padding ([PR #4322](https://github.com/duxlabs-dev/dux-shell/pull/4322)).
+- Keep control key names unshifted ([dux-qml-common #85](https://github.com/duxlabs-dev/dux-qml-common/pull/85)).
+- Keep detail band open when switching from plugin ([PR #4317](https://github.com/duxlabs-dev/dux-shell/pull/4317)).
+- Keep detail button visible when percentage is enabled ([PR #4566](https://github.com/duxlabs-dev/dux-shell/pull/4566)).
+- Keep dragged quick tile visible when lifted ([PR #4319](https://github.com/duxlabs-dev/dux-shell/pull/4319)).
+- Keep every trusted openconnect pin for multi-node gateways (contributed by **[martinvalentine](https://github.com/martinvalentine)** [PR #4201](https://github.com/duxlabs-dev/dux-shell/pull/4201)).
+- Keep grid edit chrome buttons above panel and popup borders ([PR #4593](https://github.com/duxlabs-dev/dux-shell/pull/4593)).
+- Keep grid inline rename within tile bounds and cancel on outside click ([dux-qml-common #72](https://github.com/duxlabs-dev/dux-qml-common/pull/72)).
+- Keep media volume keys active ([PR #4167](https://github.com/duxlabs-dev/dux-shell/pull/4167)).
+- Keep password field focus when clicking action buttons ([PR #4611](https://github.com/duxlabs-dev/dux-shell/pull/4611)).
+- Keep path bar and suggestions aligned in narrow windows ([dux-files #138](https://github.com/duxlabs-dev/dux-files/pull/138)).
+- Keep search bar keys in the search bar (contributed by **[Conava](https://github.com/Conava)** [PR #4172](https://github.com/duxlabs-dev/dux-shell/pull/4172)).
+- Keep search collapse and expand threshold consistent ([dux-files #139](https://github.com/duxlabs-dev/dux-files/pull/139)).
+- Keep search field and suggestions aligned in narrow windows ([dux-files #135](https://github.com/duxlabs-dev/dux-files/pull/135)).
+- Keep selected widget above others in edit mode ([PR #4579](https://github.com/duxlabs-dev/dux-shell/pull/4579)).
+- Keep selection when file results arrive (contributed by **[lu123bing](https://github.com/lu123bing)** [PR #4519](https://github.com/duxlabs-dev/dux-shell/pull/4519)).
+- Keep surface and slide animation in sync when hiding ([PR #4596](https://github.com/duxlabs-dev/dux-shell/pull/4596)).
+- Keep the action row beside the thumbnail (contributed by **[faryvojnik](https://github.com/faryvojnik)** [PR #4428](https://github.com/duxlabs-dev/dux-shell/pull/4428)).
+- Keep the bar fill round at low values (contributed by **[Conava](https://github.com/Conava)** [PR #4614](https://github.com/duxlabs-dev/dux-shell/pull/4614)).
+- Keep the bar pill width stable across track changes (`964c364`).
+- Keep the inactive display color opaque (`9d2ff6c`).
+- Keep the system monitor card filled while the dash closes (contributed by **[Conava](https://github.com/Conava)** [PR #4461](https://github.com/duxlabs-dev/dux-shell/pull/4461)).
+- Keep the wifi qr colorize effect out of its source image fixes #4496 (`3bd9b6d`).
+- Keep tile highlight and clamp config menu ([PR #4315](https://github.com/duxlabs-dev/dux-shell/pull/4315)).
+- Keep widget grid content loaded while visible during collapse ([PR #4598](https://github.com/duxlabs-dev/dux-shell/pull/4598)).
+- Leave out light and dark wallpapers when per-mode is off (contributed by **[Conava](https://github.com/Conava)** [PR #4627](https://github.com/duxlabs-dev/dux-shell/pull/4627)).
+- Let super+u/i reach empty workspaces on hyprland (contributed by **[Conava](https://github.com/Conava)** [PR #4443](https://github.com/duxlabs-dev/dux-shell/pull/4443)).
+- List the folders again when a new view opens (contributed by **[Conava](https://github.com/Conava)** [PR #4357](https://github.com/duxlabs-dev/dux-shell/pull/4357)).
+- Log in to plugin VPNs before activating them (contributed by **[Conava](https://github.com/Conava)** [PR #4281](https://github.com/duxlabs-dev/dux-shell/pull/4281)).
+- Lower display color temperature minimum to 1000K ([PR #4543](https://github.com/duxlabs-dev/dux-shell/pull/4543)).
+- Make adaptive lyrics width opt-in and fix resize jitter (`7f85324`).
+- Make each provider rectangle the same height (contributed by **[cmleon51](https://github.com/cmleon51)** [dux-calendar #150](https://github.com/duxlabs-dev/dux-calendar/pull/150)).
+- Make the lock surface opaque and cap the entrance picture's lifetime (`9b71846`).
+- Map vivaldi-bin to its app icon (contributed by **[laipuran](https://github.com/laipuran)** [PR #4531](https://github.com/duxlabs-dev/dux-shell/pull/4531)).
+- Match current screen, keep pins on click, and isolate slider overrides (contributed by **[segfawlt](https://github.com/segfawlt)** [PR #4546](https://github.com/duxlabs-dev/dux-shell/pull/4546)).
+- Match the blur corners of joined pills (contributed by **[Conava](https://github.com/Conava)** [PR #4446](https://github.com/duxlabs-dev/dux-shell/pull/4446)).
+- Match the scroll fade to the window color (contributed by **[Conava](https://github.com/Conava)** [dux-files #65](https://github.com/duxlabs-dev/dux-files/pull/65)).
+- Mini design tweaks (contributed by **[apollo79](https://github.com/apollo79)** [PR #4230](https://github.com/duxlabs-dev/dux-shell/pull/4230)).
+- Monthgrid alignment (contributed by **[apollo79](https://github.com/apollo79)** [dux-qml-common #52](https://github.com/duxlabs-dev/dux-qml-common/pull/52)).
+- Morph tile size when dragging across quick tiles ([PR #4341](https://github.com/duxlabs-dev/dux-shell/pull/4341)).
+- Offer dux-qt-runtime variants with dms-git only (`b71893d`).
+- Only flatten the bar for a maximized window in view (contributed by **[calebegg](https://github.com/calebegg)** [PR #4212](https://github.com/duxlabs-dev/dux-shell/pull/4212)).
+- Only inherit process icons from apps (contributed by **[Conava](https://github.com/Conava)** [PR #4173](https://github.com/duxlabs-dev/dux-shell/pull/4173)).
+- Open tray menus on hover (contributed by **[Conava](https://github.com/Conava)** [PR #4360](https://github.com/duxlabs-dev/dux-shell/pull/4360)).
+- Parent daemon and launcher plugins to an Item host ([PR #4365](https://github.com/duxlabs-dev/dux-shell/pull/4365)).
+- Pass through horizontal scroll for running apps widget (contributed by **[kanghengliu](https://github.com/kanghengliu)** [PR #4170](https://github.com/duxlabs-dev/dux-shell/pull/4170)).
+- Persist refresh restore modes in state directory (contributed by **[atimofeev](https://github.com/atimofeev)** [PR #4149](https://github.com/duxlabs-dev/dux-shell/pull/4149)).
+- Pick a dux-qt-runtime variant that installs cleanly (`7270b40`).
+- Polish settings, toolbar, tabs, and dialogs ([PR #4634](https://github.com/duxlabs-dev/dux-shell/pull/4634)).
+- Popup bottom gap (contributed by **[arximboldi](https://github.com/arximboldi)** [PR #4600](https://github.com/duxlabs-dev/dux-shell/pull/4600)).
+- Preserve button focus anchor for options menu (`ce2069e`).
+- Preserve lyrics view while island collapses ([PR #4592](https://github.com/duxlabs-dev/dux-shell/pull/4592)).
+- Preserve plugin dashboard tabs when reordering ([PR #4449](https://github.com/duxlabs-dev/dux-shell/pull/4449)).
+- Preserve width bindings when switching slide edge ([PR #4633](https://github.com/duxlabs-dev/dux-shell/pull/4633)).
+- Prevent detail band height bounce on Wi-Fi tile ([PR #4413](https://github.com/duxlabs-dev/dux-shell/pull/4413)).
+- Prevent expanded idle face from flashing on collapse ([PR #4591](https://github.com/duxlabs-dev/dux-shell/pull/4591)).
+- Prevent media artwork reload flicker when toggling lyrics ([PR #4578](https://github.com/duxlabs-dev/dux-shell/pull/4578)).
+- Prevent spurious scroll shadow when dragging tiles ([PR #4502](https://github.com/duxlabs-dev/dux-shell/pull/4502)).
+- Prevent swallowing mouse Back/Forward buttons ([PR #4368](https://github.com/duxlabs-dev/dux-shell/pull/4368)).
+- Provider fixes + more ranking heuristics (contributed by **[PandorasFox](https://github.com/PandorasFox)** [dux-go #3](https://github.com/duxlabs-dev/dux-go/pull/3)).
+- Raise the qml js stack limit (contributed by **[cmleon51](https://github.com/cmleon51)** [PR #4194](https://github.com/duxlabs-dev/dux-shell/pull/4194)).
+- Re-layout on model rowsMoved and layoutChanged ([dux-qml-common #67](https://github.com/duxlabs-dev/dux-qml-common/pull/67)).
+- Re-track devices after NetworkManager restarts (contributed by **[yebei199](https://github.com/yebei199)** [PR #4112](https://github.com/duxlabs-dev/dux-shell/pull/4112)).
+- Refactor hover popup closing behaviour (contributed by **[Conava](https://github.com/Conava)** [PR #4359](https://github.com/duxlabs-dev/dux-shell/pull/4359)).
+- Refine duration picker ([PR #4583](https://github.com/duxlabs-dev/dux-shell/pull/4583)).
+- Refine inline editing placeholders and empty widget visibility ([PR #4477](https://github.com/duxlabs-dev/dux-shell/pull/4477)).
+- Register UI components in components/qmldir (contributed by **[LikhitCodes](https://github.com/LikhitCodes)** [dux-plugins #108](https://github.com/duxlabs-dev/dux-plugins/pull/108)).
+- Release directional reveal clip once open ([PR #4516](https://github.com/duxlabs-dev/dux-shell/pull/4516)).
+- Remove redundant Default labels in Shadows dropdowns ([PR #4548](https://github.com/duxlabs-dev/dux-shell/pull/4548)).
+- Remove trailing colons from wifi status rows ([PR #4533](https://github.com/duxlabs-dev/dux-shell/pull/4533)).
+- Replace media icon with thumbnail ([PR #4479](https://github.com/duxlabs-dev/dux-shell/pull/4479)).
+- Replace wheel MouseArea overlays with WheelHandler ([PR #4283](https://github.com/duxlabs-dev/dux-shell/pull/4283)).
+- Reset popout state before refreshing entries (contributed by **[Ravi-Kishor](https://github.com/Ravi-Kishor)** [PR #4468](https://github.com/duxlabs-dev/dux-shell/pull/4468)).
+- Reset retained layers when switching monitors ([PR #4565](https://github.com/duxlabs-dev/dux-shell/pull/4565)).
+- Respect --new-window and avoid activating existing windows ([dux-files #118](https://github.com/duxlabs-dev/dux-files/pull/118)).
+- Respect admin locks and save display settings consistently ([PR #4486](https://github.com/duxlabs-dev/dux-shell/pull/4486)).
+- Round the list's clipped ends (contributed by **[Conava](https://github.com/Conava)** [PR #4419](https://github.com/duxlabs-dev/dux-shell/pull/4419)).
+- Round the UV index before the WHO categories (contributed by **[joshii-h](https://github.com/joshii-h)** [PR #4189](https://github.com/duxlabs-dev/dux-shell/pull/4189)).
+- Send msg actions as separate words (contributed by **[skmono](https://github.com/skmono)** [PR #4135](https://github.com/duxlabs-dev/dux-shell/pull/4135)).
+- Serve cli copies from the server (`e46ccbc`).
+- Sharper text and cleaner bars in the system monitor (contributed by **[Conava](https://github.com/Conava)** [PR #4460](https://github.com/duxlabs-dev/dux-shell/pull/4460)).
+- Shell quoting, private dirs instead of /tmp, and id validation (contributed by **[DayanCabrera2003](https://github.com/DayanCabrera2003)** [PR #4569](https://github.com/duxlabs-dev/dux-shell/pull/4569)).
+- Show "iCalendar subscription" instead of "iCal subscription" in Add Account list (contributed by **[IG-ABHINAV](https://github.com/IG-ABHINAV)** [dux-calendar #162](https://github.com/duxlabs-dev/dux-calendar/pull/162)).
+- Show all OSDs in island, and improve existing OSDs (contributed by **[DaniCatGames](https://github.com/DaniCatGames)** [PR #4511](https://github.com/duxlabs-dev/dux-shell/pull/4511)).
+- Show all-day overflow popover beyond three events ([dux-calendar #177](https://github.com/duxlabs-dev/dux-calendar/pull/177)).
+- Show edit buttons only on the hovered card (contributed by **[Conava](https://github.com/Conava)** [PR #4605](https://github.com/duxlabs-dev/dux-shell/pull/4605)).
+- Show metadata and open settings on disabled plugin tiles ([PR #4499](https://github.com/duxlabs-dev/dux-shell/pull/4499)).
+- Show open/closed hand cursor on reorder handle ([dux-qml-common #84](https://github.com/duxlabs-dev/dux-qml-common/pull/84)).
+- Show printers as a regular system page (`ed10b73`).
+- Show reduce motion as enabled when motion duration is off ([PR #4430](https://github.com/duxlabs-dev/dux-shell/pull/4430)).
+- Show the osd on pinned screens only for their devices (contributed by **[yevhen-sychov](https://github.com/yevhen-sychov)** [PR #4415](https://github.com/duxlabs-dev/dux-shell/pull/4415)).
+- Show unavailable and keep popout dismissible (contributed by **[youyi-x](https://github.com/youyi-x)** [PR #4554](https://github.com/duxlabs-dev/dux-shell/pull/4554)).
+- Silence missing dms-colors warning and defer legacy fallback ([dux-calendar #172](https://github.com/duxlabs-dev/dux-calendar/pull/172)).
+- Size the page transition image to whole pixels (`5299f83`).
+- Skip an rpm-ostree update that is already staged (contributed by **[0nitsoga](https://github.com/0nitsoga)** [PR #4555](https://github.com/duxlabs-dev/dux-shell/pull/4555)).
+- Skip checks for overlays turned off in settings (`e9358e5`).
+- Skip position animations during initial layout ([dux-qml-common #83](https://github.com/duxlabs-dev/dux-qml-common/pull/83)).
+- Snap CcDetailBand height to whole pixels ([PR #4431](https://github.com/duxlabs-dev/dux-shell/pull/4431)).
+- Start pam after the lock entrance finishes (`acf7726`).
+- Step the dash carousel once per wheel notch (`64439dc`).
+- Stop active ripple when control becomes disabled ([dux-qml-common #68](https://github.com/duxlabs-dev/dux-qml-common/pull/68)).
+- Stop island satellites from reaching to the screen edge (contributed by **[Conava](https://github.com/Conava)** [PR #4347](https://github.com/duxlabs-dev/dux-shell/pull/4347)).
+- Stop reusing rows to fix ghosted entries (contributed by **[Conava](https://github.com/Conava)** [PR #4356](https://github.com/duxlabs-dev/dux-shell/pull/4356)).
+- Stop showing a random app for notifications without a sender (`2b73b38`).
+- Stop the process list jumping to the selected row (contributed by **[Conava](https://github.com/Conava)** [PR #4142](https://github.com/duxlabs-dev/dux-shell/pull/4142)).
+- Store relative IPC paths as plain paths (contributed by **[Conava](https://github.com/Conava)** [PR #4441](https://github.com/duxlabs-dev/dux-shell/pull/4441)).
+- Style compact ColorPickerTile as action tile ([PR #4544](https://github.com/duxlabs-dev/dux-shell/pull/4544)).
+- Support Flatpak VSCode & VSCodium extension paths ([PR #4297](https://github.com/duxlabs-dev/dux-shell/pull/4297)).
+- Switch hover popouts while the bar animates (contributed by **[Conava](https://github.com/Conava)** [PR #4604](https://github.com/duxlabs-dev/dux-shell/pull/4604)).
+- Sync pill hover highlight with expanded hit area ([PR #4529](https://github.com/duxlabs-dev/dux-shell/pull/4529)).
+- Sync standalone border and shadow with directional motion ([PR #4588](https://github.com/duxlabs-dev/dux-shell/pull/4588)).
+- Tile resizing & brightness readonly in edit mode w/misc updates (`3fd7f85`).
+- Tint dux-connect's installed icon in the theme hue (`cb88a37`).
+- Track each monitor's open special workspace without stale queries (`ce9b7f2`).
+- Unify display settings & support composite desktop ([PR #4389](https://github.com/duxlabs-dev/dux-shell/pull/4389)).
+- Unify initial focus scheduling and fix launcher search focus ([PR #4558](https://github.com/duxlabs-dev/dux-shell/pull/4558)).
+- Update the media popup title when the cover stays the same (contributed by **[Mario-Mohar](https://github.com/Mario-Mohar)** [PR #4305](https://github.com/duxlabs-dev/dux-shell/pull/4305)).
+- Use SettingsPage in AutoStartTab for consistent alignment ([PR #4549](https://github.com/duxlabs-dev/dux-shell/pull/4549)).
+- Use subtitle for runtime library path ([PR #4484](https://github.com/duxlabs-dev/dux-shell/pull/4484)).
+- Use the same memory icon as the bar (contributed by **[86zZh](https://github.com/86zZh)** [PR #4157](https://github.com/duxlabs-dev/dux-shell/pull/4157)).
+- Use the stored unit value so bar and dashboard agree (contributed by **[dopplerreflect](https://github.com/dopplerreflect)** [PR #4595](https://github.com/duxlabs-dev/dux-shell/pull/4595)).
+- Weather both in 'Time & weather' and 'Weather' (contributed by **[florian7924](https://github.com/florian7924)** [PR #4350](https://github.com/duxlabs-dev/dux-shell/pull/4350)).
+- Widen footer shortcut pills & raise footer height (`4f4027b`).
+- Write the cursor theme and size to the gtk settings files (contributed by **[Mario-Mohar](https://github.com/Mario-Mohar)** [PR #4399](https://github.com/duxlabs-dev/dux-shell/pull/4399)).
+- Write the named scratchpad window rule with its bind (`393ee2b`).
+
+</details>
+
+## Upgrade notes
+
+### Nix binary cache
+
+DMS, Dux Files, Dux Calendar, and Dux Greeter now have a binary cache, so Nix users don't have to build dux-qt-runtime from source. CI builds `x86_64-linux` and `aarch64-linux` against each flake's locked nixpkgs, `nixos-unstable`, and `nixos-26.05`, and publishes them to `nix-cache.duxlabs.dev`.
+
+```nix
+nix.settings = {
+  extra-substituters = [ "https://nix-cache.duxlabs.dev" ];
+  extra-trusted-public-keys = [ "dux-1:lrBykuzHKu9F6WsCbK83C9/uOrfqUY1kflRZtrUcMF0=" ];
+};
+```
+
+Keep `inputs.nixpkgs.follows` on the flake inputs so the cached builds match your system. See [binary cache](/docs/dms/nixos-flake#binary-cache).
+
+## Notes for package maintainers
+
+DMS, Dux Files, Dux Edit, Dux Calendar, and Dux Greeter no longer depend on a Quickshell package. Each one loads [dux-qt-runtime](https://github.com/duxlabs-dev/dux-qt-runtime), which you can ship in one of two ways. See [installing dux-qt-runtime](/docs/qtruntime/installation).
+
+**Shared library (recommended).** Package dux-qt-runtime on its own and build the apps with the default `QTRUNTIME=0`. They `dlopen` `libdux-qt-runtime.so.0` at runtime, so all of them share one copy. The app binaries don't link Qt, so a Qt update only needs a dux-qt-runtime rebuild. Recipes for Fedora, openSUSE, Debian, Ubuntu, and Void are in [dux-repo](https://github.com/duxlabs-dev/dux-repo). On Arch, `dux-qt-runtime`, `-bin`, and `-git` are on the [AUR](https://aur.archlinux.org/packages/dux-qt-runtime).
+
+**Embedded.** Build with `QTRUNTIME=1`. The app builds the runtime from its `dux-qt-runtime` submodule and embeds it in the Go binary, then extracts it to the user's cache directory on first start. Every app carries its own copy, and every embedding package has to be rebuilt whenever the runtime does.
+
+An embedded copy always wins. Without one, the apps look next to their binary, then in the system library path.
+
+- The runtime uses Qt private ABIs. Rebuild it on every `qt6-base`, `qt6-declarative`, and `qt6-wayland` update, whichever way you ship it.
+- A separate dux-qt-runtime package should set `-DDISTRIBUTOR` so crash reports name it, and build the crash handler with [cpptrace](https://github.com/jeremy-rifkin/cpptrace) where your distribution has it (`-DCRASH_HANDLER=OFF` where it doesn't).
+- Embedded builds turn the crash handler on when cpptrace is installed at build time. `make QTRUNTIME_CRASH=OFF qtruntime` turns it off.
+- [BUILD.md](https://github.com/duxlabs-dev/dux-qt-runtime/blob/master/BUILD.md) has every CMake flag and the runtime and development package split.
+
+<details>
+<summary>Reference PKGBUILD for both modes</summary>
+
+```bash
+# Reference PKGBUILD for DMS 2.2.
+# _qtruntime=shared: dms loads libdux-qt-runtime.so.0 from the dux-qt-runtime package.
+# _qtruntime=embedded: the runtime is built from the submodule and embedded in the dms binary.
+_qtruntime=shared
+
+pkgname=dux-shell
+pkgver=2.2.0
+pkgrel=1
+pkgdesc='Desktop shell for Wayland compositors'
+arch=(x86_64 aarch64)
+url='https://github.com/duxlabs-dev/dux-shell'
+license=(MIT)
+depends=(accountsservice)
+makedepends=(git go make)
+source=("git+$url.git#tag=v$pkgver"
+        'git+https://github.com/duxlabs-dev/dux-qml-common.git'
+        'git+https://github.com/duxlabs-dev/dux-qt-runtime.git')
+sha256sums=('SKIP' 'SKIP' 'SKIP')
+
+if [[ $_qtruntime == shared ]]; then
+  depends+=(libdux-qt-runtime.so)
+else
+  # the embedded library links these at runtime, and makepkg can't see inside the Go binary
+  depends+=(cpptrace gcc-libs glib2 libdrm libglvnd libpipewire libxcb libxkbcommon mesa
+            pam polkit qt6-base qt6-declarative qt6-wayland wayland)
+  makedepends+=(cli11 cmake ninja pkgconf qt6-shadertools spirv-tools vulkan-headers wayland-protocols)
+fi
+
+prepare() {
+  cd dux-shell
+  git submodule init
+  git config submodule.dank-qml-common.url "$srcdir/dux-qml-common"
+  git config submodule.dux-qt-runtime.url "$srcdir/dux-qt-runtime"
+  git -c protocol.file.allow=always submodule update
+}
+
+build() {
+  cd dux-shell/core
+  export CGO_CPPFLAGS="$CPPFLAGS" CGO_CFLAGS="$CFLAGS" CGO_CXXFLAGS="$CXXFLAGS" CGO_LDFLAGS="$LDFLAGS"
+  export GOFLAGS='-buildmode=pie -trimpath -mod=readonly -modcacherw'
+  local tags='distro_binary withshell'
+
+  make sync-shell
+  if [[ $_qtruntime == embedded ]]; then
+    make qtruntime
+    tags+=' withqtruntime'
+  fi
+  go build -tags "$tags" -ldflags "-s -w -linkmode=external -X main.Version=$pkgver" -o dms ./cmd/dms
+}
+
+package() {
+  cd dux-shell
+  install -Dm0755 core/dms "$pkgdir/usr/bin/dms"
+  install -Dm0644 assets/systemd/dms.service "$pkgdir/usr/lib/systemd/user/dms.service"
+  install -Dm0644 -t "$pkgdir/usr/share/applications" \
+    assets/dms-open.desktop assets/dev.duxlabs.shell.desktop assets/dev.duxlabs.shell.notepad.desktop
+  install -Dm0644 assets/dev.duxlabs.shell.svg "$pkgdir/usr/share/icons/hicolor/scalable/apps/dev.duxlabs.shell.svg"
+  install -Dm0644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}
+```
+
+</details>
+
+## The people behind it
+
+Thanks to **[Conava](https://github.com/Conava)**, **[apollo79](https://github.com/apollo79)**, and **[georgestafilidis](https://github.com/georgestafilidis)** for their work on DMS, and to everyone contributing code, design, plugins, translations, packages, testing, and bug reports.
+
+Thanks also to everyone supporting Dux Labs through [GitHub Sponsors](https://github.com/sponsors/AvengeMedia) and [Ko-fi](https://ko-fi.com/duxlabs). See the [sponsors](/sponsors) and [contributors](/contributors) pages.
+
+## Plugins
+
+The registry now has 449 plugins, 46 more than at 2.1, plus 50 themes. Browse and upvote them on the [plugins page](/plugins).
+
+## Contributor Highlights
+
+**[Conava](https://github.com/Conava)** brought config profiles, connected popouts, NetworkManager editing, wallpaper folders, and the unified system monitor widget and card.
+
+**[DaniCatGames](https://github.com/DaniCatGames)** added the fcitx5 and firewall settings pages, the night mode transition, and OSDs in the island.
+
+**[Mario-Mohar](https://github.com/Mario-Mohar)** added a window rule apply button and daily app usage in the weekly chart, plus cursor, power, and media fixes.
+
+**[lung595](https://github.com/lung595)** added font previews and fixed up the clipboard, notification pill, and sidebar navigation.
+
+Also: the live activities API for the island ([artrixdotdev](https://github.com/artrixdotdev)), faster large dmenu lists ([colonelpanic8](https://github.com/colonelpanic8)), lyric improvements ([sophiel-meow](https://github.com/sophiel-meow), [kanokid](https://github.com/kanokid)), dmenu frequency sorting ([njfletcher215](https://github.com/njfletcher215)), and keep awake options ([pltanton](https://github.com/pltanton)).
+
+### All Contributors in 2.2
+
+<details>
+<summary>Show contributors</summary>
+
+| Contributor | Contribution |
+|---|---|
+| **[0nitsoga](https://github.com/0nitsoga)** | Skip an rpm-ostree update that is already staged ([PR #4555](https://github.com/duxlabs-dev/dux-shell/pull/4555)) |
+| **[86zZh](https://github.com/86zZh)** | Use the same memory icon as the bar ([PR #4157](https://github.com/duxlabs-dev/dux-shell/pull/4157)) |
+| **[Apokalyptus](https://github.com/Apokalyptus)** | Add fstab mount controls ([dux-files #64](https://github.com/duxlabs-dev/dux-files/pull/64)) |
+| **[apollo79](https://github.com/apollo79)** | Focused window widget improvements ([PR #3907](https://github.com/duxlabs-dev/dux-shell/pull/3907)) |
+| **[arqueon](https://github.com/arqueon)** | • Search window rules ([PR #4509](https://github.com/duxlabs-dev/dux-shell/pull/4509))<br/>• Let apps customize and expand file previews ([dux-qml-common #78](https://github.com/duxlabs-dev/dux-qml-common/pull/78)) |
+| **[artrixdotdev](https://github.com/artrixdotdev)** | Add extensible live activities to the dynamic island ([PR #3779](https://github.com/duxlabs-dev/dux-shell/pull/3779)) |
+| **[arximboldi](https://github.com/arximboldi)** | Popup bottom gap ([PR #4600](https://github.com/duxlabs-dev/dux-shell/pull/4600)) |
+| **[atimofeev](https://github.com/atimofeev)** | Show blurred wallpaper on inactive monitors ([PR #3742](https://github.com/duxlabs-dev/dux-shell/pull/3742)) |
+| **[bzbetty](https://github.com/bzbetty)** | Add draw-on-screen capture ([PR #3651](https://github.com/duxlabs-dev/dux-shell/pull/3651)) |
+| **[calebegg](https://github.com/calebegg)** | Only flatten the bar for a maximized window in view ([PR #4212](https://github.com/duxlabs-dev/dux-shell/pull/4212)) |
+| **[chenshifanjian](https://github.com/chenshifanjian)** | Copy file entries as plain path when textOnly ([PR #3656](https://github.com/duxlabs-dev/dux-shell/pull/3656)) |
+| **[chrchr](https://github.com/chrchr)** | Fix "Permission denied" error when invoking dankHooks ([dux-plugins #91](https://github.com/duxlabs-dev/dux-plugins/pull/91)) |
+| **[cmleon51](https://github.com/cmleon51)** | • Homebrew ([PR #3872](https://github.com/duxlabs-dev/dux-shell/pull/3872))<br/>• Password field ([dux-greeter #47](https://github.com/duxlabs-dev/dux-greeter/pull/47))<br/>• File view: when entering a folder in column view select it's first entry ([dux-qml-common #49](https://github.com/duxlabs-dev/dux-qml-common/pull/49)) |
+| **[colonelpanic8](https://github.com/colonelpanic8)** | • Order dms.service before tray.target ([PR #4109](https://github.com/duxlabs-dev/dux-shell/pull/4109))<br/>• Avoid quadratic model updates for large dmenu lists ([PR #4214](https://github.com/duxlabs-dev/dux-shell/pull/4214))<br/>• Reduce fuzzy matching work for large item lists ([PR #4215](https://github.com/duxlabs-dev/dux-shell/pull/4215))<br/>• Throttle dmenu searches while items stream in ([PR #4216](https://github.com/duxlabs-dev/dux-shell/pull/4216))<br/>• Index loops in fuzzyMatchV2 instead of iterating entries() ([dux-qml-common #48](https://github.com/duxlabs-dev/dux-qml-common/pull/48)) |
+| **[Conava](https://github.com/Conava)** | • Scroll the dash grid freely and add a paged grid layout ([PR #4130](https://github.com/duxlabs-dev/dux-shell/pull/4130))<br/>• Start pages at the top ([PR #4139](https://github.com/duxlabs-dev/dux-shell/pull/4139))<br/>• Process pause and priority ([PR #4137](https://github.com/duxlabs-dev/dux-shell/pull/4137))<br/>• Add more logos and show correct dux app names ([PR #4141](https://github.com/duxlabs-dev/dux-shell/pull/4141))<br/>• List wallpapers through the background process ([PR #4150](https://github.com/duxlabs-dev/dux-shell/pull/4150))<br/>• Add wallpaper folders ([PR #4155](https://github.com/duxlabs-dev/dux-shell/pull/4155))<br/>• Expand merged process rows ([PR #4219](https://github.com/duxlabs-dev/dux-shell/pull/4219))<br/>• Connected popouts for bar & island variants ([PR #4129](https://github.com/duxlabs-dev/dux-shell/pull/4129))<br/>• Add config profiles ([PR #3867](https://github.com/duxlabs-dev/dux-shell/pull/3867))<br/>• Edit NetworkManager connections from Settings ([PR #3727](https://github.com/duxlabs-dev/dux-shell/pull/3727))<br/>• Keep one history for every chart ([PR #4313](https://github.com/duxlabs-dev/dux-shell/pull/4313))<br/>• Allow placing a card type more than once ([PR #4312](https://github.com/duxlabs-dev/dux-shell/pull/4312))<br/>• Redesign the desktop system monitor widget ([PR #4321](https://github.com/duxlabs-dev/dux-shell/pull/4321))<br/>• Split background from style and polish the widget layouts ([PR #4335](https://github.com/duxlabs-dev/dux-shell/pull/4335))<br/>• Add discard to edit mode ([PR #4367](https://github.com/duxlabs-dev/dux-shell/pull/4367))<br/>• Add a config-profile IPC target ([PR #4370](https://github.com/duxlabs-dev/dux-shell/pull/4370))<br/>• Hide wallpapers that don't fit the display ([PR #4288](https://github.com/duxlabs-dev/dux-shell/pull/4288))<br/>• Add a profile picker ([PR #4388](https://github.com/duxlabs-dev/dux-shell/pull/4388))<br/>• Replace the monitor dash cards with one system monitor card ([PR #4364](https://github.com/duxlabs-dev/dux-shell/pull/4364))<br/>• Add a transition when switching profiles ([PR #4414](https://github.com/duxlabs-dev/dux-shell/pull/4414))<br/>• Let spacers fill the free space and center a group ([PR #4417](https://github.com/duxlabs-dev/dux-shell/pull/4417))<br/>• Replace the monitor bar widgets with one system monitor widget ([PR #4377](https://github.com/duxlabs-dev/dux-shell/pull/4377))<br/>• Show empty hyprland workspaces in between ([PR #4459](https://github.com/duxlabs-dev/dux-shell/pull/4459))<br/>• Redesign the bar widget and popout ([PR #4337](https://github.com/duxlabs-dev/dux-shell/pull/4337))<br/>• Dash docked edit ([PR #4376](https://github.com/duxlabs-dev/dux-shell/pull/4376))<br/>• Reorder profiles and reset to when applied ([PR #4385](https://github.com/duxlabs-dev/dux-shell/pull/4385))<br/>• Start autostart entries on every setup ([PR #4625](https://github.com/duxlabs-dev/dux-shell/pull/4625))<br/>• Choose the folder for startup, new windows and new tabs ([dux-files #67](https://github.com/duxlabs-dev/dux-files/pull/67))<br/>• Allow disabling single chips ([dux-qml-common #55](https://github.com/duxlabs-dev/dux-qml-common/pull/55))<br/>• Expose the segment as DButtonGroupSegment ([dux-qml-common #59](https://github.com/duxlabs-dev/dux-qml-common/pull/59))<br/>• Add a grid mode to DReorderList ([dux-qml-common #62](https://github.com/duxlabs-dev/dux-qml-common/pull/62))<br/>• Add width shares, chip slot and charge limit options ([dux-qml-common #57](https://github.com/duxlabs-dev/dux-qml-common/pull/57))<br/>• Remove the tooltip on process names ([PR #4143](https://github.com/duxlabs-dev/dux-shell/pull/4143))<br/>• Call the launcher logo option Dux ([PR #4375](https://github.com/duxlabs-dev/dux-shell/pull/4375))<br/>• Move the bar opacity override to the bar's page ([PR #4196](https://github.com/duxlabs-dev/dux-shell/pull/4196))<br/>• Clarify what counts as a breaking change in the PR template ([PR #4626](https://github.com/duxlabs-dev/dux-shell/pull/4626))<br/>• Remove the connections column from the process list ([PR #4618](https://github.com/duxlabs-dev/dux-shell/pull/4618))<br/>• Keep focus inside an open overlay ([dux-qml-common #37](https://github.com/duxlabs-dev/dux-qml-common/pull/37))<br/>• Make rows outside a list view Tab stops ([dux-qml-common #38](https://github.com/duxlabs-dev/dux-qml-common/pull/38))<br/>• Open subfolders at the top ([dux-qml-common #40](https://github.com/duxlabs-dev/dux-qml-common/pull/40))<br/>• Show the focus ring on filled buttons ([dux-qml-common #44](https://github.com/duxlabs-dev/dux-qml-common/pull/44))<br/>• Don't click on a right or middle press that moved ([dux-qml-common #43](https://github.com/duxlabs-dev/dux-qml-common/pull/43))<br/>• Break the line at missing values ([dux-qml-common #54](https://github.com/duxlabs-dev/dux-qml-common/pull/54))<br/>• Keep inset state layers rounded while pressed ([dux-qml-common #56](https://github.com/duxlabs-dev/dux-qml-common/pull/56))<br/>• Show correct gpu names ([dux-gop #56](https://github.com/duxlabs-dev/dux-gop/pull/56))<br/>• List the processes behind a merged row ([dux-gop #57](https://github.com/duxlabs-dev/dux-gop/pull/57))<br/>• Count shared GPU memory once per process ([dux-gop #58](https://github.com/duxlabs-dev/dux-gop/pull/58))<br/>• Report why a process's network values are absent ([dux-gop #60](https://github.com/duxlabs-dev/dux-gop/pull/60)) |
+| **[Curious-r](https://github.com/Curious-r)** | Detect mount boundaries when selecting trash destination ([dux-go #4](https://github.com/duxlabs-dev/dux-go/pull/4)) |
+| **[DaniCatGames](https://github.com/DaniCatGames)** | • Add IMF (fcitx5) configuration page to settings ([PR #4111](https://github.com/duxlabs-dev/dux-shell/pull/4111))<br/>• Add a 2.5s transition to toggling night mode ([PR #4154](https://github.com/duxlabs-dev/dux-shell/pull/4154))<br/>• Add firewall configuration page ([PR #4197](https://github.com/duxlabs-dev/dux-shell/pull/4197))<br/>• Add toggles to enable/disable the skip and snooze buttons ([PR #4576](https://github.com/duxlabs-dev/dux-shell/pull/4576))<br/>• Add bar widget and allow hiding tray icon ([PR #4599](https://github.com/duxlabs-dev/dux-shell/pull/4599)) |
+| **[DayanCabrera2003](https://github.com/DayanCabrera2003)** | Shell quoting, private dirs instead of /tmp, and id validation ([PR #4569](https://github.com/duxlabs-dev/dux-shell/pull/4569)) |
+| **[debarchito](https://github.com/debarchito)** | Fix notifications overflow ([dux-plugins #103](https://github.com/duxlabs-dev/dux-plugins/pull/103)) |
+| **[dopplerreflect](https://github.com/dopplerreflect)** | Use the stored unit value so bar and dashboard agree ([PR #4595](https://github.com/duxlabs-dev/dux-shell/pull/4595)) |
+| **[EbonJaeger](https://github.com/EbonJaeger)** | Add styling for internal borders ([PR #4257](https://github.com/duxlabs-dev/dux-shell/pull/4257)) |
+| **[elzastrelitzia](https://github.com/elzastrelitzia)** | Add optional rounded screen corners ([PR #4342](https://github.com/duxlabs-dev/dux-shell/pull/4342)) |
+| **[faryvojnik](https://github.com/faryvojnik)** | • Push popups below an open popout ([PR #4241](https://github.com/duxlabs-dev/dux-shell/pull/4241))<br/>• Keep content image as thumbnail when expanded ([PR #4236](https://github.com/duxlabs-dev/dux-shell/pull/4236)) |
+| **[faukah](https://github.com/faukah)** | Fix broken vendorHash for dux-shell ([PR #4351](https://github.com/duxlabs-dev/dux-shell/pull/4351)) |
+| **[florian7924](https://github.com/florian7924)** | Weather both in 'Time & weather' and 'Weather' ([PR #4350](https://github.com/duxlabs-dev/dux-shell/pull/4350)) |
+| **[franzgraf](https://github.com/franzgraf)** | Handle Ethernet device selection and empty IP lists ([PR #4574](https://github.com/duxlabs-dev/dux-shell/pull/4574)) |
+| **[IG-ABHINAV](https://github.com/IG-ABHINAV)** | Show "iCalendar subscription" instead of "iCal subscription" in Add Account list ([dux-calendar #162](https://github.com/duxlabs-dev/dux-calendar/pull/162)) |
+| **[is-suzart](https://github.com/is-suzart)** | Support a unified address bar ([dux-qml-common #36](https://github.com/duxlabs-dev/dux-qml-common/pull/36)) |
+| **[joshii-h](https://github.com/joshii-h)** | • Fetch forecasts through dms ([PR #4110](https://github.com/duxlabs-dev/dux-shell/pull/4110))<br/>• Report a command that runs out of time as timed out ([dux-go #7](https://github.com/duxlabs-dev/dux-go/pull/7))<br/>• Fill feels-like as the other provider's offset to its temperature ([dux-go #8](https://github.com/duxlabs-dev/dux-go/pull/8))<br/>• Fill current air quality from Open-Meteo's air quality API on request ([dux-go #9](https://github.com/duxlabs-dev/dux-go/pull/9)) |
+| **[KadirJeager](https://github.com/KadirJeager)** | • Show the cached frame for video wallpapers ([dux-greeter #45](https://github.com/duxlabs-dev/dux-greeter/pull/45))<br/>• Rate nvidia processes from nvidia-smi pmon ([dux-gop #49](https://github.com/duxlabs-dev/dux-gop/pull/49)) |
+| **[kanghengliu](https://github.com/kanghengliu)** | Pass through horizontal scroll for running apps widget ([PR #4170](https://github.com/duxlabs-dev/dux-shell/pull/4170)) |
+| **[kanokid](https://github.com/kanokid)** | Apply adaptive width when lyrics are shown ([PR #4339](https://github.com/duxlabs-dev/dux-shell/pull/4339)) |
+| **[KIDult2226](https://github.com/KIDult2226)** | • Keep labels on one line ([dux-files #108](https://github.com/duxlabs-dev/dux-files/pull/108))<br/>• Accept drags from Ark ([dux-files #107](https://github.com/duxlabs-dev/dux-files/pull/107)) |
+| **[laipuran](https://github.com/laipuran)** | Map vivaldi-bin to its app icon ([PR #4531](https://github.com/duxlabs-dev/dux-shell/pull/4531)) |
+| **[leoamaro01](https://github.com/leoamaro01)** | Give the portal dialogs their own app id ([dux-files #89](https://github.com/duxlabs-dev/dux-files/pull/89)) |
+| **[LikhitCodes](https://github.com/LikhitCodes)** | Register UI components in components/qmldir ([dux-plugins #108](https://github.com/duxlabs-dev/dux-plugins/pull/108)) |
+| **[lu123bing](https://github.com/lu123bing)** | Speed up window matching ([PR #4518](https://github.com/duxlabs-dev/dux-shell/pull/4518)) |
+| **[LuckShiba](https://github.com/LuckShiba)** | • Option to switch to focused output on workspace switcher ([PR #4131](https://github.com/duxlabs-dev/dux-shell/pull/4131))<br/>• Resize user icon before setting ([PR #4244](https://github.com/duxlabs-dev/dux-shell/pull/4244))<br/>• Add support for focus-on-type-in-overview layer-rule ([PR #4228](https://github.com/duxlabs-dev/dux-shell/pull/4228))<br/>• Add dux-qt-runtime to devshell ([PR #4245](https://github.com/duxlabs-dev/dux-shell/pull/4245)) |
+| **[lung595](https://github.com/lung595)** | • Preview fonts in font pickers ([PR #4447](https://github.com/duxlabs-dev/dux-shell/pull/4447))<br/>• Add optionFontMap to preview fonts in the menu ([dux-qml-common #66](https://github.com/duxlabs-dev/dux-qml-common/pull/66))<br/>• Copy or cut several files with clipboard.copyFile ([PR #4491](https://github.com/duxlabs-dev/dux-shell/pull/4491))<br/>• Center short notifications in the pill ([PR #4494](https://github.com/duxlabs-dev/dux-shell/pull/4494))<br/>• Mouse back and forward across sidebar tabs ([PR #4495](https://github.com/duxlabs-dev/dux-shell/pull/4495))<br/>• Forward optionFontMap from SettingsDropdownRow ([dux-qml-common #76](https://github.com/duxlabs-dev/dux-qml-common/pull/76))<br/>• Size the menu in the UI font, not the previewed fonts ([dux-qml-common #79](https://github.com/duxlabs-dev/dux-qml-common/pull/79)) |
+| **[Mario-Mohar](https://github.com/Mario-Mohar)** | • Add an apply button to the window rule editor ([PR #4126](https://github.com/duxlabs-dev/dux-shell/pull/4126))<br/>• Show the apps of a day picked in the weekly chart ([PR #4220](https://github.com/duxlabs-dev/dux-shell/pull/4220))<br/>• Add an option to hide running apps that are not pinned ([PR #4306](https://github.com/duxlabs-dev/dux-shell/pull/4306))<br/>• Wait for the mouse release before suspend and hibernate ([PR #4500](https://github.com/duxlabs-dev/dux-shell/pull/4500))<br/>• Snap the cursor size to the sizes the theme has ([PR #4501](https://github.com/duxlabs-dev/dux-shell/pull/4501)) |
+| **[martinvalentine](https://github.com/martinvalentine)** | Keep every trusted openconnect pin for multi-node gateways ([PR #4201](https://github.com/duxlabs-dev/dux-shell/pull/4201)) |
+| **[mattmars3](https://github.com/mattmars3)** | Jump-to and highlight item with keyboard ([dux-qml-common #75](https://github.com/duxlabs-dev/dux-qml-common/pull/75)) |
+| **[MDulche](https://github.com/MDulche)** | Add selection.get and selection.set ([dux-files #149](https://github.com/duxlabs-dev/dux-files/pull/149)) |
+| **[micah](https://github.com/micah)** | Add option to show a secondary time zone inline ([PR #4527](https://github.com/duxlabs-dev/dux-shell/pull/4527)) |
+| **[Ninadovski](https://github.com/Ninadovski)** | Insert a space after commas from any provider ([dux-go #5](https://github.com/duxlabs-dev/dux-go/pull/5)) |
+| **[njfletcher215](https://github.com/njfletcher215)** | Dmenu frequency support ([PR #4056](https://github.com/duxlabs-dev/dux-shell/pull/4056)) |
+| **[PandorasFox](https://github.com/PandorasFox)** | Provider fixes + more ranking heuristics ([dux-go #3](https://github.com/duxlabs-dev/dux-go/pull/3)) |
+| **[pltanton](https://github.com/pltanton)** | Keep awake: option to also block suspend and the lid switch ([PR #3942](https://github.com/duxlabs-dev/dux-shell/pull/3942)) |
+| **[Ravi-Kishor](https://github.com/Ravi-Kishor)** | Reset popout state before refreshing entries ([PR #4468](https://github.com/duxlabs-dev/dux-shell/pull/4468)) |
+| **[rsjethani](https://github.com/rsjethani)** | Make MET Norway forecast work in non-whole-hour time zones ([dux-go #12](https://github.com/duxlabs-dev/dux-go/pull/12)) |
+| **[salah-walid](https://github.com/salah-walid)** | Fix window title with multiple screens in niri ([PR #4526](https://github.com/duxlabs-dev/dux-shell/pull/4526)) |
+| **[samridh3215](https://github.com/samridh3215)** | Fix preview never rendering (pass chroma input as args) ([dux-plugins #106](https://github.com/duxlabs-dev/dux-plugins/pull/106)) |
+| **[segfawlt](https://github.com/segfawlt)** | Add volume/brightness scroll, toggle-mute click, and per-widget scroll controls ([PR #4192](https://github.com/duxlabs-dev/dux-shell/pull/4192)) |
+| **[skmono](https://github.com/skmono)** | Send msg actions as separate words ([PR #4135](https://github.com/duxlabs-dev/dux-shell/pull/4135)) |
+| **[sophiel-meow](https://github.com/sophiel-meow)** | Scroll overlong lyric lines instead of clipping them ([PR #4262](https://github.com/duxlabs-dev/dux-shell/pull/4262)) |
+| **[starlifezzz](https://github.com/starlifezzz)** | • Atomically persist a durable state copy of dms-colors.json ([PR #4248](https://github.com/duxlabs-dev/dux-shell/pull/4248))<br/>• Prefer the durable state copy of the palette over the volatile cache ([dux-greeter #53](https://github.com/duxlabs-dev/dux-greeter/pull/53)) |
+| **[sweenu](https://github.com/sweenu)** | Add OSD for DnD ([PR #4254](https://github.com/duxlabs-dev/dux-shell/pull/4254)) |
+| **[T4ko0522](https://github.com/T4ko0522)** | Fix the japanese tailscale online count ([PR #4498](https://github.com/duxlabs-dev/dux-shell/pull/4498)) |
+| **[ThomasMeisters](https://github.com/ThomasMeisters)** | Display key Hyprland profiles by serial for identical monitors ([PR #4138](https://github.com/duxlabs-dev/dux-shell/pull/4138)) |
+| **[tkroll-ionos](https://github.com/tkroll-ionos)** | Bound the osd and toast surfaces to their content ([PR #4329](https://github.com/duxlabs-dev/dux-shell/pull/4329)) |
+| **[tyleung](https://github.com/tyleung)** | Fix unreadable dropdown/menu text on themed popups ([PR #4525](https://github.com/duxlabs-dev/dux-shell/pull/4525)) |
+| **[UsiFX](https://github.com/UsiFX)** | Bar lyrics: sweep the word highlight right to left for RTL text ([PR #4272](https://github.com/duxlabs-dev/dux-shell/pull/4272)) |
+| **[vaniax17](https://github.com/vaniax17)** | Add keyboard layout indicator ([PR #4123](https://github.com/duxlabs-dev/dux-shell/pull/4123)) |
+| **[Xyndra](https://github.com/Xyndra)** | Size stacked face from measured font metrics ([dux-qml-common #47](https://github.com/duxlabs-dev/dux-qml-common/pull/47)) |
+| **[yebei199](https://github.com/yebei199)** | Re-track devices after NetworkManager restarts ([PR #4112](https://github.com/duxlabs-dev/dux-shell/pull/4112)) |
+| **[yevhen-sychov](https://github.com/yevhen-sychov)** | Show the osd on pinned screens only for their devices ([PR #4415](https://github.com/duxlabs-dev/dux-shell/pull/4415)) |
+| **[youyi-x](https://github.com/youyi-x)** | Show unavailable and keep popout dismissible ([PR #4554](https://github.com/duxlabs-dev/dux-shell/pull/4554)) |
+
+</details>
+
+### Translators
+
+Thanks to everyone updating translations on [POEditor](https://poeditor.com/join/project/kyeCPTpmJM), where you can also contribute.
+
+Thanks also to the package maintainers, plugin and theme authors, and everyone testing builds and reporting bugs. If we missed you, let us know on Discord or GitHub.
+
+## Resources
+
+<Resources />
+
+<NiriThanks />
+
+<ReleaseThankYou>
+  <h2 className={heroStyles.thankYouTitle}>Thank <span className={heroStyles.accent}>you.</span></h2>
+  <p className={heroStyles.thankYouText}>Thanks for using Dux Desktop and helping us build it.</p>
+</ReleaseThankYou>

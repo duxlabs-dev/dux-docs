@@ -115,7 +115,7 @@ Bash cannot call into a library, so a shell script has to start something that c
 
 ```bash title="run.sh"
 #!/usr/bin/env bash
-exec dms qs -p "$(dirname "$0")/shell.qml" "$@"
+exec dms qs "$@"
 ```
 
 With only the library installed, hand the call to `python3`:
@@ -196,13 +196,48 @@ chmod +x run.js
 ```
 
 </TabItem>
+<TabItem value="go" label="Go">
+
+```go title="main.go"
+package main
+
+import (
+	"os"
+	"runtime"
+
+	"github.com/ebitengine/purego"
+)
+
+// keeps main on the main thread
+func init() { runtime.LockOSThread() }
+
+func main() {
+	lib, err := purego.Dlopen("libdux-qt-runtime.so.0", purego.RTLD_NOW|purego.RTLD_GLOBAL)
+	if err != nil {
+		panic(err)
+	}
+	var dqrMain func(argc int32, argv **byte) int32
+	purego.RegisterLibFunc(&dqrMain, lib, "dqr_main")
+
+	argv := make([]*byte, len(os.Args)+1)
+	for i, arg := range os.Args {
+		argv[i] = &append([]byte(arg), 0)[0]
+	}
+	os.Exit(int(dqrMain(int32(len(os.Args)), &argv[0])))
+}
+```
+
+```bash
+go mod init myshell
+go get github.com/ebitengine/purego
+CGO_ENABLED=0 go build -o myshell .
+./myshell -p shell.qml
+```
+
+For an app, see [Go apps](#go-apps) below.
+
+</TabItem>
 </Tabs>
-
-### Signals
-
-Python, Ruby and LuaJIT install their own signal handlers. In testing those handlers did not run while `dqr_main` was running: Ctrl+C had no effect on any of the three, and Ruby also ignored `SIGTERM`. The lines that reset `SIGINT`, and `TERM` for Ruby, put the default behavior back. Keep the resets so these signals can stop the shell.
-
-Bun and the compiled wrappers stopped on both signals with no extra code.
 
 ## With a compiler
 
@@ -239,43 +274,6 @@ c++ main.cpp $(pkg-config --cflags --libs dux-qt-runtime) -o myshell
 ```
 
 </TabItem>
-<TabItem value="go" label="Go">
-
-With cgo. `LockOSThread` in `init` keeps `main` on the main thread.
-
-```go title="main.go"
-package main
-
-/*
-#cgo pkg-config: dux-qt-runtime
-#include <dux-qt-runtime/dux_qt_runtime.h>
-*/
-import "C"
-
-import (
-	"os"
-	"runtime"
-)
-
-func init() { runtime.LockOSThread() }
-
-func main() {
-	argv := make([]*C.char, len(os.Args)+1)
-	for i, arg := range os.Args {
-		argv[i] = C.CString(arg)
-	}
-	os.Exit(int(C.dqr_main(C.int(len(os.Args)), &argv[0])))
-}
-```
-
-```bash
-go build -o myshell .
-./myshell -p shell.qml
-```
-
-For an app, see [Go apps](#go-apps) below. It needs no cgo.
-
-</TabItem>
 <TabItem value="rust" label="Rust">
 
 ```rust title="main.rs"
@@ -300,8 +298,6 @@ fn main() {
 rustc --edition 2024 main.rs -o myshell
 ./myshell -p shell.qml
 ```
-
-`unsafe extern` is the 2024 edition spelling. On the 2021 edition write `extern "C"`.
 
 </TabItem>
 </Tabs>

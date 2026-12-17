@@ -54,11 +54,11 @@ Wayland, X11, the DBus services, PipeWire, PAM, Polkit, Greetd, Bluetooth, Netwo
 
 Dependencies:
 
-- `cmake` and `ninja`
+- `just`, `cmake` and `ninja`
 - Qt 6.8 or newer with `qtbase`, `qtdeclarative`, `qtshadertools` and their private headers. The official Qt packages include them.
 - `cli11`
 - On Windows, a MinGW toolchain with clang or gcc. The official `win64_llvm_mingw` Qt packages need the llvm-mingw release Qt built them with.
 
-The build is the same `cmake` invocation as on [Linux](./installation.mdx#build-from-source), with `-DCMAKE_PREFIX_PATH` pointing at Qt.
+The build is the same as on [Linux](./installation.mdx#build-from-source), with `-DCMAKE_PREFIX_PATH` pointing at Qt added to `just configure`.
 
 To cross compile for Windows from Linux, use a toolchain file for llvm-mingw and set `QT_HOST_PATH` to a native Qt of the same version. It provides moc, qsb and the QML tools.

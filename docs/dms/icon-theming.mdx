@@ -179,9 +179,6 @@ sudo pacman -S papirus-icon-theme
 
 # Arch - Adwaita (usually pre-installed)
 sudo pacman -S adwaita-icon-theme
-
-# Flatpak icon themes (available to all apps)
-flatpak install flathub org.kde.PaplirusIconTheme
 ```
 
 ## Qt6ct Platform Theme
@@ -253,9 +250,6 @@ Flatpak applications use icon themes from the Flatpak runtime:
 ```bash
 # List available icon theme extensions
 flatpak search icon
-
-# Install Papirus for Flatpak apps
-flatpak install flathub org.kde.PaplirusIconTheme
 ```
 
 ## Verifying Your Configuration
@@ -335,14 +329,6 @@ ls /usr/share/icons/
 
 # Check user icon themes
 ls ~/.local/share/icons/
-```
-
-### Flatpak apps using different icons
-
-Flatpak applications run in a sandboxed environment and may not see your system icon themes. Install icon themes via Flatpak:
-
-```bash
-flatpak install flathub org.kde.PaplirusIconTheme
 ```
 
 ## Platform Theme Comparison

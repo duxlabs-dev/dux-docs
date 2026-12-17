@@ -144,6 +144,7 @@ const proseOnly = (content: string) =>
     .replace(/^export const[\s\S]*?^};$/gm, '')
     .replace(/^import .*$/gm, '')
     .replace(/\{\/\*[\s\S]*?\*\/\}/g, '')
+    .replace(/<details\b[\s\S]*?<\/details>/g, '')
     .replace(/<[^>]*>/g, '')
     .replace(/^\s*(light|dark|sources|style|alt)[:=].*$/gm, '')
     .replace(/^\|.*$/gm, '')
@@ -306,24 +307,24 @@ const config: Config = {
           editUrl: 'https://github.com/duxlabs-dev/dux-docs/tree/master',
           // Needs git history at build time; see Dockerfile (git must be installed).
           showLastUpdateTime: true,
-          lastVersion: '2.1',
+          lastVersion: '2.2',
           versions: {
             current: {
-              label: '2.2',
-              path: '2.2',
+              label: '2.3',
+              path: '2.3',
               banner: 'unreleased',
+            },
+            '2.2': {
+              label: '2.2',
+              path: '',
             },
             '2.1': {
               label: '2.1',
-              path: '',
+              path: '2.1',
             },
             '2.0': {
               label: '2.0',
               path: '2.0',
-            },
-            '1.6': {
-              label: '1.6',
-              path: '1.6',
             },
           },
         },
@@ -441,9 +442,9 @@ const config: Config = {
     // Replace with your project's social card (fallback for pages without images)
     image: 'img/homepage/dux-preview.png',
     announcementBar: {
-      id: 'v2-1-release',
+      id: 'v2-2-release',
       content:
-        '<b>DMS 2.1 Stormborn.</b> <span class="announcement-detail">New system monitor, video wallpapers, revamped media player, interface density, numerous dux files enhancements, and more.</span> <a class="announcement-cta" href="/blog/v2-1-release">Read the announcement</a>',
+        '<b>Dux Desktop 2.2 Teddy Bear.</b> <span class="announcement-detail">New runtime, redesigned control center, config profiles, Dux Edit, and Dux Icons.</span> <a class="announcement-cta" href="/blog/v2-2-release">Read the announcement</a>',
       backgroundColor: '#6B46C1',
       textColor: '#ffffff',
       isCloseable: true,

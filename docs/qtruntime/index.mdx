@@ -21,12 +21,6 @@ dux-qt-runtime is the Qt Quick runtime behind the Dux apps. It is a fork of [Qui
 
 `dms`, `dfiles`, `dedit`, `dcal` and `dms-greeter` all work this way. None of them needs a `quickshell` package or a `qs` executable.
 
-:::note[Renamed from dux-qt-base]
-dux-qt-runtime was called dux-qt-base, with `dqb_*` functions. On Linux and the BSDs the library also installs `libdux-qt-base.so.0`, so apps built before the rename keep running.
-
-dnf, zypper, `apt upgrade` and xbps replace the old packages on a normal upgrade. `apt-get upgrade` holds them back, use `apt-get dist-upgrade`. AUR helpers do not replace AUR packages, so install the new one and let it remove the old: `paru -S dux-qt-runtime-git` (or `dux-qt-runtime`, `dux-qt-runtime-bin`).
-:::
-
 ## What you get
 
 - **One function to call**: `dqr_main(argc, argv)` takes the same command line as `qs` and returns its exit status. See [Wrappers](./wrappers.mdx).

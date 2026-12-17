@@ -1,12 +1,13 @@
 import React, {useCallback, useEffect, useId, useRef, useState} from 'react';
 import Layout from '@theme/Layout';
 import Head from '@docusaurus/Head';
-import Link from '@docusaurus/Link';
 import {ChevronRight, CloudOff, Refresh, Translate} from 'material-symbols/rounded';
 import LandingBackground from '../components/LandingBackground';
 import ExpressiveShape from '../components/ExpressiveShape';
 import {shapePath} from '../components/ExpressiveShape/paths';
 import {AVATAR_SHAPES} from '@/lib/sponsors';
+import {Button, ButtonLink} from '@/components/ui/button';
+import {RouteButton, ctaArrow, ctaButton} from '@/components/RouteButton';
 import {
   ContributorsError,
   POEDITOR_JOIN_URL,
@@ -130,10 +131,10 @@ export default function Contributors(): React.JSX.Element {
                     ? 'Our server is still gathering everyone. Give it a moment and try again.'
                     : 'Something went wrong on the way here. You can still get involved below.'}
                 </p>
-                <button type="button" className={styles.retryButton} onClick={load}>
-                  <Refresh size={20} />
-                  <span>Try again</span>
-                </button>
+                <Button className="mt-6" onClick={load}>
+                  <Refresh />
+                  Try again
+                </Button>
               </div>
             )}
 
@@ -197,14 +198,14 @@ export default function Contributors(): React.JSX.Element {
                 </p>
               </div>
               <div className={styles.becomeActions}>
-                <Link to="/docs/contributing" className={styles.primaryCTA}>
-                  <span>Start contributing</span>
-                  <ChevronRight size={20} className={styles.ctaArrow} />
-                </Link>
-                <a href={POEDITOR_JOIN_URL} target="_blank" rel="noopener noreferrer" className={styles.secondaryCTA}>
-                  <Translate size={20} />
-                  <span>Translate on POEditor</span>
-                </a>
+                <RouteButton variant="filled" className={ctaButton} to="/docs/contributing">
+                  Start contributing
+                  <ChevronRight className={ctaArrow} />
+                </RouteButton>
+                <ButtonLink className={ctaButton} href={POEDITOR_JOIN_URL} target="_blank" rel="noopener noreferrer">
+                  <Translate />
+                  Translate on POEditor
+                </ButtonLink>
               </div>
             </div>
           </section>

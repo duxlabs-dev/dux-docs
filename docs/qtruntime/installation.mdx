@@ -37,7 +37,6 @@ pkg-config --modversion dux-qt-runtime
 | Path | What it is |
 | --- | --- |
 | `<libdir>/libdux-qt-runtime.so.0` | The runtime, with a versioned file behind it |
-| `<libdir>/libdux-qt-base.so.0` | Forwards the old `dqb_*` functions for apps built before the rename. Linux and the BSDs, `-DDUX_QT_BASE_COMPAT=OFF` leaves it out |
 | `<libdir>/libdux-qt-runtime.so` | Link for the linker, in the development package |
 | `<libdir>/pkgconfig/dux-qt-runtime.pc` | pkg-config file, in the development package |
 | `<prefix>/include/dux-qt-runtime/dux_qt_runtime.h` | The C header, in the development package |
@@ -51,7 +50,7 @@ pkg-config --variable=qmldir dux-qt-runtime
 
 ## Qt updates
 
-dux-qt-runtime uses private Qt APIs. It has to be rebuilt against each Qt release, or it crashes from an ABI mismatch. The Dux repositories rebuild it for you. If you build it yourself, rebuild it after every Qt update.
+dux-qt-runtime uses private Qt APIs. It has to be rebuilt against each Qt release. A build against a different Qt may fail to load, crash, or misbehave. The Dux repositories rebuild it for you. If you build it yourself, rebuild it after every Qt update.
 
 Your wrapper does not need a rebuild. It only calls the C entry point.
 
@@ -62,18 +61,14 @@ Qt 6.8 or newer is required.
 ```bash
 git clone https://github.com/duxlabs-dev/dux-qt-runtime.git
 cd dux-qt-runtime
-cmake -GNinja -B build \
-  -DCMAKE_BUILD_TYPE=RelWithDebInfo \
-  -DCMAKE_INSTALL_PREFIX=/usr \
-  -DCMAKE_INSTALL_LIBDIR=lib \
-  -DDISTRIBUTOR="your name"
-cmake --build build
-sudo cmake --install build
+just configure release -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DDISTRIBUTOR=your-name
+just build
+sudo just install
 ```
 
 Base dependencies, with names that vary by distribution:
 
-- `cmake`, `ninja` and `pkg-config` to build
+- `just`, `cmake`, `ninja` and `pkg-config` to build
 - `qt6base`, `qt6declarative` and `qt6wayland`, with their private headers
 - `qtshadertools` and `spirv-tools` to build
 - `cli11`, header only
@@ -81,7 +76,7 @@ Base dependencies, with names that vary by distribution:
 
 `qt6svg` is recommended at runtime. Without it SVG images and icons do not load.
 
-Every feature is on by default, and some bring their own dependencies. Turn off the ones you do not supply, or the build fails:
+Every feature is on by default. Some need their own dependencies:
 
 | Feature | Flag to turn it off | Needs |
 | --- | --- | --- |

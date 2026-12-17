@@ -2,6 +2,7 @@ import type { ImageRenderer, DocsPageData, BlogPageData } from '@acid-info/docus
 import { readFileSync } from 'fs'
 import { join } from 'path'
 import React from 'react'
+import {teddyDamageSvg} from './components/TeddyDamage/art'
 import {shapePath} from './components/ExpressiveShape/paths'
 
 interface PagesPageData {
@@ -607,6 +608,31 @@ export const stormborn = (): ReturnType<ImageRenderer> => [
   {width: BASE_WIDTH, height: BASE_HEIGHT, fonts},
 ]
 
+const teddyDamageDataUrl = `data:image/svg+xml;base64,${Buffer.from(teddyDamageSvg()).toString('base64')}`
+
+export const runtimeRelease = (): ReturnType<ImageRenderer> => [
+  <div style={{display: 'flex', width: BASE_WIDTH, height: BASE_HEIGHT, position: 'relative', overflow: 'hidden', backgroundColor: '#1b1723', color: '#e9e1ee', fontFamily: 'Google Sans Flex'}}>
+    <img src={teddyDamageDataUrl} width={420} height={483} style={{position: 'absolute', right: 32, top: 74}} />
+    <div style={{display: 'flex', flexDirection: 'column', alignItems: 'flex-start', justifyContent: 'center', paddingLeft: 64, width: 740, height: '100%', position: 'relative'}}>
+      <div style={{display: 'flex', flexDirection: 'column', gap: 10, fontSize: 82, fontWeight: 800, lineHeight: 1, letterSpacing: '-0.04em'}}>
+        <span>Dux Desktop</span>
+        <span style={{color: '#b998f3', fontSize: 152}}>2.2</span>
+      </div>
+      <div style={{display: 'flex', marginTop: 26, marginRight: '-0.3em', fontSize: 28, fontWeight: 700, lineHeight: 1, letterSpacing: '0.3em', color: '#cac0d4'}}>
+        TEDDY BEAR
+      </div>
+      <div style={{display: 'flex', alignItems: 'center', gap: 16, marginTop: 40, fontFamily: 'FiraCode Nerd Font Mono', fontSize: 23, fontWeight: 700}}>
+        <span style={{display: 'flex', padding: '10px 20px', borderRadius: 999, border: '3px solid #4a4055', color: '#cac0d4', textDecoration: 'line-through'}}>quickshell</span>
+        <svg width={40} height={40} viewBox="0 0 24 24" style={{display: 'flex'}}>
+          <path d="M4 12h14m-5-5 5 5-5 5" fill="none" stroke="#cac0d4" strokeWidth={2.25} strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+        <span style={{display: 'flex', padding: '13px 23px', borderRadius: 999, backgroundColor: '#9f7cf7', color: '#14111a'}}>dux-qt-runtime</span>
+      </div>
+    </div>
+  </div>,
+  {width: BASE_WIDTH, height: BASE_HEIGHT, fonts},
+]
+
 export const blog: ImageRenderer<BlogPageData> = (data) => {
   // Handle different blog page types
   let title = 'Updates'
@@ -615,6 +641,7 @@ export const blog: ImageRenderer<BlogPageData> = (data) => {
   let isV14Release = false
   let isV20Release = false
   let isV21Release = false
+  let isV22Release = false
   let isDankCalendar = false
   let hasStaticImage = false
 
@@ -630,6 +657,7 @@ export const blog: ImageRenderer<BlogPageData> = (data) => {
     isV14Release = slug === 'v1-4-release'
     isV20Release = slug === 'v2-0-release'
     isV21Release = slug === 'v2-1-release'
+    isV22Release = slug === 'v2-2-release'
     const frontMatter = metadata?.frontMatter as Record<string, unknown> | undefined
     hasStaticImage = Boolean(frontMatter?.image)
     isDankCalendar = slug === 'dankcalendar-release'
@@ -648,6 +676,7 @@ export const blog: ImageRenderer<BlogPageData> = (data) => {
 
   if (isV20Release) return heisenberg()
   if (isV21Release) return stormborn()
+  if (isV22Release) return runtimeRelease()
 
   // Special OG image for v1 release - matches blog hero with bats and confetti
   if (isV1Release) {

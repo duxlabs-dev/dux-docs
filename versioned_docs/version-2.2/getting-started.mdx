@@ -1,0 +1,70 @@
+---
+title: Getting Started
+description: Get started with Dux installation and configuration
+sidebar_position: 2
+image: img/dankinstall.png
+---
+
+import Hero from '@site/src/components/Hero';
+import ThemedImage from '@theme/ThemedImage';
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+<Hero
+  asciiArt={`██████╗ ██╗   ██╗██╗  ██╗
+██╔══██╗██║   ██║╚██╗██╔╝
+██║  ██║██║   ██║ ╚███╔╝ 
+██║  ██║██║   ██║ ██╔██╗ 
+██████╔╝╚██████╔╝██╔╝ ██╗
+╚═════╝  ╚═════╝ ╚═╝  ╚═╝`}
+  hideTitle={true}
+/>
+
+## Quick Installation
+
+Run the installer:
+
+```bash
+curl -fsSL https://install.duxlabs.dev | sh
+```
+
+<figure style={{ textAlign: 'center' }}>
+  <ThemedImage
+    alt="Dux Installer"
+    sources={{
+      light: useBaseUrl('/img/dankinstalallight.png'),
+      dark: useBaseUrl('/img/dankinstall.png'),
+    }}
+    style={{ maxWidth: '800px', width: '100%' }}
+  />
+  <figcaption>Dux interactive installer</figcaption>
+</figure>
+
+The installer will:
+
+- Install all dependencies for your distribution
+- Set up Dux Modular Shell, dsearch, matugen, and optional components.
+- Configure your chosen compositor (niri, Hyprland) and terminal (Ghostty, Kitty, Alacritty)
+
+:::tip
+
+The installer adds the appropriate repository (AUR, COPR, OBS, or PPA) for your distro - updates are managed through your normal package manager afterwards. On Fedora Atomic and bootc images, the installer does not change the system image: it prints the `rpm-ostree install` commands to run, and after you reboot and run it again it picks up with your earlier choices. See [Fedora Atomic & bootc images](./duxinstall.mdx#fedora-atomic--bootc-images). If you install DMS directly from packages, run [`dms setup`](./dms/cli-setup.mdx) to generate starter compositor and terminal configs (niri/Hyprland only). You can also deploy individual configs like `dms setup binds` or `dms setup colors`. DMS also runs on other Wayland compositors with layer-shell support; see [manual configuration](./dms/compositors.mdx#other-compositors).
+
+:::
+
+## Manual Installation
+
+To install individual components, see:
+
+- [Dux Modular Shell Installation](./dms/installation.mdx)
+- [dsearch Installation](./dsearch/installation.mdx)
+
+## Getting Help
+
+- **Documentation**: Browse these docs for detailed guides
+- **GitHub**: Report issues at [Dux Modular Shell](https://github.com/duxlabs-dev/dux-shell/issues)
+- **Discord**: `Dux Modular Shell` has a subsection on the niri discord server, keep relevant discussions in the relevant `#dms-*` channels.
+  - [niri discord](https://discord.gg/ppWTpKmPgT)
+
+---
+
+<p style={{fontSize: '0.875rem', color: 'var(--ifm-color-emphasis-600)'}}>Looking for a pre-configured immutable OS? Check out <a href="https://github.com/zirconium-dev/zirconium/" style={{display: 'inline-flex', alignItems: 'center', gap: '0.25rem'}}><img src="/img/z.svg" alt="" style={{width: '1em', height: '1em', verticalAlign: 'middle'}} /> Zirconium</a>.</p>
