@@ -500,18 +500,19 @@ Keep `inputs.nixpkgs.follows` on the flake inputs so the cached builds match you
 
 ## Notes for package maintainers
 
-DMS, Dux Files, Dux Edit, Dux Calendar, and Dux Greeter no longer depend on a Quickshell package. Each one loads [dux-qt-runtime](https://github.com/duxlabs-dev/dux-qt-runtime), which you can ship in one of two ways. See [installing dux-qt-runtime](/docs/qtruntime/installation).
+If you package DMS, Dux Files, Dux Edit, Dux Calendar, or Dux Greeter, you can drop the Quickshell dependency. As of 2.2 they all use [dux-qt-runtime](https://github.com/duxlabs-dev/dux-qt-runtime).
 
-**Shared library (recommended).** Package dux-qt-runtime on its own and build the apps with the default `QTRUNTIME=0`. They `dlopen` `libdux-qt-runtime.so.0` at runtime, so all of them share one copy. The app binaries don't link Qt, so a Qt update only needs a dux-qt-runtime rebuild. Recipes for Fedora, openSUSE, Debian, Ubuntu, and Void are in [dux-repo](https://github.com/duxlabs-dev/dux-repo). On Arch, `dux-qt-runtime`, `-bin`, and `-git` are on the [AUR](https://aur.archlinux.org/packages/dux-qt-runtime).
+**We recommend packaging dux-qt-runtime separately.** Even if you ship all five apps, you'll only have one package to rebuild when Qt updates. The runtime uses private Qt APIs, so please rebuild it whenever `qt6-base`, `qt6-declarative`, or `qt6-wayland` changes.
 
-**Embedded.** Build with `QTRUNTIME=1`. The app builds the runtime from its `dux-qt-runtime` submodule and embeds it in the Go binary, then extracts it to the user's cache directory on first start. Every app carries its own copy, and every embedding package has to be rebuilt whenever the runtime does.
+Add a runtime dependency on the package that provides `libdux-qt-runtime.so.0` and pass `QTRUNTIME=0` when building the apps. Without that flag, `make` may embed a copy if it can't find the library on the build machine.
 
-An embedded copy always wins. Without one, the apps look next to their binary, then in the system library path.
+If you want to bundle the runtime, `QTRUNTIME=1` builds it from the `dux-qt-runtime` submodule and embeds it in the app binary. The app extracts it to the user's cache on first launch and always uses that copy, even if the system has a newer one. You'll need to rebuild each app whenever you update the runtime or Qt.
 
-- The runtime uses Qt private ABIs. Rebuild it on every `qt6-base`, `qt6-declarative`, and `qt6-wayland` update, whichever way you ship it.
-- A separate dux-qt-runtime package should set `-DDISTRIBUTOR` so crash reports name it, and build the crash handler with [cpptrace](https://github.com/jeremy-rifkin/cpptrace) where your distribution has it (`-DCRASH_HANDLER=OFF` where it doesn't).
-- Embedded builds turn the crash handler on when cpptrace is installed at build time. `make QTRUNTIME_CRASH=OFF qtruntime` turns it off.
-- [BUILD.md](https://github.com/duxlabs-dev/dux-qt-runtime/blob/master/BUILD.md) has every CMake flag and the runtime and development package split.
+When packaging the library, please set `-DDISTRIBUTOR` so we can tell which package a crash report came from. If your distro doesn't have [cpptrace](https://github.com/jeremy-rifkin/cpptrace), pass `-DCRASH_HANDLER=OFF`. Embedded builds enable the crash handler if they find cpptrace at build time. You can disable it with `make QTRUNTIME_CRASH=OFF qtruntime`.
+
+Our packaging for Fedora, openSUSE, Debian, Ubuntu, and Void is in [dux-repo](https://github.com/duxlabs-dev/dux-repo). For Arch, see [dux-qt-runtime](https://aur.archlinux.org/packages/dux-qt-runtime) on the AUR or the example below.
+
+[Build flags](https://github.com/duxlabs-dev/dux-qt-runtime/blob/master/BUILD.md) · [Package names and files](/docs/qtruntime/installation) · [Library search order](/docs/qtruntime/wrappers#go-apps)
 
 <details>
 <summary>Reference PKGBUILD for both modes</summary>
