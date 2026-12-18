@@ -8,17 +8,17 @@ description: Move DMS packages between stable releases and beta builds with dms 
 ## Usage
 
 ```bash
-dms switch beta                # dms, quickshell and dux-greeter to beta builds
+dms switch beta                # dms, dux-qt-runtime and dux-greeter to beta builds
 dms switch stable              # back to stable releases
 dms switch beta dux-calendar   # only the named packages
 dms switch stable -y           # no prompts
 ```
 
-Without package names, `dms`, `quickshell` and `dux-greeter` switch together. The greeter runs the shell's interface, so a greeter on a different channel than `dms` can break the login screen. Packages that are not installed are skipped.
+Without package names, `dms`, `dux-qt-runtime` and `dux-greeter` switch together. The greeter runs the shell's interface, so a greeter on a different channel than `dms` can break the login screen. Packages that are not installed are skipped.
 
-Name packages to switch only those: `dms`, `quickshell`, `dux-greeter`, `dux-calendar`, `dux-files`, `dux-search`.
+Name packages to switch only those: `dms`, `dux-qt-runtime` (or `runtime`), `dux-greeter`, `dux-calendar`, `dux-files`, `dux-search`.
 
-The command lists what will change and asks before doing anything. When `dms` or `quickshell` changes, the shell restarts at the end.
+The command lists what will change and asks before doing anything. When `dms` or `dux-qt-runtime` changes, the shell restarts at the end.
 
 ## Your settings
 
@@ -30,7 +30,7 @@ Before switching `dms`, the current settings, plugins, themes, session and cache
 
 `<channel>` is the channel you are leaving. The three newest backups per channel are kept. If the backup fails, nothing is switched.
 
-Only a change to `dms` takes a backup. Switching `quickshell`, `dms-greeter` or another package alone does not touch your settings, so no archive is written. The archives use the `dms backup` format and can be restored at any time with `dms backup restore <archive>`.
+Only a change to `dms` takes a backup. Switching `dux-qt-runtime`, `dux-greeter` or another package alone does not touch your settings, so no archive is written. The archives use the `dms backup` format and can be restored at any time with `dms backup restore <archive>`.
 
 Beta upgrades your settings the same way a new release would.
 
