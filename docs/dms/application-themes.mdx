@@ -59,11 +59,11 @@ The setting applies to every theme DMS generates: the shell, GTK, Qt, terminals,
 
 **Settings → Appearance → App theming → Portal & terminals** has two terminal options.
 
-**Opacity** makes the terminal background translucent while text stays opaque. DMS adds the terminal's own opacity setting to the theme file it generates. At 100 it writes nothing and your terminal config applies.
+**Opacity** lets DMS set the terminal background opacity, so the background is translucent while text stays opaque. It follows **Interface style → Surfaces → Opacity** by default, and **Override** gives terminals their own opacity. DMS adds the terminal's own opacity setting to the theme file it generates. With Opacity off it writes nothing and your terminal config applies.
 
 | Terminal | Applies |
 |---|---|
-| kitty | Live, in windows started after Opacity was first lowered. Already open windows need a restart, unless your `kitty.conf` sets `dynamic_background_opacity yes` |
+| kitty | Live, in windows started after DMS first wrote the opacity. Already open windows need a restart, unless your `kitty.conf` sets `dynamic_background_opacity yes` |
 | ghostty | Live. A `background-opacity` in your own config takes precedence |
 | alacritty | Live. A `[window] opacity` in your own config takes precedence |
 | foot | New windows only, since foot does not reload its config |
