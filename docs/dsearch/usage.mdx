@@ -336,6 +336,150 @@ dsearch search "*" --exif-lat-min 40.7 --exif-lat-max 40.8 \
   --exif-make Canon --sort exif_date
 ```
 
+## Semantic Search
+
+When `[semantic] enabled = true` is set in the [configuration](./configuration.mdx#semantic-search) and the embedding model is downloaded, `dsearch` can search files and caller-owned collections by meaning. Everything runs locally; the only network access is downloading model files from Hugging Face (pinned revisions and SHA-256 checksums).
+
+### Model Management
+
+Model commands work whether or not `dsearch serve` is running and whether or not `[semantic] enabled` is `true`.
+
+```bash
+# Check installed model towers (add --json for machine-readable output)
+dsearch model status
+dsearch model status --json
+
+# Download the default text tower
+dsearch model download
+
+# Download specific towers or all towers (text, image, audio)
+dsearch model download text image
+dsearch model download --all
+
+# Remove downloaded towers
+dsearch model remove image
+dsearch model remove --all
+```
+
+When the service is running, `dsearch model download` starts the download inside the daemon and streams progress updates; interrupting the CLI with `Ctrl+C` does not cancel the background download.
+
+### Service Status and Warm-Up
+
+These commands require the running service (`dsearch serve`):
+
+```bash
+# Show embedder state, loaded towers, device, collections, background indexing, and downloads
+dsearch semantic status
+dsearch semantic status --json
+
+# Pre-load model towers into memory (default: text)
+dsearch semantic warm
+dsearch semantic warm --tower text,image
+```
+
+### Searching by Meaning
+
+```bash
+# Merge semantic file matches with lexical results using Reciprocal Rank Fusion
+dsearch search "regular expressions" --semantic
+
+# Also search caller-owned collections (--collections implies --semantic)
+dsearch search "tired eyes" --collections shell.actions --collection-limit 5
+
+# JSON output includes semantic metadata, semantic_score on hits, and collection hits
+dsearch search "tired eyes" --semantic --collections shell.actions --json
+```
+
+Flags:
+- `--semantic` - Search by meaning and merge file hits via Reciprocal Rank Fusion (`1/(60+rank)`). Requires a running service with semantic search enabled; otherwise lexical results are returned with a warning or `semantic.available: false`.
+- `--collections` - Comma-separated collection names to search by meaning (implies `--semantic`).
+- `--collection-limit` - Maximum hits returned per collection (default `8`, maximum `1000`).
+
+Explicit sort orders (such as `--sort mtime`) are never rearranged by semantic fusion. File hits only join the merged ranking when a collection has at least 20 vectors and a hit stands at least 3 standard deviations above the collection mean for that query.
+
+### Managing Collections
+
+Collections store caller-owned items (`id`, `title`, `text`, `keywords`) for semantic lookup (for example launcher actions, settings, or apps). Both commands require the running service:
+
+```bash
+# Replace a collection from a JSON file or stdin (--json defaults to -)
+dsearch collections set shell.actions --json actions.json
+cat actions.json | dsearch collections set shell.actions --json -
+
+# Delete a collection and its vectors
+dsearch collections delete shell.actions
+```
+
+The input JSON may be either an array of items or an object with an `"items"` array:
+
+```json
+[
+  {
+    "id": "nightlight",
+    "title": "Night Light",
+    "text": "Warm screen colors that reduce blue light",
+    "keywords": ["eye strain", "tired eyes"]
+  }
+]
+```
+
+Unchanged items keep their existing embeddings. If the model is not yet installed, items are stored and embedded automatically once it becomes available. Collection names match `^[A-Za-z0-9][A-Za-z0-9._:-]{0,63}$`, the `files.*` prefix is reserved for the file indexer, and each collection holds up to `100000` items.
+
+### Unix Socket IPC Methods
+
+The daemon serves newline-delimited JSON over `$XDG_RUNTIME_DIR/dsearch-<pid>.sock`. Run `dsearch version --json` to inspect the active `socket` path and advertised `capabilities` (`["semantic", "collections"]`).
+
+| Method | Parameters | Notes |
+| --- | --- | --- |
+| `search` | `query`, `semantic: true`, `collections` (optional array), `collection_limit` (optional int) | There is no separate `collections.search` method; collection search runs through `search`. Passing `collections` without `semantic: true` returns an error. |
+| `collections.set` | `collection`, `items` | Replaces the collection. Returns `collection`, `total`, `embedded`, `removed`, `pending`. |
+| `collections.delete` | `collection` | Deletes the collection. Returns `collection`, `removed`. |
+| `semantic.status` | none | Returns `enabled`, `embedder`, `model`, `collections`, `pending`, `indexing`, `download`. |
+| `semantic.warm` | `modalities` (optional array, default `["text"]`) | Pre-loads towers (60s timeout). Returns `status: "warm"` and `embedder`. |
+| `model.status` | none | Returns `model` and `download`. |
+| `model.download` | `towers` (required non-empty array of `text`/`image`/`audio`) | Starts a background download. Returns `status: "download started"` and `towers`. |
+| `model.remove` | `towers` (required non-empty array) | Removes installed towers. Returns `status: "removed"` and `towers`. |
+| `subscribe` | `topics: ["model.progress"]` | Subscribes the connection to download progress events. |
+
+Example IPC requests:
+
+Search files and collections by meaning:
+
+```json
+{"id":1,"method":"search","params":{"query":"tired eyes","semantic":true,"collections":["shell.actions"],"collection_limit":3}}
+```
+
+Replace a collection:
+
+```json
+{"id":2,"method":"collections.set","params":{"collection":"shell.actions","items":[{"id":"nightlight","title":"Night Light","text":"Warm screen colors","keywords":["eye strain"]}]}}
+```
+
+Subscribe to download progress events:
+
+```json
+{"id":3,"method":"subscribe","params":{"topics":["model.progress"]}}
+```
+
+`model.progress` events carry `{"tower","bytes","total","state"}` (and optional `"error"`), ending with `{"state":"finished"}` or `{"state":"failed","error":"..."}`.
+
+### HTTP REST API Endpoints
+
+When HTTP is enabled (`http_enabled = true` or `dsearch serve --http`), the same operations are exposed without authentication:
+
+| Method & Path | Parameters / Body | Notes |
+| --- | --- | --- |
+| `GET /search` | `q`, `semantic=true`, `collections` (repeated or comma-separated), `collection_limit` | Passing `collections` without `semantic=true` returns HTTP `400`. |
+| `GET /semantic/status` | none | Returns embedder, model, collections, indexing, and download state. |
+| `POST /semantic/warm` | query `modalities` (optional, default `text`) | Pre-loads towers (25s timeout). |
+| `PUT /collections/{name}` | JSON body `{"items": [...]}` | Replaces the named collection. |
+| `DELETE /collections/{name}` | none | Deletes the named collection. |
+| `GET /model/status` | none | Returns model installation status and `download` state. |
+| `POST /model/download` | JSON body `{"towers": ["text"]}` | Starts a background download; poll `GET /semantic/status` or `GET /model/status` for progress. |
+| `POST /model/remove` | JSON body `{"towers": ["text"]}` | Removes the specified model towers. |
+
+Error statuses returned by semantic endpoints: `409 Conflict` when semantic search is disabled or a download is already running, `501 Not Implemented` when model management is unavailable, `503 Service Unavailable` when the model is unavailable, and `400 Bad Request` for invalid parameters.
+
 ## Configuration File
 
 Override the default config location:

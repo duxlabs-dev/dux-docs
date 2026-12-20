@@ -36,7 +36,12 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 ## Overview
 
-Dux Search works from the CLI, REST API, and DMS Spotlight launcher. It supports filename and content searches, fuzzy matching, and configurable indexes loaded into memory on demand.
+Dux Search works from the CLI, REST API, and DMS Spotlight launcher. It supports filename and content searches, fuzzy matching, optional local semantic search, and configurable indexes loaded into memory on demand.
+
+Key capabilities:
+- **Lexical & fuzzy search** - Fast filename, content, and EXIF metadata search powered by Bleve
+- **Configurable indexes** - Per-path depth limits, directory exclusions, hidden file handling, and real-time watching
+- **Semantic search (optional)** - Off by default; find files and caller-owned collections by meaning locally using `embeddinggemma-2` and ONNX Runtime
 
 ## Documentation
 
