@@ -45,7 +45,7 @@
     "@docusaurus/types": "^3.10.2",
     "@types/react-dom": "^19.3.0",
     "patch-package": "^8.0.1",
-    "typescript": "^7.0.2"
+    "typescript": "^7.1.2"
   },
   "browserslist": {
     "production": [
