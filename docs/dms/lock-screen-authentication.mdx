@@ -103,6 +103,25 @@ On NixOS, define the dedicated U2F-only PAM service declaratively, then select
 its generated path. Do not select the general `login` service as the Security
 Key PAM Source.
 
+## Face unlock
+
+DMS does not ship a face-recognition module. When `/etc/pam.d/dankshell-face` exists, the lock screen runs the face-only service in its own PAM conversation concurrently with the password prompt, like fingerprint. Whichever succeeds first unlocks; a failed or unavailable scan never blocks password entry, and typing stays live during a scan. `Escape` cancels an in-flight scan.
+
+A minimal face-only service looks like:
+
+```pam
+#%PAM-1.0
+auth     sufficient /usr/lib/security/pam_howdy.so
+auth     required   pam_deny.so
+account  required   pam_permit.so
+password required   pam_deny.so
+session  required   pam_permit.so
+```
+
+The dedicated scan starts on return activity after locking — moving the pointer, pressing a key, resuming, or opening the lid — not when the screen locks, and at most 3 automatic scans run per lock.
+
+If the primary PAM stack already contains a face module (`pam_howdy`, `pam_sentinel`, `pam_face`, `pam_gaze`, or `libbiopass_pam`, directly or in an included stack), DMS ignores `/etc/pam.d/dankshell-face` to avoid scanning twice and starts the primary stack on return activity instead. On NixOS, declare `/etc/pam.d/dankshell-face` with `security.pam.services."dankshell-face"` or `programs.dank-material-shell.lockscreen.faceAuth` (see [NixOS](./nixos.mdx)).
+
 ## Troubleshooting
 
 Keep a terminal available while testing PAM changes. If a factor appears
