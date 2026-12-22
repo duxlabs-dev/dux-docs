@@ -50,7 +50,6 @@ dms run [flags]
 **Flags**:
 - `-d, --daemon`: Run in daemon mode (detached from terminal)
 - `--session`: Session managed mode (for use with systemd or other session managers)
-- `--qs-child`: Run the UI on upstream Quickshell (`qs` on `PATH`) instead of dux-qt-base. Same as setting `DMS_QS_CHILD=1`. Unsupported, see [UI runtime](#ui-runtime)
 - `-h, --help`: Show help
 
 **Examples**:
@@ -73,20 +72,9 @@ dms run --session
 
 ### UI runtime
 
-The Qt Quick UI runs on dux-qt-base, loaded as a library inside the `dms` process. `dms run` looks for `libdux-qt-base.so.0` embedded in `dms`, next to the `dms` binary, then in the system library directories. If none is found, it refuses to start and asks you to install the `dux-qt-base` package.
+The Qt Quick UI runs on dux-qt-runtime, loaded as a library inside the `dms qs` child process. `dms run` looks for `libdux-qt-runtime.so.0` embedded in `dms`, next to the `dms` binary, then in the system library directories. If none is found, it refuses to start and asks you to install the `dux-qt-runtime` package.
 
-`--qs-child` runs upstream Quickshell as the UI process instead. This is unsupported: features that need dux-qt-base are missing or degrade to warnings. Use it only when dux-qt-base is not packaged for your system.
-
-```bash
-dms run --qs-child
-```
-
-In a systemd unit, add the flag to `ExecStart` or set the variable:
-
-```ini
-[Service]
-Environment=DMS_QS_CHILD=1
-```
+The old `--qs-child` option and `DMS_QS_CHILD` environment variable are no longer supported. Install dux-qt-runtime to run DMS.
 
 ### `dms restart`
 
@@ -210,7 +198,7 @@ systemctl --user enable --now dms
 DMS operates as a multi-process system with IPC communication:
 
 1. **DMS Backend Server** (Go): Handles IPC requests, plugin management, system monitoring, and CLI operations
-2. **UI Process** (`dms qs`): the Qt/QML runtime from dux-qt-base, loaded by the `dms` binary itself, that renders the shell interface (spawned as a child of the backend)
+2. **UI Process** (`dms qs`): the Qt/QML runtime from dux-qt-runtime, loaded by the `dms` binary itself, that renders the shell interface (spawned as a child of the backend)
 3. **IPC Layer**: Unix socket communication between backend and frontend
 4. **Plugins**: Optional processes that extend functionality
 
@@ -220,7 +208,7 @@ compositor (hyprland/sway/niri/etc)
 └── dms backend server
     ├── IPC server (Unix socket)
     ├── Plugin manager
-    └── dms qs (UI child process, dux-qt-base)
+    └── dms qs (UI child process, dux-qt-runtime)
         └── Connects to parent via IPC
 ```
 
@@ -230,12 +218,12 @@ When you run `dms run`, the backend server starts first, creates the IPC socket,
 
 ### DMS Won't Start
 
-Check that the dux-qt-base runtime is found. Without `libdux-qt-base.so.0`, `dms run` refuses to start:
+Check that dux-qt-runtime is found. Without `libdux-qt-runtime.so.0`, `dms run` refuses to start:
 ```bash
 dms doctor
 ```
 
-If **Quickshell** shows **Not installed**, install the `dux-qt-base` package (`libdux-qt-base0` on Debian, Ubuntu and openSUSE). Distro packages pull it in automatically. See [UI runtime](#ui-runtime).
+If **Quickshell** shows **Not installed**, install the `dux-qt-runtime` package (`libdux-qt-runtime0` on Debian, Ubuntu and openSUSE). Distro packages pull it in automatically. See [UI runtime](#ui-runtime).
 
 Check for conflicting processes:
 ```bash
@@ -274,17 +262,6 @@ Verify the service file has correct paths:
 ```bash
 systemctl --user cat dms.service
 ```
-
-## Integration with Compositor
-
-DMS is designed to work with Wayland compositors. The process management commands ensure DMS runs cleanly within the compositor's session:
-
-- **Hyprland**: Use `hl.exec_once("dms run")` in `hyprland.lua` for autostart
-- **Sway**: Use `exec` for autostart
-- **Niri**: Use `spawn-at-startup` for autostart
-- **mangowm**: Use `exec_once` for autostart
-
-When the compositor exits, the DMS backend should automatically terminate, which will also kill its UI child process. If processes don't clean up properly, run `dms kill` before logging out.
 
 ## Command Reference
 

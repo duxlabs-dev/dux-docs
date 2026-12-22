@@ -1,0 +1,69 @@
+---
+title: NixOS Installation
+description: Install and configure Dux Files on NixOS using native nixpkgs
+sidebar_position: 3
+---
+
+import Hero from '@site/src/components/Hero';
+
+<Hero
+  asciiArt={`██████╗ ██╗   ██╗██╗  ██╗     ███████╗██╗██╗     ███████╗███████╗
+██╔══██╗██║   ██║╚██╗██╔╝     ██╔════╝██║██║     ██╔════╝██╔════╝
+██║  ██║██║   ██║ ╚███╔╝      █████╗  ██║██║     █████╗  ███████╗
+██║  ██║██║   ██║ ██╔██╗      ██╔══╝  ██║██║     ██╔══╝  ╚════██║
+██████╔╝╚██████╔╝██╔╝ ██╗     ██║     ██║███████╗███████╗███████║
+╚═════╝  ╚═════╝ ╚═╝  ╚═╝     ╚═╝     ╚═╝╚══════╝╚══════╝╚══════╝`}
+  hideTitle={true}
+/>
+
+Use the `programs.dux-files` module included in NixOS 26.11 for a system-wide installation. For a per-user installation with home-manager, see the [upstream flake guide](./nixos-flake.mdx).
+
+NixOS 26.11 ships the Dux 2.1 series, which uses Quickshell from nixpkgs.
+
+## Installation
+
+Add this to your NixOS configuration:
+
+```nix
+programs.dux-files.enable = true;
+```
+
+The module installs the app, registers its D-Bus services, and enables polkit by default. Rebuild with `sudo nixos-rebuild switch`, then open Dux Files from the application launcher or run `dfiles`.
+
+## Start at Login
+
+To keep a background instance ready to open folders and answer file chooser requests, enable the packaged `dfiles.service`:
+
+```nix
+programs.dux-files = {
+  enable = true;
+  systemd.enable = true;
+};
+```
+
+The service is off by default. When enabled, it starts hidden with `graphical-session.target` and inherits the systemd user session's `PATH`. If your compositor uses another target for session startup, set `programs.dux-files.systemd.target` to that target. Set `systemd.restartIfChanged = false` to skip automatic restarts when switching to a new NixOS configuration.
+
+After rebuilding, check the service with `systemctl --user status dfiles.service`.
+
+## Use Dux Files for Open and Save Dialogs
+
+Enable the portal backend and select it for file chooser requests:
+
+```nix
+programs.dux-files = {
+  enable = true;
+  portal.enable = true;
+};
+
+xdg.portal.config.common."org.freedesktop.impl.portal.FileChooser" = [ "dfiles" ];
+```
+
+`portal.enable` defaults to `false`. Setting it to `true` enables XDG Desktop Portal and registers the Dux Files backend. If your desktop uses its own portal configuration, set the file chooser preference in that desktop's entry under `xdg.portal.config` and keep its existing mappings for other portals.
+
+After rebuilding, log out and back in or run `systemctl --user restart xdg-desktop-portal.service` to reload the preference. Check it with `dfiles portal status`. See [Desktop Integration](./desktop-integration.mdx#open-and-save-dialogs) for which apps use portal dialogs.
+
+## Package Override
+
+The module defaults to `pkgs.dux-files`. Set `programs.dux-files.package` to use another build. If you enable systemd startup or the portal, the selected package needs to ship the corresponding unit or portal files.
+
+See the [nixpkgs module source](https://github.com/NixOS/nixpkgs/blob/nixos-26.11/nixos/modules/programs/dux-files.nix) for all options.

@@ -26,7 +26,7 @@ import Head from '@docusaurus/Head';
 <meta property="og:title" content="Dux Edit" />
 <meta property="og:site_name" content="Dux Edit" />
 <meta name="application-name" content="Dux Edit" />
-<meta name="description" content="Dux Edit is a free, open-source text and document editor for Linux with tabs, syntax highlighting, Markdown preview, spellcheck, find and replace, crash recovery and plugins, built with Go and dux-qt-base." />
+<meta name="description" content="Dux Edit is a free, open-source text and document editor for Linux with tabs, syntax highlighting, Markdown preview, spellcheck, find and replace, crash recovery and plugins, built with Go and dux-qt-runtime." />
 <script type="application/ld+json">{JSON.stringify({
 '@context': 'https://schema.org',
 '@type': 'SoftwareApplication',
@@ -41,9 +41,9 @@ offers: {'@type': 'Offer', price: '0', priceCurrency: 'USD'},
 
 # Dux Edit
 
-Dux Edit is a standalone text editor for Linux. Use it for notes, config files, scripts, and Markdown. It follows the [(DMS)Dux Modular Shell](https://github.com/duxlabs-dev/dux-shell) theme when available and can be used alongside the DMS notepad. It also works without DMS on other Linux desktops. Run it with `dux-edit` or `dedit`.
+Dux Edit is a standalone text editor for Linux. Use it for notes, config files, scripts, and Markdown. It follows the [(DMS)Dux Modular Shell](https://github.com/duxlabs-dev/dux-shell) theme when available and can be used alongside the DMS notepad. It also works without DMS on other Linux desktops. Run it with `dedit`.
 
-Built with Qt and [Go](https://go.dev/), using [dux-qt-base](../qtbase/index.mdx) for the UI. The core is pure Go with no cgo.
+Built with Qt and [Go](https://go.dev/), using [dux-qt-runtime](../qtruntime/index.mdx) for the UI. The core is pure Go with no cgo.
 
 <figure style={{ textAlign: 'center' }}>
   <ThemedImage
@@ -79,7 +79,7 @@ Built with Qt and [Go](https://go.dev/), using [dux-qt-base](../qtbase/index.mdx
 
 ## Documentation
 
-- [Installation](./installation.mdx) - Build and install `dux-edit`, with its desktop entry and polkit policy
+- [Installation](./installation.mdx) - Build and install `dedit`, with its desktop entry and polkit policy
 - [Usage](./usage.mdx) - CLI commands, opening files at a line, drafts and recovery, importing DMS notes
 - [Keyboard](./keyboard.mdx) - Every shortcut
 - [Settings](./settings.mdx) - Configure the editor, appearance, spellcheck and plugins

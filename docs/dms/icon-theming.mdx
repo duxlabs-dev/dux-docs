@@ -91,7 +91,7 @@ The installed theme is never modified. DMS writes a small theme named `<Theme>-d
 
 ### Dux Icons
 
-[Dux Icons](../dicons/index.mdx) is an icon theme generated from your colors. It sets each app's own icon on a tile and draws folders and file types itself. Once `dux-icons` is installed (on your `PATH` or in `~/.local/bin`), it shows up in the **Theme** dropdown and DMS builds it in-process on every wallpaper or theme change and when an app is installed or removed. When none of the colors, options, apps or installed icons changed, the rebuild is skipped.
+[Dux Icons](../dicons/index.mdx) is an icon theme generated from your colors. It sets each app's own icon on a tile and draws folders and file types itself. It is built into DMS, so there is no package to install: pick it in the **Theme** dropdown and DMS builds it in-process on every wallpaper or theme change and when an app is installed or removed. When none of the colors, options, apps or installed icons changed, the rebuild is skipped.
 
 The bar's running apps, focused app and apps dock, and notifications, show each app icon without its tile, since the tile is too small to read at that size. The dock, launcher and control center keep it. In Themed, Monochrome and Glass, those tile-free glyphs are light in dark mode and dark in light mode, in your theme hue or near-gray. Launcher folders take the same shape as the app tiles.
 
@@ -99,7 +99,7 @@ With Dux Icons picked, the card shows these options in place of the folder toggl
 
 | Option | Does |
 |--------|------|
-| **Icon shape** | The tile outline: circle, squircle (default), rounded square, square, hexagon, cookie or clover |
+| **Icon shape** | The tile outline: circle, squircle (default), rounded square, square, hexagon, cookie or clover. None leaves app icons without a tile, so in Color each app keeps its own icon while folders and file types stay Dux Icons |
 | **App icon style** | **Color** (default) keeps each app's artwork in its own colors. **Tinted** repaints each app's icon in two tones of its tile. **Themed** draws every app as a one-color glyph on a tile in your theme color. **Monochrome** does the same on a near-gray tile, and launcher folders turn gray to match. **Glass** draws the glyph on a see-through, theme-tinted glass tile with its own sheen and rim |
 | **Tile finish** | **Flat**, **Shaded** (a soft gradient), **Highlight** (a thin rim just inside each tile's edge, lit at the top, the default), or **Shaded + highlight**. Glass app tiles keep their own sheen and rim |
 | **Finish strength** | How strong the shading and highlight are, from 0 to 100. Off uses the default strength. With Glass, it also sets how frosted the glass tiles are, from clear to frosted. The glass never gets so clear that its glyph becomes hard to read |
@@ -180,9 +180,6 @@ sudo pacman -S papirus-icon-theme
 
 # Arch - Adwaita (usually pre-installed)
 sudo pacman -S adwaita-icon-theme
-
-# Flatpak icon themes (available to all apps)
-flatpak install flathub org.kde.PaplirusIconTheme
 ```
 
 ## Qt6ct Platform Theme
@@ -254,9 +251,6 @@ Flatpak applications use icon themes from the Flatpak runtime:
 ```bash
 # List available icon theme extensions
 flatpak search icon
-
-# Install Papirus for Flatpak apps
-flatpak install flathub org.kde.PaplirusIconTheme
 ```
 
 ## Verifying Your Configuration
@@ -336,14 +330,6 @@ ls /usr/share/icons/
 
 # Check user icon themes
 ls ~/.local/share/icons/
-```
-
-### Flatpak apps using different icons
-
-Flatpak applications run in a sandboxed environment and may not see your system icon themes. Install icon themes via Flatpak:
-
-```bash
-flatpak install flathub org.kde.PaplirusIconTheme
 ```
 
 ## Platform Theme Comparison

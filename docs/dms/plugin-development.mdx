@@ -29,7 +29,7 @@ cd dux-shell/quickshell
 
 # Generate QML language server config (run again after a reboot)
 dms qs tooling -p .
-# With an older dux-qt-base that lacks `tooling`: rm -f .qmlls.ini && touch .qmlls.ini && dms qs -p .  (Ctrl+C after it starts)
+# With an older dux-qt-runtime that lacks `tooling`: rm -f .qmlls.ini && touch .qmlls.ini && dms qs -p .  (Ctrl+C after it starts)
 
 # Create your plugins here
 mkdir -p dms-plugins/MyPlugin
@@ -174,7 +174,7 @@ PluginSettings {
 ### 5. Load It
 
 1. Open DMS Settings → Plugins
-2. Click "Scan for Plugins"
+2. Click **Scan**
 3. Toggle your plugin on
 4. Add to bar widget list
 5. Restart shell: `dms restart`

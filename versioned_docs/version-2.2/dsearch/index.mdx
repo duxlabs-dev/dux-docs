@@ -1,0 +1,54 @@
+---
+title: Dux Search
+description: Native file system search with fuzzy search capabilities
+sidebar_position: 1
+image: img/dsearch.png
+---
+
+import Hero from '@site/src/components/Hero';
+import ThemedImage from '@theme/ThemedImage';
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+<Hero
+  asciiArt={`██████╗ ██╗   ██╗██╗  ██╗     ███████╗███████╗ █████╗ ██████╗  ██████╗██╗  ██╗
+██╔══██╗██║   ██║╚██╗██╔╝    ██╔════╝██╔════╝██╔══██╗██╔══██╗██╔════╝██║  ██║
+██║  ██║██║   ██║ ╚███╔╝     ███████╗█████╗  ███████║██████╔╝██║     ███████║
+██║  ██║██║   ██║ ██╔██╗     ╚════██║██╔══╝  ██╔══██║██╔══██╗██║     ██╔══██║
+██████╔╝╚██████╔╝██╔╝ ██╗    ███████║███████╗██║  ██║██║  ██║╚██████╗██║  ██║
+╚═════╝  ╚═════╝ ╚═╝  ╚═╝     ╚══════╝╚══════╝╚═╝  ╚═╝╚═╝  ╚═╝ ╚═════╝╚═╝  ╚═╝`}
+/>
+
+# Dux Search
+
+`dsearch` is a native file system search tool with configurable indexes and a CLI + REST API for searching files with various parameters.
+
+<figure style={{ textAlign: 'center' }}>
+  <ThemedImage
+    alt="Dux Search"
+    sources={{
+      light: useBaseUrl('/img/dsearchlight.png'),
+      dark: useBaseUrl('/img/dsearch.png'),
+    }}
+    style={{ maxWidth: '600px', width: '100%' }}
+  />
+  <figcaption>Dux Search file search interface</figcaption>
+</figure>
+
+## Overview
+
+Dux Search works from the CLI, REST API, and DMS Spotlight launcher. It supports filename and content searches, fuzzy matching, and configurable indexes loaded into memory on demand.
+
+## Documentation
+
+- [Installation](./installation.mdx) - Detailed setup instructions and requirements
+- [Configuration](./configuration.mdx) - Configuration options
+- [Usage](./usage.mdx) - Learn CLI commands and API endpoints
+
+## Contributing
+
+- **Source Code**: [GitHub Repository](https://github.com/duxlabs-dev/dux-search)
+- **Issues**: Report bugs and request features on GitHub
+
+## License
+
+`dsearch` is released under the MIT License. See the [LICENSE](https://github.com/duxlabs-dev/dux-search/blob/master/LICENSE) file for details.

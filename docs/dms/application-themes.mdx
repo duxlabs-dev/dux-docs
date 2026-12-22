@@ -59,11 +59,11 @@ The setting applies to every theme DMS generates: the shell, GTK, Qt, terminals,
 
 **Settings → Appearance → App theming → Portal & terminals** has two terminal options.
 
-**Opacity** makes the terminal background translucent while text stays opaque. DMS adds the terminal's own opacity setting to the theme file it generates. At 100 it writes nothing and your terminal config applies.
+**Opacity** lets DMS set the terminal background opacity, so the background is translucent while text stays opaque. It follows **Interface style → Surfaces → Opacity** by default, and **Override** gives terminals their own opacity. DMS adds the terminal's own opacity setting to the theme file it generates. With Opacity off it writes nothing and your terminal config applies.
 
 | Terminal | Applies |
 |---|---|
-| kitty | Live, in windows started after Opacity was first lowered. Already open windows need a restart, unless your `kitty.conf` sets `dynamic_background_opacity yes` |
+| kitty | Live, in windows started after DMS first wrote the opacity. Already open windows need a restart, unless your `kitty.conf` sets `dynamic_background_opacity yes` |
 | ghostty | Live. A `background-opacity` in your own config takes precedence |
 | alacritty | Live. A `[window] opacity` in your own config takes precedence |
 | foot | New windows only, since foot does not reload its config |
@@ -155,15 +155,6 @@ color12  {{dank16.color12.default.hex}}
 color13  {{dank16.color13.default.hex}}
 color14  {{dank16.color14.default.hex}}
 color15  {{dank16.color15.default.hex}}
-```
-
-#### Migration
-
-Update custom Matugen templates from the old format:
-
-```diff
-- {{dank16.color0.hex}}
-+ {{dank16.color0.default.hex}}
 ```
 
 
@@ -430,7 +421,7 @@ ColorScheme=DankMatugen
 
 ## Browsers
 
-**Settings → Wallpaper & colors → App theming → Browsers** has two switches. Both are off by default, because each one changes setup that belongs to the browser rather than to DMS. Turning a switch off undoes what it did.
+**Settings → Appearance → App theming → Browsers** has two switches. Both are off by default, because each one changes setup that belongs to the browser rather than to DMS. Turning a switch off undoes what it did.
 
 ### Chromium Browsers
 

@@ -1,0 +1,139 @@
+---
+title: NixOS Installation
+description: Install and configure Dux Search on NixOS using native nixpkgs
+sidebar_position: 4
+---
+
+import Hero from '@site/src/components/Hero';
+
+<Hero
+  asciiArt={`██████╗ ██╗   ██╗██╗  ██╗     ███████╗███████╗ █████╗ ██████╗  ██████╗██╗  ██╗
+██╔══██╗██║   ██║╚██╗██╔╝    ██╔════╝██╔════╝██╔══██╗██╔══██╗██╔════╝██║  ██║
+██║  ██║██║   ██║ ╚███╔╝     ███████╗█████╗  ███████║██████╔╝██║     ███████║
+██║  ██║██║   ██║ ██╔██╗     ╚════██║██╔══╝  ██╔══██║██╔══██╗██║     ██╔══██║
+██████╔╝╚██████╔╝██╔╝ ██╗    ███████║███████╗██║  ██║██║  ██║╚██████╗██║  ██║
+╚═════╝  ╚═════╝ ╚═╝  ╚═╝     ╚══════╝╚══════╝╚═╝  ╚═╝╚═╝  ╚═╝ ╚═════╝╚═╝  ╚═╝`}
+  hideTitle={true}
+/>
+
+NixOS 26.11 provides the `programs.dux-search` module in nixpkgs. On 26.05, the module is named `programs.dsearch`. The old name remains a deprecated alias on 26.11.
+
+## Installation
+
+### 1. Enable Dux Search
+
+In your NixOS configuration, enable Dux Search:
+
+```nix
+programs.dux-search.enable = true;
+```
+
+After rebuilding, the `dsearch` command is available system-wide. The module starts `dsearch.service` with each user's `default.target`.
+
+## Configuration Options
+
+### Basic Configuration
+
+```nix
+programs.dux-search = {
+  enable = true;
+
+  # Use a custom package (optional)
+  package = pkgs.dux-search;
+
+  # Systemd service configuration
+  systemd = {
+    enable = true;               # Enable systemd user service
+    target = "default.target";   # Start with user session
+  };
+};
+```
+
+### Systemd Service Options
+
+The NixOS module configures a systemd user service. You can customize when it starts:
+
+```nix
+programs.dux-search = {
+  enable = true;
+
+  systemd = {
+    enable = true;
+    target = "graphical-session.target";  # Only start in graphical sessions
+  };
+};
+```
+
+### Using Flake Package with NixOS Module
+
+You can use the package from the Dux Search flake while still using the native NixOS module. This allows you to get quicker updates while keeping the module configuration.
+
+First, add the flake input to your `flake.nix`:
+
+```nix title="flake.nix"
+{
+  inputs = {
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
+
+    dsearch = {
+      url = "github:duxlabs-dev/dux-search";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+  };
+}
+```
+
+Then use the flake package with the native module:
+
+```nix
+programs.dux-search = {
+  enable = true;
+  package = inputs.dsearch.packages.${pkgs.stdenv.hostPlatform.system}.default;
+  systemd.enable = false;
+};
+```
+
+:::warning[Flake package differences]
+
+The native NixOS module uses `dsearch.service` for automatic startup. The flake package omits that unit, so the example sets `systemd.enable = false`. Run `dsearch serve` to start it manually. Use the nixpkgs package for automatic startup with the native module.
+
+:::
+
+:::tip[Per-user installs]
+For a per-user install, use the [home-manager flake installation](./nixos-flake.mdx).
+:::
+
+## Rebuilding
+
+After making configuration changes, rebuild your system:
+
+```bash
+sudo nixos-rebuild switch
+```
+
+## Troubleshooting
+
+### Service doesn't start automatically
+
+Make sure you have `systemd.enable = true` set:
+
+```nix
+programs.dux-search = {
+  enable = true;
+  systemd.enable = true;
+};
+```
+
+### Binary not found
+
+Ensure Dux Search is properly installed:
+
+```nix
+programs.dux-search.enable = true;
+```
+
+## Next Steps
+
+- Learn more about [Configuration](./configuration.mdx) options
+- Explore [Usage](./usage.mdx) guide for CLI and API usage
+- Check out [Dux Modular Shell integration](../dms/overview.mdx)

@@ -1,0 +1,59 @@
+---
+title: Dux GOP
+description: System and process monitoring with a TUI, CLI, and REST API
+sidebar_position: 1
+image: img/dgop.png
+---
+
+import Hero from '@site/src/components/Hero';
+import ThemedImage from '@theme/ThemedImage';
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+<Hero
+  asciiArt={`██████╗ ██╗   ██╗██╗  ██╗      ██████╗  ██████╗ ██████╗ 
+██╔══██╗██║   ██║╚██╗██╔╝     ██╔════╝ ██╔═══██╗██╔══██╗
+██║  ██║██║   ██║ ╚███╔╝      ██║  ███╗██║   ██║██████╔╝
+██║  ██║██║   ██║ ██╔██╗      ██║   ██║██║   ██║██╔═══╝ 
+██████╔╝╚██████╔╝██╔╝ ██╗     ╚██████╔╝╚██████╔╝██║     
+╚═════╝  ╚═════╝ ╚═╝  ╚═╝      ╚═════╝  ╚═════╝ ╚═╝     `}
+/>
+
+# Dux GOP
+
+`dgop` (Dux Go Process Status) monitors system and process metrics through a TUI, CLI, and REST API.
+
+<figure style={{ textAlign: 'center' }}>
+  <ThemedImage
+    alt="DGOP Preview"
+    sources={{
+      light: useBaseUrl('/img/dgoplight.png'),
+      dark: useBaseUrl('/img/dgop.png'),
+    }}
+    style={{ maxWidth: '600px', width: '100%' }}
+  />
+  <figcaption>dgop tui interface</figcaption>
+</figure>
+
+## Features
+
+- top-like TUI
+- CPU, GPU, memory, process, network, and disk metrics
+- Cursor-based sampling over an interval you choose
+- REST API with an OpenAPI 3.1 specification
+- cli to query any metric, in human-readable or machine-readable formats
+- mix and match different metrics under a single `meta` call
+
+## Documentation
+
+- [Installation](./installation.mdx) - Detailed setup instructions and requirements
+- [Configuration](./configuration.mdx) - Configuration options
+- [Usage](./usage.mdx) - Learn CLI commands and API endpoints
+
+## Contributing
+
+- **Source Code**: [GitHub Repository](https://github.com/duxlabs-dev/dux-gop)
+- **Issues**: Report bugs and request features on GitHub
+
+## License
+
+`dgop` is released under the MIT License. See the [LICENSE](https://github.com/duxlabs-dev/dux-gop/blob/master/LICENSE) file for details.

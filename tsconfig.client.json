@@ -14,5 +14,5 @@
     "lib": ["DOM"],
     "skipLibCheck": true
   },
-  "include": ["src/ImageRenderers.tsx", "src/components/ExpressiveShape/paths.ts"]
+  "include": ["src/ImageRenderers.tsx", "src/components/ExpressiveShape/paths.ts", "src/components/TeddyDamage/art.ts", "src/components/TeddyDamage/bboss.ts", "src/components/TeddyDamage/noto.ts", "src/components/TeddyDamage/cigar.ts"]
 }

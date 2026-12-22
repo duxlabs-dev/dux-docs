@@ -43,7 +43,7 @@ From a checkout without installing, `go run ./cmd/dux-icons` takes the same opti
 | `--back HEX` | Folder back color, default is a darker `--tile` |
 | `--app-style NAME` | How app icons are drawn: `color` keeps each app's artwork in its own colors, `tinted` repaints it in tones between its tile and glyph colors, `themed` and `monochrome` draw each app as a one-color glyph on its tile, `glass` draws that glyph on a see-through glass tile |
 | `--auto-cutout`, `--no-auto-cutout` | In `themed`, `monochrome` and `glass`, cut a one-color glyph out of a bitmap logo when no tiles file supplies one. On by default |
-| `--shape NAME` | Tile shape: `circle`, `squircle`, `rounded`, `square`, `hexagon`, `cookie` or `clover` |
+| `--shape NAME` | Tile shape: `circle`, `squircle`, `rounded`, `square`, `hexagon`, `cookie` or `clover`, or `none` for app icons without a tile |
 | `--gradient`, `--no-gradient` | Shade the tile from lighter at the top to darker at the bottom, or keep it flat |
 | `--files-style NAME` | `standard` puts files and folders on the tile like every other icon. `color` draws colored folders and gives each file type its own color |
 | `--tiles FILE` | JSON file that gives app icons their own tile colors, see [Tiles File](#tiles-file) |

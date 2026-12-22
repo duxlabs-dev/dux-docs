@@ -43,8 +43,11 @@ Dux Modular Shell supports the following plugin types, defined in `plugin.json`.
 | Dash tab | `dash` | `dash-tab` | [Browse](/plugins?type=dash-tab) |
 | Dash card | `dashCard` | `dash-card` | [Browse](/plugins?type=dash-card) |
 | Lyrics provider | `lyrics` | `lyrics-provider` | [Browse](/plugins?type=lyrics-provider) |
+| Dux Edit plugin | `editor` (in `components`) | `dux-edit` | [Browse](/plugins?type=dux-edit) |
 | Icon folder recipes | `iconFolders` | | |
 | Composite | `composite` | one per surface | |
+
+A Dux Edit plugin runs in [Dux Edit](../dedit/plugins.mdx), not in the shell. The DMS plugin store (DMS &ge; 2.2.0) installs it into Dux Edit's plugin folder, and you turn it on in Dux Edit under Settings → Plugins.
 
 ### 1. Bar Widget (`type: "widget"`)
 
@@ -221,7 +224,7 @@ The lockfile covers DMS-managed Git plugins. It does not include system plugins,
 ### Enable Plugin
 
 1. Open **Settings → Plugins**
-2. Click **Scan for Plugins**
+2. Click **Scan**
 3. Toggle the plugin on
 4. Add to bar layout if applicable
 5. Restart shell: `dms restart`
@@ -412,7 +415,7 @@ See [Contributing to the Registry](../contributing-registry.mdx) for submission 
 **Plugin not detected:**
 - Verify `plugin.json` syntax with `jq .`
 - Check directory is in `~/.config/dms/plugins/`
-- Click "Scan for Plugins" in Settings
+- Click **Scan** in Settings
 
 **Plugin won't load:**
 - Check logs: `dms kill && dms run` from terminal

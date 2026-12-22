@@ -507,14 +507,14 @@ Enabling `dms-greeter` will replace your current display manager.
 
 ### Manual installation (no package)
 
-Prefer your distro package when available (see the sections above). If your distro has no `dux-greeter` package, install `greetd` and dux-qt-base, the Dux build of Quickshell that runs the UI (`dux-qt-base`, or `libdux-qt-base0` on openSUSE, Debian and Ubuntu; see the [Dux repository](../repo/index.mdx#core-framework)), then grab the prebuilt binary from the latest release. The greeter refuses to start without dux-qt-base, and the release binary does not embed it:
+Prefer your distro package when available (see the sections above). If your distro has no `dux-greeter` package, install `greetd` and dux-qt-runtime, the Dux build of Quickshell that runs the UI (`dux-qt-runtime`, or `libdux-qt-runtime0` on openSUSE, Debian and Ubuntu; see the [Dux repository](../repo/index.mdx#core-framework)), then grab the prebuilt binary from the latest release. The greeter refuses to start without dux-qt-runtime, and the release binary does not embed it:
 
 ```bash
 curl -fsSL https://github.com/duxlabs-dev/dux-greeter/releases/latest/download/dms-greeter-linux-amd64.tar.gz | tar -xz
 sudo install -Dm755 dms-greeter-linux-amd64 /usr/local/bin/dms-greeter
 ```
 
-Or build it from source (requires go and make). `make` uses the installed dux-qt-base library. When none is installed, it builds it from the `dux-qt-base` submodule (needs CMake, Ninja and its [build dependencies](../qtbase/installation.mdx#build-from-source)) and embeds it in `dms-greeter`:
+Or build it from source (requires go and make). `make` uses the installed dux-qt-runtime library. When none is installed, it builds it from the `dux-qt-runtime` submodule (needs CMake, Ninja and its [build dependencies](../qtruntime/installation.mdx#build-from-source)) and embeds it in `dms-greeter`:
 
 ```bash
 git clone --recurse-submodules https://github.com/duxlabs-dev/dux-greeter.git

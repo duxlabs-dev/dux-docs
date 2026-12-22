@@ -57,7 +57,7 @@ Submit plugins and themes to the [dms-plugin-registry](https://github.com/duxlab
 |-------|----------|-------------|
 | `id` | Yes | Unique identifier in camelCase (e.g., `worldClock`). Must match your `plugin.json` |
 | `name` | Yes | Display name. Must match your `plugin.json` |
-| `capabilities` | Yes | Plugin types, used by the directory's Type filter: `dankbar-widget`, `control-center`, `launcher`, `daemon`, `desktop-widget`, `dash-tab`, `dash-card`, `lyrics-provider`. Types declared in your `plugin.json` (`type`, `components` or `lyrics`) are added automatically. Extra free-form entries are allowed |
+| `capabilities` | Yes | Plugin types, used by the directory's Type filter: `dankbar-widget`, `control-center`, `launcher`, `daemon`, `desktop-widget`, `dash-tab`, `dash-card`, `lyrics-provider`. A [Dux Edit plugin](./dedit/plugins.mdx) uses `dux-edit` and goes in `edit/plugins/` instead of `plugins/`; the plugin store installs it into Dux Edit instead of the shell. Types declared in your `plugin.json` (`type`, `components` or `lyrics`) are added automatically. Extra free-form entries are allowed |
 | `category` | Yes | One of: `utilities`, `monitoring`, `system`, `appearance`, `productivity`, `media`, `networking` |
 | `repo` | Yes | Full GitHub URL to your plugin repository |
 | `path` | No | Subdirectory path if plugin is in a monorepo |
@@ -67,6 +67,7 @@ Submit plugins and themes to the [dms-plugin-registry](https://github.com/duxlab
 | `compositors` | Yes | Supported compositors: `["niri", "hyprland"]`, `["any"]` |
 | `distro` | Yes | Supported distributions: `["any"]`, `["fedora"]`, `["arch"]`, etc. |
 | `screenshot` | No | Direct URL to a screenshot image |
+| `requires_dux_edit` | No | Dux Edit plugins only: the Dux Edit version needed, e.g. `">=0.2.4"` |
 | `i18n` | No | `true` once approved for central translation - see [Plugin Translations](#plugin-translations). Not for initial submissions |
 
 :::warning[Important]
