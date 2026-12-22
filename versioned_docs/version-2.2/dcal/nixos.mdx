@@ -1,0 +1,52 @@
+---
+title: NixOS Installation
+description: Install and configure Dux Calendar on NixOS using native nixpkgs
+sidebar_position: 3
+---
+
+import Hero from '@site/src/components/Hero';
+
+<Hero
+  asciiArt={`██████╗ ██╗   ██╗██╗  ██╗     ██████╗  █████╗ ██╗     ███████╗███╗   ██╗██████╗  █████╗ ██████╗
+██╔══██╗██║   ██║╚██╗██╔╝    ██╔════╝ ██╔══██╗██║     ██╔════╝████╗  ██║██╔══██╗██╔══██╗██╔══██╗
+██║  ██║██║   ██║ ╚███╔╝     ██║     ███████║██║     █████╗  ██╔██╗ ██║██║  ██║███████║██████╔╝
+██║  ██║██║   ██║ ██╔██╗     ██║     ██╔══██║██║     ██╔══╝  ██║╚██╗██║██║  ██║██╔══██║██╔══██╗
+██████╔╝╚██████╔╝██╔╝ ██╗    ╚██████╗██║  ██║███████╗███████╗██║ ╚████║██████╔╝██║  ██║██║  ██║
+╚═════╝  ╚═════╝ ╚═╝  ╚═╝     ╚═════╝╚═╝  ╚═╝╚══════╝╚══════╝╚═╝  ╚═══╝╚═════╝ ╚═╝  ╚═╝╚═╝  ╚═╝`}
+  hideTitle={true}
+/>
+
+Use the `programs.dux-calendar` module included in NixOS 26.11 to install Dux Calendar and its Quickshell runtime.
+
+NixOS 26.11 ships the Dux 2.1 series, which uses Quickshell from nixpkgs.
+
+## Installation
+
+Add this to your NixOS configuration:
+
+```nix
+programs.dux-calendar.enable = true;
+```
+
+Rebuild with `sudo nixos-rebuild switch`, then open Dux Calendar from your application launcher or run `dcal`.
+
+## Start at Login
+
+To sync accounts and show reminders in the background, enable the packaged `dcal.service` in your NixOS configuration:
+
+```nix
+programs.dux-calendar = {
+  enable = true;
+  systemd.enable = true;
+};
+```
+
+The service is off by default. When enabled, it starts the calendar hidden with `graphical-session.target`. If your compositor uses another target for session startup, set `programs.dux-calendar.systemd.target` to that target. Set `systemd.restartIfChanged = false` to skip automatic restarts when switching to a new NixOS configuration.
+
+If you enable the service, leave **Start at login** off in the app to avoid a second autostart entry. After rebuilding, check the service with `systemctl --user status dcal.service`.
+
+## Package Overrides
+
+The module defaults to `pkgs.dux-calendar` and `pkgs.quickshell`. Use `programs.dux-calendar.package` or `programs.dux-calendar.quickshell.package` to override either package. If you enable systemd startup, the selected calendar package needs to ship `dcal.service`.
+
+See the [nixpkgs module source](https://github.com/NixOS/nixpkgs/blob/nixos-26.11/nixos/modules/programs/dux-calendar.nix) for all options. Follow the [Accounts guide](./accounts.mdx) to connect your calendars.

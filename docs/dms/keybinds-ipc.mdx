@@ -874,14 +874,13 @@ Each category in the settings sidebar can be opened directly. Names are case-ins
 
 | Category | Tab | Also accepts |
 | --- | --- | --- |
-| Wallpaper & colors | `personalization` | `wallpaper`, `colors`, `wallpaper_colors` |
+| Appearance | `personalization` | `wallpaper`, `colors`, `wallpaper_colors`, `theme_cursor_icons`, `appearance` |
 | Interface style | `theme_surfaces` | `interface`, `interface_style` |
-| Fonts & motion | `typography` | `fonts`, `fonts_motion` |
+| Motion | `motion` | `motions`, `fonts_motion` |
+| Accessibility | `accessibility` | - |
 | Bar | `dankbar` | `bar` |
-| Bar widgets | `dankbar_widgets` | `bar_widgets`, `workspaces` |
-| Dock | `dock` | `dock_launcher` |
+| Dock | `dock` | `desktop`, `dock_launcher` |
 | Launcher | `launcher` | - |
-| Dashboard | `dank_dash` | `dashboard` |
 | Desktop widgets | `desktop_widgets` | - |
 | Notifications | `notifications` | - |
 | On-screen displays | `osd` | - |
@@ -1479,58 +1478,3 @@ dms ipc call toast hide
 - Use empty strings (`""`) for optional parameters you want to skip
 - Categories allow grouping related toasts for batch dismissal
 - The `status` function returns `hidden` or `visible:level:message`
-
-## Scripting and Automation
-
-IPC commands are designed for integration with keybindings, scripts, and automation tools.
-
-### Time-based Automation
-
-```bash
-#!/bin/bash
-# Toggle night mode based on time of day
-hour=$(date +%H)
-if [ $hour -ge 20 ] || [ $hour -le 6 ]; then
-    dms ipc call night enable
-else
-    dms ipc call night disable
-fi
-```
-
-### Status Checking
-
-```bash
-# Check if screen is locked before performing action
-if dms ipc call lock isLocked | grep -q "false"; then
-    dms ipc call notifications open
-fi
-```
-
-### Conditional Logic
-
-```bash
-# Increase brightness only if below threshold
-current=$(dms ipc call brightness status | grep -oP '\d+')
-if [ "$current" -lt 50 ]; then
-    dms ipc call brightness set 50
-fi
-
-# Cycle power profile only when not in performance mode
-if [ "$(dms ipc call powerprofile status)" != "performance" ]; then
-    dms ipc call powerprofile cycle
-fi
-```
-
-## Return Values
-
-Most IPC functions return string messages indicating:
-- Success confirmation with current values
-- Error messages if operation fails
-- Status information for query functions
-- Empty/void return for simple action functions
-
-Functions that return void (like media controls) execute the action but don't provide feedback. Check the application state through other means if needed.
-
-## Next Steps
-
-See compositor-specific keybinding configuration in your compositor's documentation to integrate these IPC commands with your workflow.

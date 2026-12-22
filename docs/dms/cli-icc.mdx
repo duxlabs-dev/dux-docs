@@ -89,5 +89,3 @@ Assignments live in the night light configuration of the running compositor, `~/
 - Profiles are re-applied after resume and when an output is hot-plugged.
 - The compositor must expose `wlr-gamma-control-unstable-v1`. If `dms icc status` shows no outputs, the running compositor does not provide it.
 - Only a profile that carries a `vcgt` table can be applied: that tag holds the video card gamma table the GPU ramp takes. The `rTRC`/`gTRC`/`bTRC` tags describe the display's own transfer function (roughly `t^2.2` for a normal monitor), so `dms icc info` reports them but they are never written into the ramp - applying a profile without `vcgt` is refused instead of washing the display out.
-- Night light contrast, gamma and schedule settings in the same file keep working as before; ICC and per-output temperature are applied in addition to them.
-- DMS only ever writes `iccProfiles` and `outputTemps` to that file: the night light fields are owned by the shell, so applying a profile never persists the night light state the daemon happened to hold.

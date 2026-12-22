@@ -1,6 +1,7 @@
 import React, {useEffect, useId, useState} from 'react';
 import Link from '@docusaurus/Link';
 import {ChevronRight} from 'material-symbols/rounded';
+import {RouteButton, ctaArrow} from '@/components/RouteButton';
 import {shapePath} from '../ExpressiveShape/paths';
 import {AVATAR_SHAPES, KOFI_SUPPORTER_COUNT, fetchSponsors, type Sponsor} from '@/lib/sponsors';
 import styles from './styles.module.css';
@@ -73,10 +74,10 @@ export default function SponsorStrip(): React.JSX.Element {
         </ul>
       ) : null}
 
-      <Link to="/sponsors" className={styles.link}>
+      <RouteButton variant="text" className="group text-primary" to="/sponsors">
         Meet our sponsors
-        <ChevronRight size={18} className={styles.arrow} />
-      </Link>
+        <ChevronRight className={ctaArrow} />
+      </RouteButton>
     </section>
   );
 }

@@ -20,7 +20,7 @@ import TabItem from '@theme/TabItem';
 
 # Dux Icons Installation
 
-Install `dux-icons` from the [Dux repositories](../repo/index.mdx) or from source. Generating the icon theme does not need root.
+DMS has Dux Icons built in, so with DMS there is nothing to install (see [With DMS](#with-dms)). Without DMS, install the `dux-icons` command from the [Dux repositories](../repo/index.mdx) or from source. Generating the icon theme does not need root.
 
 ## Requirements
 
@@ -166,7 +166,7 @@ On the first sync, `xbps-install` shows the Dux Labs signing key fingerprint and
 
 Distribution packages install the `dux-icons` binary to `/usr/bin`.
 
-The package only installs the generator. Pick **Dux Icons** in DMS (see [With DMS](#with-dms)), or run `dux-icons` yourself (see [Without DMS](#without-dms)).
+The package only installs the generator. Run `dux-icons` to build the theme (see [Without DMS](#without-dms)).
 
 ## Build from Source
 
@@ -182,7 +182,7 @@ For development, `make link` builds `bin/dux-icons` in your checkout and links `
 
 ## With DMS
 
-Once `dux-icons` is installed (on your `PATH` or in `~/.local/bin`), pick **Dux Icons** under **Settings → Appearance → Icons**. DMS builds the theme directly in-process, and rebuilds it:
+DMS does not need the `dux-icons` command. Pick **Dux Icons** under **Settings → Appearance → Icons**. DMS builds the theme directly in-process, and rebuilds it:
 
 - on every wallpaper or theme change
 - when an app is installed or removed
@@ -194,7 +194,7 @@ The same card picks the look:
 
 | Option | Does |
 | --- | --- |
-| **Icon shape** | Picks the tile outline, squircle by default |
+| **Icon shape** | Picks the tile outline, squircle by default, or None to draw app icons without a tile (in Color, each app keeps its own icon) |
 | **App icon style** | **Color** (the default) keeps each app's artwork in its own colors, **Tinted** repaints it in two tones of its tile, **Themed** and **Monochrome** draw every app as a one-color glyph on a theme-colored or near-gray tile, **Glass** on a see-through glass tile |
 | **Tile finish** | **Flat**, **Shaded** (a soft gradient), **Highlight** (a lit rim, the default), or **Shaded + highlight** |
 | **Tile color** | With Color or Tinted, where each tile's color comes from: your theme, the app's icon, the icon's own background (**Edge Match**, the default) or a ring in the app's color |

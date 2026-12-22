@@ -8,6 +8,7 @@ tags: [release, announcement]
 
 import styles from './styles.module.css';
 import useBaseUrl from '@docusaurus/useBaseUrl';
+import {ButtonLink} from '@/components/ui/button';
 
 <div className={styles.blogHero}>
   <div className={styles.tiles} aria-hidden="true">
@@ -212,8 +213,8 @@ DankCalendar keeps the good part of that idea, one synced backend that lots of t
     </h2>
     <p className={styles.communityText}>DankCalendar is brand new, so feedback and bug reports go a long way. Come hang out in the <code>#dms</code> channels on the niri Discord, or open an issue on GitHub. Providers, widgets, and translations are all welcome.</p>
     <div className={styles.communityLinks}>
-      <a href="https://discord.gg/ppWTpKmPgT" className={styles.discordButton}>Join the Discord</a>
-      <a href="https://github.com/duxlabs-dev/dux-calendar/issues" className={styles.ghostButton}>Report an issue</a>
+      <ButtonLink variant="filled" href="https://discord.gg/ppWTpKmPgT">Join the Discord</ButtonLink>
+      <ButtonLink href="https://github.com/duxlabs-dev/dux-calendar/issues">Report an issue</ButtonLink>
     </div>
   </div>
 </div>

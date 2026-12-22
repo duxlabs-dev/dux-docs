@@ -344,36 +344,6 @@ a.member:focus-visible .initial {
   color: var(--md-sys-color-on-surface-variant);
 }
 
-.retryButton {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  min-height: 2.75rem;
-  margin-top: 1.5rem;
-  padding: 0.625rem 1.25rem;
-  font: inherit;
-  font-weight: 600;
-  border: 0;
-  cursor: pointer;
-  border-radius: 1.375rem;
-  background: var(--md-sys-color-primary-container);
-  color: var(--md-sys-color-on-primary-container);
-  transition: border-radius 350ms var(--ease-spring),
-              background-color 150ms var(--ease-effect);
-}
-
-.retryButton svg {
-  fill: currentColor;
-}
-
-.retryButton:hover {
-  background: color-mix(in srgb, var(--md-sys-color-primary-container) 92%, var(--md-sys-color-on-primary-container));
-}
-
-.retryButton:active {
-  border-radius: var(--dank-radius-md);
-}
-
 /* ===== Become a sponsor ===== */
 
 .become {
@@ -447,63 +417,6 @@ a.member:focus-visible .initial {
   flex-wrap: wrap;
   gap: 0.75rem;
   flex-shrink: 0;
-}
-
-/* Pill buttons that squish on press, matching the landing page CTAs */
-.primaryCTA,
-.secondaryCTA {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  min-height: 3.5rem;
-  padding: 0.875rem 1.5rem;
-  font-size: 1.0625rem;
-  font-weight: 600;
-  text-decoration: none;
-  border-radius: 1.75rem;
-  transition: border-radius 350ms var(--ease-spring),
-              background-color 150ms var(--ease-effect),
-              color 150ms var(--ease-effect);
-}
-
-.primaryCTA {
-  background: var(--md-sys-color-primary);
-  color: var(--md-sys-color-on-primary);
-}
-
-.primaryCTA:hover {
-  background: color-mix(in srgb, var(--md-sys-color-primary) 92%, var(--md-sys-color-on-primary));
-  color: var(--md-sys-color-on-primary);
-  text-decoration: none;
-}
-
-.secondaryCTA {
-  background: var(--md-sys-color-primary-container);
-  color: var(--md-sys-color-on-primary-container);
-}
-
-.secondaryCTA:hover {
-  background: color-mix(in srgb, var(--md-sys-color-primary-container) 92%, var(--md-sys-color-on-primary-container));
-  color: var(--md-sys-color-on-primary-container);
-  text-decoration: none;
-}
-
-.primaryCTA:active,
-.secondaryCTA:active {
-  border-radius: var(--dank-radius-md);
-}
-
-.primaryCTA svg {
-  fill: currentColor;
-}
-
-.ctaArrow {
-  transition: transform 350ms var(--ease-spring);
-}
-
-.primaryCTA:hover .ctaArrow {
-  transform: translateX(4px);
 }
 
 .kofiIcon {

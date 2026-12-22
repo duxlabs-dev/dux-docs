@@ -4,6 +4,7 @@ import (
 	"context"
 	"net/http"
 	"slices"
+	"strings"
 	"testing"
 
 	"github.com/duxlabs-dev/dux-docs/server/internal/integrations/github"
@@ -35,6 +36,35 @@ func TestFetchPluginsCarriesForwardOnTransientFailure(t *testing.T) {
 		got = append(got, p.ID+"@"+p.Version)
 	}
 	want := []string{"fresh@2.0.0", "flaky@1.0.0"}
+	if !slices.Equal(got, want) {
+		t.Fatalf("got %v, want %v", got, want)
+	}
+}
+
+func TestFetchPluginsTagsEditorFolderEntries(t *testing.T) {
+	gh := newFakeGitHub(t)
+
+	gh.registry("shell")
+	gh.editorRegistry("forge")
+	gh.plugin("shell", "1.0.0")
+	gh.plugin("forge", "1.0.0")
+	gh.json("/raw/registry/shell.json", map[string]any{"id": "shell", "repo": "https://github.com/dev/shell", "capabilities": []string{"dux-edit"}})
+	gh.json("/raw/registry/forge.json", map[string]any{"id": "forge", "repo": "https://github.com/dev/forge", "requires_dux_edit": ">=0.2.4"})
+
+	plugins, err := gh.parser().FetchPlugins(context.Background(), nil)
+	if err != nil {
+		t.Fatalf("FetchPlugins: %v", err)
+	}
+
+	var got []string
+	for _, p := range plugins {
+		entry := p.ID + ":" + strings.Join(p.Capabilities, ",")
+		if p.App != nil {
+			entry += " " + p.App.Name + " " + p.App.Requires
+		}
+		got = append(got, entry)
+	}
+	want := []string{"shell:", "forge:dux-edit Dux Edit >=0.2.4"}
 	if !slices.Equal(got, want) {
 		t.Fatalf("got %v, want %v", got, want)
 	}

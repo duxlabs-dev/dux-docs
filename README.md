@@ -13,7 +13,7 @@
 
 ---
 
-Dux is a Linux desktop suite built with Qt and Go, using [dux-qt-base](https://github.com/duxlabs-dev/dux-qt-base) for the UI. Dux Modular Shell (DMS) provides the bar, launcher, notifications, lock screen, system controls, and theming.
+Dux is a Linux desktop suite built with Qt and Go, using [dux-qt-runtime](https://github.com/duxlabs-dev/dux-qt-runtime) for the UI. Dux Modular Shell (DMS) provides the bar, launcher, notifications, lock screen, system controls, and theming.
 
 https://github.com/user-attachments/assets/1200a739-7770-4601-8b85-695ca527819a
 

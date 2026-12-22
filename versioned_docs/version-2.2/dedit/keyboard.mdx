@@ -1,0 +1,129 @@
+---
+title: Keyboard
+description: Every keyboard shortcut in Dux Edit
+sidebar_position: 4
+---
+
+import Hero from '@site/src/components/Hero';
+
+<Hero
+  asciiArt={`██████╗ ██╗   ██╗██╗  ██╗     ███████╗██████╗ ██╗████████╗
+██╔══██╗██║   ██║╚██╗██╔╝     ██╔════╝██╔══██╗██║╚══██╔══╝
+██║  ██║██║   ██║ ╚███╔╝      █████╗  ██║  ██║██║   ██║   
+██║  ██║██║   ██║ ██╔██╗      ██╔══╝  ██║  ██║██║   ██║   
+██████╔╝╚██████╔╝██╔╝ ██╗     ███████╗██████╔╝██║   ██║   
+╚═════╝  ╚═════╝ ╚═╝  ╚═╝     ╚══════╝╚═════╝ ╚═╝   ╚═╝   `}
+  hideTitle={true}
+/>
+
+# Keyboard
+
+Open **Settings → Keyboard Shortcuts** (`Ctrl+,`) for this list with a search box. Plugin shortcuts are listed there too.
+
+## Files
+
+| Action | Keys |
+| --- | --- |
+| New document | `Ctrl+N`, `Ctrl+T` |
+| New window | `Ctrl+Shift+N` |
+| Open files | `Ctrl+O` |
+| Save | `Ctrl+S` |
+| Save as | `Ctrl+Shift+S` |
+| Quit | `Ctrl+Q` |
+
+## Tabs
+
+| Action | Keys |
+| --- | --- |
+| Close tab | `Ctrl+W`, `Ctrl+F4` |
+| Reopen closed tab | `Ctrl+Shift+T` |
+| Next tab | `Ctrl+Tab`, `Ctrl+PgDown` |
+| Previous tab | `Ctrl+Shift+Tab`, `Ctrl+PgUp` |
+| Move tab left | `Ctrl+Shift+PgUp` |
+| Move tab right | `Ctrl+Shift+PgDown` |
+| Go to tab 1 to 8 | `Alt+1` to `Alt+8` |
+| Go to the last tab | `Alt+9` |
+
+## Edit
+
+| Action | Keys |
+| --- | --- |
+| Undo | `Ctrl+Z` |
+| Redo | `Ctrl+Shift+Z`, `Ctrl+Y` |
+| Copy the whole document | `Ctrl+Shift+C` |
+| Toggle overwrite mode | `Insert` |
+| Go to the first character of the line, then its start | `Home` |
+
+## Lines
+
+| Action | Keys |
+| --- | --- |
+| Delete line | `Ctrl+D` |
+| Duplicate line | `Ctrl+Alt+D`, `Ctrl+Shift+D` |
+| Move lines up | `Alt+Up` |
+| Move lines down | `Alt+Down` |
+| Select line | `Ctrl+L` |
+| Join lines | `Ctrl+J` |
+
+Enter continues a list or quote line in Markdown files, notes and plain text.
+
+Sort lines and the case commands (UPPERCASE, lowercase, Title Case) are in the window menu under **Lines and Case**. Line commands act on the selected lines, or on the current line.
+
+## Markdown Formatting
+
+In Markdown files, untitled notes and plain text files. The formatting toolbar has the rest.
+
+| Action | Keys |
+| --- | --- |
+| Bold | `Ctrl+B` |
+| Italic | `Ctrl+I` |
+| Underline | `Ctrl+U` |
+| Insert a link | `Ctrl+K` |
+
+## Find and Navigate
+
+| Action | Keys |
+| --- | --- |
+| Find | `Ctrl+F` |
+| Replace | `Ctrl+H` |
+| Find next | `F3` |
+| Find previous | `Shift+F3` |
+| Go to line (`line` or `line:column`) | `Ctrl+G` |
+
+## View
+
+| Action | Keys |
+| --- | --- |
+| Toggle word wrap for this document | `Alt+W` |
+| Cycle the Markdown preview | `Ctrl+P` |
+| Show or hide the toolbar | `Ctrl+Shift+B` |
+| Show or hide the formatting toolbar | `Ctrl+Alt+B` |
+| Full screen | `F11` |
+| Zoom in | `Ctrl++`, `Ctrl+=` |
+| Zoom out | `Ctrl+-` |
+| Reset zoom | `Ctrl+0` |
+| Settings | `Ctrl+,` |
+
+## Vim Normal Mode
+
+Turn on **Vim keys** in **Settings → Editor** or **Settings → Keyboard Shortcuts**. `Esc` leaves typing for normal mode.
+
+| Action | Keys |
+| --- | --- |
+| Type at or after the cursor, or at the line's start or end | `i`, `a`, `I`, `A` |
+| Start a new line below or above and type | `o`, `O` |
+| Move left, down, up or right | `h`, `j`, `k`, `l` |
+| Next word, previous word or end of the word | `w`, `b`, `e` |
+| Start, first character or end of the line | `0`, `^`, `$` |
+| First or last line, or the line numbered before it | `gg`, `G` |
+| Repeat the next motion or command | `1`-`9` |
+| Delete the character | `x` |
+| Delete, copy or select the line | `dd`, `yy`, `V` |
+| Paste after or before the cursor | `p`, `P` |
+| Indent or unindent the line | `>>`, `<<` |
+| Join lines | `J` |
+| Select from the cursor; motions extend the selection | `v` |
+| Copy, delete, change or indent the selection | `y`, `d`, `c`, `>`, `<` |
+| Undo, redo | `u`, `Ctrl+R` |
+| Find, next, previous | `/`, `n`, `N` |
+| Next tab, previous tab | `gt`, `gT` |

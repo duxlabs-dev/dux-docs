@@ -133,54 +133,6 @@
   animation: fadeInUp 0.8s var(--ease-out-quart) 0.5s backwards;
 }
 
-.primaryCTA,
-.secondaryCTA {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  text-decoration: none;
-  font-weight: 600;
-  font-size: 1.0625rem;
-  min-height: 3.5rem;
-  padding: 0.875rem 1.5rem;
-  justify-content: center;
-  border-radius: 1.75rem;
-  transition: border-radius 350ms var(--ease-spring),
-              background-color 150ms var(--ease-effect),
-              color 150ms var(--ease-effect);
-}
-
-/* M3 state layer: 8% hover overlay of the content colour, no glow or lift */
-.primaryCTA {
-  background: var(--md-sys-color-primary);
-  color: var(--md-sys-color-on-primary);
-}
-
-.primaryCTA:hover {
-  background: color-mix(in srgb, var(--md-sys-color-primary) 92%, var(--md-sys-color-on-primary));
-  color: var(--md-sys-color-on-primary);
-  text-decoration: none;
-}
-
-.ctaArrow {
-  transition: transform 350ms var(--ease-spring);
-}
-
-.primaryCTA:hover .ctaArrow {
-  transform: translateX(4px);
-}
-
-.secondaryCTA {
-  background: var(--md-sys-color-primary-container);
-  color: var(--md-sys-color-on-primary-container);
-}
-
-.secondaryCTA:hover {
-  background: color-mix(in srgb, var(--md-sys-color-primary-container) 92%, var(--md-sys-color-on-primary-container));
-  color: var(--md-sys-color-on-primary-container);
-  text-decoration: none;
-}
-
 /* ===== Terminal window ===== */
 
 .terminalFloat {
@@ -781,31 +733,6 @@
   stroke: var(--md-sys-color-primary);
 }
 
-.themingLink {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.75rem;
-  min-height: 2.75rem;
-  margin-top: 1rem;
-  padding: 0.625rem 1.25rem;
-  border-radius: 1.5rem;
-  background: var(--md-sys-color-primary-container);
-  color: var(--md-sys-color-on-primary-container);
-  font-weight: 600;
-  transition: border-radius 350ms var(--ease-spring),
-              background-color 150ms var(--ease-effect);
-}
-
-.themingLink:hover {
-  background: color-mix(in srgb, var(--md-sys-color-primary-container) 92%, var(--md-sys-color-on-primary-container));
-  color: var(--md-sys-color-on-primary-container);
-  text-decoration: none;
-}
-
-.themingLink:active {
-  border-radius: var(--dank-radius-md);
-}
-
 /* ===== Support ===== */
 
 .support {
@@ -971,11 +898,6 @@
   .terminalWindow {
     overflow-x: auto;
   }
-}
-
-.primaryCTA:active,
-.secondaryCTA:active {
-  border-radius: var(--dank-radius-md);
 }
 
 .terminalBody:focus-visible {

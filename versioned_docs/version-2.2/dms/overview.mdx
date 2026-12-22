@@ -1,0 +1,163 @@
+---
+title: Overview & Architecture
+description: Modern Wayland desktop shell
+sidebar_position: 1
+image: img/dankdash.png
+---
+
+import Hero from '@site/src/components/Hero';
+
+<Hero
+  asciiArt={`██████╗ ██╗   ██╗██╗  ██╗     ███████╗██╗  ██╗███████╗██╗     ██╗     
+██╔══██╗██║   ██║╚██╗██╔╝    ██╔════╝██║  ██║██╔════╝██║     ██║     
+██║  ██║██║   ██║ ╚███╔╝     ███████╗███████║█████╗  ██║     ██║     
+██║  ██║██║   ██║ ██╔██╗     ╚════██║██╔══██║██╔══╝  ██║     ██║     
+██████╔╝╚██████╔╝██╔╝ ██╗    ███████║██║  ██║███████╗███████╗███████╗
+╚═════╝  ╚═════╝ ╚═╝  ╚═╝     ╚══════╝╚═╝  ╚═╝╚══════╝╚══════╝╚══════╝`}
+  hideTitle={true}
+/>
+
+Dux Modular Shell (DMS) is a Wayland desktop shell built with Qt and [Go](https://go.dev/), using [dux-qt-runtime](../qtruntime/index.mdx). It runs on any Wayland compositor with layer-shell support and provides the bar, launcher, notifications, lock screen, and system controls. Feature availability varies by compositor; see [Compositor Setup](./compositors.mdx).
+
+## General Features
+
+- Launcher (Apps, file search, web search, emoji search, calculations, and extendable with plugins)
+- System Tray
+- Notifications with grouping support
+- Network Management (via NetworkManager, iwd, systemd-networkd, or some hybrid setups)
+- VPN Management (via NetworkManager)
+- Connection editor for NetworkManager profiles, including 802.1X/eduroam and WireGuard
+- Tailscale settings and exit nodes
+- Bluetooth Management (via BlueZ)
+- Audio Management (via PipeWire)
+- Idle & Power Management
+- Brightness controls (Backlight, LEDs, and i2c/ddc)
+- Lock Screen
+- Process & System Monitoring
+- Theming (Light, Dark, Automatic Colors, Premade themes, and Custom Accent Colors)
+- Multi-monitor support
+- Gamma control (night mode)
+- Wallpaper management with transitions, multi-monitor support, and automatic transitioning.
+- Clipboard history manager
+- System sounds (such as notifications, volume changes, etc.)
+- Mpris media controls with audio visualization
+- Browser picker modal for URL handling with default browser selection
+- Plugins for additional widgets and launcher functions
+
+## Architecture
+
+Dux Modular Shell uses a client-server architecture where a Go backend (`dms`) manages system integrations and spawns the Qt Quick UI as a child process. That process (`dms qs`) loads [dux-qt-runtime](../qtruntime/index.mdx) as a shared library. Communication happens over Unix socket using REQ/REP and PUB/SUB patterns.
+
+<div style={{overflowX: 'auto', maxWidth: '100%'}}>
+
+```mermaid
+flowchart TB
+    DMS[dms]
+
+    subgraph UI[" "]
+        QS["dux-qt-runtime<br/>Qt Quick runtime"]
+        QML[QML App]
+        SOCK[Unix Socket<br/>REQ/REP & PUB/SUB]
+    end
+
+    subgraph SystemInterfaces["System Interfaces"]
+        WL[Wayland]
+        DBUS_DMS[D-Bus]
+        I2C[i2c/DDC]
+        SYSFS[sysfs]
+        IPP[IPP]
+        EVDEV[evdev]
+    end
+
+    subgraph QuickshellInterfaces[" "]
+        DBUS_QS[D-Bus]
+        WL_QS[Wayland]
+    end
+
+    subgraph DBusServices["D-Bus Services"]
+        NM[NetworkManager]
+        IWD[iwd]
+        NETD[systemd-networkd]
+        BLZ[BlueZ]
+        ACC[accountsservice]
+        LOGIN[login1]
+    end
+
+    CUPS[CUPS]
+
+    DMS -->|spawns| QS
+    QS --> QML
+    QML <--> SOCK
+    SOCK <--> DMS
+
+    DMS --> WL
+    DMS --> DBUS_DMS
+    DMS --> I2C
+    DMS --> SYSFS
+    DMS --> IPP
+    DMS --> EVDEV
+
+    QS --> DBUS_QS
+    QS --> WL_QS
+
+    DBUS_DMS --> NM
+    DBUS_DMS --> IWD
+    DBUS_DMS --> NETD
+    DBUS_DMS --> BLZ
+    DBUS_DMS --> ACC
+    DBUS_DMS --> LOGIN
+
+    IPP --> CUPS
+```
+
+</div>
+
+### Component Overview
+
+| Component | Role |
+| --- | --- |
+| **Dux Modular Shell - UI** | Qt Quick frontend for widgets, modals, and settings. |
+| **dux-qt-runtime** | Qt Quick runtime loaded by `dms` to run the frontend. |
+| **Dux Modular Shell - Backend (cli)** | Bridges DBus, Wayland, and plugin APIs - also a management CLI |
+| **dgop** | System telemetry library built into the backend for resource widgets. |
+| **dsearch** | Optional filesystem search engine used by the Spotlight launcher. |
+
+## Desktop Integration
+
+Dux Modular Shell includes a browser picker modal that appears when URLs are activated within the shell.
+
+### Opening URLs
+
+You can open URLs directly from the terminal using the `dms open` command:
+
+```bash
+dms open https://duxlabs.dev
+```
+
+When a URL is opened, Dux Modular Shell displays a modal dialog with a list of installed web browsers, allowing you to select your preferred browser or set a default for future URL openings.
+
+### Setting Default Web Browser
+
+To set Dux Modular Shell as your default web browser handler:
+
+```bash
+xdg-settings set default-web-browser dms-open.desktop
+```
+
+### File Associations
+
+You can configure file type associations using `xdg-mime` commands. For example, to set Dux Modular Shell as the default handler for specific MIME types:
+
+```bash
+# Set as default for HTTP/HTTPS URLs
+xdg-mime default dms-open.desktop x-scheme-handler/http
+xdg-mime default dms-open.desktop x-scheme-handler/https
+```
+
+### Desktop Entry
+
+The desktop entry file (`dms-open.desktop`) follows the [freedesktop.org Desktop Entry Specification](https://specifications.freedesktop.org/desktop-entry-spec/desktop-entry-spec-latest.html) and allows Dux Modular Shell to be launched from application menus and integrated with desktop environments.
+
+## Next Steps
+
+See [Installation](./installation.mdx).
