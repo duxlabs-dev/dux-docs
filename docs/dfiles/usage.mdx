@@ -45,6 +45,10 @@ dfiles properties ~/x.pdf     # show the properties dialog
 | `admin:///path` | the path; denied operations offer Retry as administrator |
 | `sftp:// ssh:// smb:// ftp:// ftps:// dav:// davs:// nfs:// afp://` | mounted through gvfs, then opened in a new tab at the path inside the share |
 
+## Network Shares
+
+Turn on **Autoconnect** in a connected share's right-click menu, in **Connect to Server** or in the sign-in dialog, and the share is connected when Dux Files starts and when the network comes back (needs NetworkManager). The password comes from the keyring, so **Remember password** stays on Always while Autoconnect is on. Connect to Server lists the shares that failed with the reason: click one to reconnect, or delete it there. Disconnecting a share pauses Autoconnect until you connect it again or Dux Files restarts. A share with a certificate that can't be verified has to be connected by hand. Autoconnect signs in on any network, and `ftp://` sends the password in plain text.
+
 ## Daemon
 
 ```bash
