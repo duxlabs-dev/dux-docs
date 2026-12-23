@@ -57,10 +57,13 @@ const sidebars: SidebarsConfig = {
         'dms/calendar-integration',
         'dms/lock-screen-authentication',
         'dms/network',
+        'dms/firewall',
         'dms/vpn',
         'dms/autostart',
         'dms/system-monitor',
         'dms/battery',
+        'dms/input-method',
+        'dms/date-time-region',
         'dms/reboot-to-another-os',
         'dms/config-profiles',
         {

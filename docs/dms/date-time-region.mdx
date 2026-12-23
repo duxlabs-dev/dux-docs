@@ -1,0 +1,58 @@
+---
+title: Date, Time & Region
+description: Set the time zone, system locale, location, and the date, time and unit formats DMS uses
+sidebar_position: 6.8
+---
+
+# Date, time & region
+
+DMS can manage the system time, timezone, NTP syncing, and locale settings in the settings GUI.
+
+## Date and time
+
+Date and time settings are changed through `systemd-timedated`. Its options are hidden when that service is
+unavailable. Automatic timesyncing requires the `org.freedesktop.timesync1` D-Bus service, which is usually provided
+by `systemd-timesyncd` but is also offered by other such as `chrony`. Automatically setting the timezone uses the
+location set in Region, or an override.
+
+### Automatic time zone
+
+The time zone follows the location set in Region and changes when that location does. To have it follow you while
+traveling, turn on automatic location detection in the Region settings.
+
+DMS changes the time zone in the background without asking for a password, so polkit has to allow it. DMS ships a polkit
+rule for allowing timezone changes by users in the wheel or sudo group.
+
+If the page says *"Could not change the time zone automatically"*, check that the rule is installed and that you are in
+one of those groups:
+
+```bash
+ls /usr/share/polkit-1/rules.d/dev.duxlabs.shell.rules
+groups
+```
+
+## Region
+
+### Location
+
+The location is used for weather, night mode, automatic dark mode and the automatic time zone. Search for a city,
+enter coordinates, pick a point on the map, or turn on **Detect location automatically**. Detection uses GeoClue, or
+your IP address when GeoClue is unavailable.
+
+Each service uses the location set here by default, but they all have overrides that can be set to use a different
+location for that service instead.
+
+### System locale
+
+**System locale** changes the language and formats of the whole system through `systemd-localed`, not only DMS.
+The locale for times & dates, numbers, currency, measurements, and paper sizes can be set to either follow the system
+locale or have an override.
+
+Changes apply to new sessions, so log out and back in to see them.
+
+Only UTF-8 locales that are already generated on the system are listed. If yours is missing, generate it first. On Arch
+and Debian, uncomment it in `/etc/locale.gen` and run:
+
+```bash
+sudo locale-gen
+```

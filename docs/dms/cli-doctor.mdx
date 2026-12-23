@@ -302,6 +302,14 @@ Checks for the `dcal` calendar app. See [Dux Calendar documentation](../dcal/ind
 
 Checks for the `dfiles` file manager (the **File manager** row). See [Dux Files documentation](../dfiles/index.mdx) for more information.
 
+### fcitx5
+
+Used for the [input method](./input-method.mdx) settings, bar widget, and on-screen display.
+
+### Firewall
+
+Checks for `firewalld` or `ufw`, used for configuring the [firewall settings](./firewall.mdx).
+
 ### logind
 
 The `org.freedesktop.login1` D-Bus service, available on systems using `systemd` or `elogind`. Used for various session management features such as lock integration, lock before suspend, etc.
@@ -395,6 +403,18 @@ See [Installation](./installation.mdx#compositor-specific-systemd-setup) for the
 Required for the Dux Greeter. (See [Dux Greeter documentation](../dms-greeter/index.mdx) for more information.)
 
 Doctor also warns (**Greeter session**) when `/etc/greetd/config.toml` still starts a `dms-greeter` wrapper from before 1.6, or passes `-C` a Hyprland config that isn't Lua. On Arch it warns (**Greeter package**) when a retired `greetd-dms-greeter` package is still installed; switch to the `dux-greeter` package.
+
+### timedated
+
+`systemd-timedated` changes the time zone and clock from [**Date & time**](./date-time-region.mdx#date-and-time). Without it, these settings are hidden.
+
+### timesyncd
+
+Warns with `No NTP service installed` when there is no time sync service that timedated can control. Install `systemd-timesyncd`, `chrony`, or `ntpd` to use **Set time automatically**.
+
+### localed
+
+`systemd-localed` changes the [system locale](./date-time-region.mdx#system-locale). Without it, that section is hidden.
 
 ### xdg-desktop-portal
 

@@ -1,0 +1,51 @@
+---
+title: Input Method
+description: Configure fcitx5 from DMS and show the active input method in the bar
+sidebar_position: 6.7
+---
+
+# Input method
+
+DMS integrates with [fcitx5](https://fcitx-im.org), an input method framework for typing languages such as Chinese,
+Japanese and Korean. It has a settings page, a bar widget and an on-screen display.
+
+fcitx5 and its input method engines are installed separately, and fcitx5 has to be running. Input methods are separate
+from the compositor's keyboard layouts, which have their own bar widget and on-screen display.
+
+Some programs (electron, chromium, and others) might not have support for fcitx5 enabled by default. These might need
+flags like `--enable-wayland-ime` or an environment variable. Check online for how to configure the program correctly
+if it doesn't respond to fcitx5.
+
+:::warning
+The keyboard layouts configured by the compositor always apply, even when an input method is active. A French compositor
+keyboard layout and an active fcitx5 Pinyin input method will use the french layout for using Pinyin.
+:::
+
+## Settings
+
+Settings → Input → Input Method Framework edits fcitx5's configuration. The page only appears while fcitx5 is running.
+
+- Groups are sets of input methods to switch between. Below the list, add, remove and reorder the input methods of
+  the selected group, and for languages like chinese and korean, a base keyboard layout for that input method.
+- Behavior has fcitx5's general options, such as sharing the input state between windows and the number of
+  candidates per page.
+- Keyboard shortcuts sets the keys for toggling and switching input methods.
+- Plugins turns fcitx5 plugins on or off and opens their options. Toggling plugins requires an fcitx5 restart to apply.
+
+Plugin names and options come from fcitx5, so they use its language rather than the DMS language. Options that DMS
+can't show, such as dictionary editors, need `fcitx5-configtool` and are listed at the bottom of the plugin's page.
+
+## On-screen display
+
+An on-screen display appears when the input method changes. Turn it off as "Input method" in
+Settings → On-screen displays. fcitx5 has a similar popup of its own, "Show input method info on switch" on the
+fcitx5 page which is also enabled by default.
+
+## Tray icon
+
+To remove fcitx5's icon from the system tray, turn on "Hide fcitx5 tray icon" under **Behavior.
+
+:::warning
+Don't disable fcitx5's tray icon plugin to hide the icon. DMS follows input method changes through it, so the bar
+widget and the on-screen display stop working without it.
+:::
