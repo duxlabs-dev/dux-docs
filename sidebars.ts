@@ -71,6 +71,7 @@ const sidebars: SidebarsConfig = {
         'dms/compositors',
         'dms/layers',
         'dms/compositor-blur',
+        'dms/wallpapers',
         {
           type: 'category',
           label: 'Themes',
