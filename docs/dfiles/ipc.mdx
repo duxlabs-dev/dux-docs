@@ -147,9 +147,11 @@ A running [Dux Search](../dsearch/index.mdx) answers when its index covers the s
 
 | Method | Params |
 | --- | --- |
-| `network.mounts` | gvfs mounts, connectable schemes and portable devices waiting to be mounted |
-| `network.connect` | `uri*` (a password inside it is moved out first), `password` |
-| `network.disconnect` | `id*` (mount id, uri or path) |
+| `network.mounts` | gvfs mounts, kernel mounts without a block device (network and FUSE mounts, `/etc/fstab` entries, mounted or not), connectable schemes and portable devices waiting to be mounted |
+| `network.mount` | `id*` (mount id or path): mount an `/etc/fstab` entry listed by `network.mounts`, or trigger its automount |
+| `network.connect` | `uri*` (a password inside it is moved out first), `password`: mount a share, or list the shares of a bare `smb://server` |
+| `network.disconnect` | `id*` (mount id, uri or path): unmount a gvfs or kernel mount |
+| `network.rename` | `id*` (mount id, uri or path), `name`: a custom name for a connected gvfs network share, kept with it in the recent servers (empty goes back to the gvfs name) |
 | `network.answer` | `id*`, `password`, `user`, `domain`, `anonymous`, `save` (0 never, 1 session, 2 permanently), `choice`, `abort` |
 | `network.recent` | Servers connected to before |
 | `network.forget` | `uri*` |
