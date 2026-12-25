@@ -231,51 +231,6 @@
   gap: 0.5rem;
 }
 
-.filterButton {
-  padding: 0.4rem 0.875rem;
-  font-size: 0.875rem;
-  cursor: pointer;
-  font-weight: 500;
-  background: var(--md-sys-color-surface-container);
-  border: 1px solid var(--md-sys-color-outline);
-  border-radius: var(--dank-radius-md);
-  color: var(--md-sys-color-on-surface-variant);
-  transition: var(--dank-control-transition);
-  min-height: 2.5rem;
-}
-
-.filterButton:hover {
-  background: var(--md-sys-color-surface-container-high);
-  color: var(--md-sys-color-on-surface);
-}
-
-.filterButton.active {
-  background: var(--md-sys-color-primary-container);
-  border-color: transparent;
-  border-radius: var(--dank-radius-full);
-  color: var(--md-sys-color-on-primary-container);
-}
-
-.checkboxLabel {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  cursor: pointer;
-  font-size: 0.9375rem;
-  color: rgba(255, 255, 255, 0.8);
-}
-
-[data-theme='light'] .checkboxLabel {
-  color: rgba(26, 22, 37, 0.8);
-}
-
-.checkbox {
-  width: 18px;
-  height: 18px;
-  cursor: pointer;
-  accent-color: #805AD5;
-}
-
 .resultsCount {
   font-size: 0.875rem;
   color: rgba(255, 255, 255, 0.6);
@@ -420,19 +375,6 @@
   margin-top: 0;
   padding-top: 0;
   gap: 0.375rem;
-}
-
-.pluginCard.listCard .installButton,
-.pluginCard.listCard .repoButton,
-.pluginCard.listCard .discussButton {
-  padding: 0.375rem 0.75rem;
-  font-size: 0.75rem;
-  flex: none;
-}
-
-.pluginCard.listCard .repoButton span,
-.pluginCard.listCard .repoButton svg + span {
-  display: none;
 }
 
 .pluginCard.listCard .officialBadge {
@@ -770,99 +712,11 @@
   color: rgba(26, 22, 37, 0.8);
 }
 
-.relatedChip {
-  font-size: 0.75rem;
-  padding: 0.125rem 0.5rem;
-  border-radius: 999px;
-  border: 1px solid rgba(124, 92, 255, 0.4);
-  background: rgba(124, 92, 255, 0.12);
-  color: inherit;
-  cursor: pointer;
-  transition: background 0.15s ease, border-color 0.15s ease;
-}
-
-.relatedChip:hover {
-  background: rgba(124, 92, 255, 0.22);
-  border-color: rgba(124, 92, 255, 0.7);
-}
-
 .pluginActions {
   margin-top: auto;
   padding-top: 0.5rem;
   display: flex;
   gap: 0.5rem;
-}
-
-.installButton {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.375rem;
-  padding: 0.5rem 1rem;
-  text-decoration: none;
-  font-weight: 600;
-  font-size: 0.8125rem;
-  flex: 1;
-  justify-content: center;
-  background: var(--md-sys-color-primary);
-  border: 1px solid transparent;
-  border-radius: var(--dank-radius-full);
-  color: var(--md-sys-color-on-primary);
-  min-height: 2.5rem;
-  transition: var(--dank-control-transition);
-}
-
-.installButton:hover {
-  color: var(--md-sys-color-on-primary);
-  text-decoration: none;
-  box-shadow: inset 0 0 0 100px var(--dank-tint);
-}
-
-.repoButton {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.375rem;
-  padding: 0.5rem 1rem;
-  text-decoration: none;
-  font-weight: 600;
-  font-size: 0.8125rem;
-  flex: 1;
-  justify-content: center;
-  background: var(--md-sys-color-primary-container);
-  border: 1px solid transparent;
-  border-radius: var(--dank-radius-full);
-  color: var(--md-sys-color-on-primary-container);
-  min-height: 2.5rem;
-  transition: var(--dank-control-transition);
-}
-
-.repoButton:hover {
-  color: var(--md-sys-color-on-primary-container);
-  text-decoration: none;
-  box-shadow: inset 0 0 0 100px var(--dank-tint);
-}
-
-.discussButton {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.375rem;
-  padding: 0.5rem 1rem;
-  text-decoration: none;
-  font-weight: 600;
-  font-size: 0.8125rem;
-  flex: 1;
-  justify-content: center;
-  background: var(--md-sys-color-primary-container);
-  border: 1px solid transparent;
-  border-radius: var(--dank-radius-full);
-  color: var(--md-sys-color-on-primary-container);
-  min-height: 2.5rem;
-  transition: var(--dank-control-transition);
-}
-
-.discussButton:hover {
-  color: var(--md-sys-color-on-primary-container);
-  text-decoration: none;
-  box-shadow: inset 0 0 0 100px var(--dank-tint);
 }
 
 .loadingContainer,
@@ -893,31 +747,6 @@
   to {
     transform: rotate(360deg);
   }
-}
-
-.retryButton,
-.resetButton {
-  padding: 0.75rem 1.5rem;
-  background: linear-gradient(135deg, #805ad5, #d0bcff);
-  color: #ffffff;
-  border: none;
-  border-radius: 10px;
-  font-weight: 600;
-  font-size: 1rem;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  margin-top: 1rem;
-}
-
-[data-theme='light'] .retryButton,
-[data-theme='light'] .resetButton {
-  color: #1a1625;
-}
-
-.retryButton:hover,
-.resetButton:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 30px rgba(128, 90, 213, 0.3);
 }
 
 @media (max-width: 768px) {
@@ -1086,31 +915,6 @@
   flex-wrap: wrap;
 }
 
-.variantButton {
-  padding: 0.3rem 0.625rem;
-  font-size: 0.75rem;
-  font-weight: 500;
-  cursor: pointer;
-  background: var(--md-sys-color-surface-container);
-  border: 1px solid var(--md-sys-color-outline);
-  border-radius: var(--dank-radius-md);
-  color: var(--md-sys-color-on-surface-variant);
-  transition: var(--dank-control-transition);
-  min-height: 2rem;
-}
-
-.variantButton:hover {
-  background: var(--md-sys-color-surface-container-high);
-  color: var(--md-sys-color-on-surface);
-}
-
-.variantButton.active {
-  background: var(--md-sys-color-primary-container);
-  border-color: transparent;
-  border-radius: var(--dank-radius-full);
-  color: var(--md-sys-color-on-primary-container);
-}
-
 .pluginImage {
   cursor: zoom-in;
 }
@@ -1155,21 +959,6 @@
   font-weight: 400;
 }
 
-.lightboxCaption button {
-  margin-left: auto;
-  background: rgba(255, 255, 255, 0.08);
-  border: none;
-  color: #e6e0e9;
-  border-radius: 8px;
-  width: 32px;
-  height: 32px;
-  cursor: pointer;
-}
-
-.lightboxCaption button:hover {
-  background: rgba(255, 255, 255, 0.16);
-}
-
 .pluginsList .pluginCard:first-child {
   border-start-start-radius: var(--dank-radius-xl);
   border-start-end-radius: var(--dank-radius-xl);
@@ -1180,10 +969,10 @@
   border-end-end-radius: var(--dank-radius-xl);
 }
 
-.filterButton:active,
-.variantButton:active,
-.installButton:active,
-.repoButton:active,
-.discussButton:active {
-  border-radius: var(--dank-radius-sm);
+.githubIcon {
+  flex-shrink: 0;
+  width: 1.25rem;
+  height: 1.25rem;
+  background: currentColor;
+  mask: url('/img/github.svg') no-repeat center / contain;
 }

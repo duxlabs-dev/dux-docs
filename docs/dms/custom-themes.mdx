@@ -183,6 +183,21 @@ Category badges, such as the settings sidebar icons, use a small set of categori
 }
 ```
 
+### Terminal colors
+
+DMS generates the 16 terminal colors from `primary` (see [Dank16](./cli-dank16.mdx)). Add `terminalColors` to a color set to use the theme's own palette instead: exactly 16 hex colors in ANSI order, 0-7 normal and 8-15 bright.
+
+```json
+{
+  "terminalColors": [
+    "#16161d", "#c34043", "#76946a", "#c0a36e", "#7e9cd8", "#957fb8", "#6a9589", "#c8c093",
+    "#727169", "#e82424", "#98bb6c", "#e6c384", "#7fb4ca", "#938aa9", "#7aa89f", "#dcd7ba"
+  ]
+}
+```
+
+The colors are used as is, without a contrast check, and **Colors from wallpaper** does not shift them. They reach the terminal templates only; editor themes keep the generated palette. In a theme with `dark` and `light` sets, set it in each: a mode without a valid list is generated. Variants and flavors can carry their own list, which replaces the base one.
+
 ### Semantic Colors
 - `error` - Error states, delete buttons, critical warnings
 - `warning` - Warning states and caution indicators

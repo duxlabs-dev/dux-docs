@@ -24,7 +24,7 @@ Dux Files installs a single `dfiles` binary with the QML UI embedded, a desktop 
 
 ## Requirements
 
-- dux-qt-base, Dux's build of [Quickshell](https://quickshell.org) that runs the UI: `dux-qt-base` on Arch, Fedora and Void, `libdux-qt-base0` on openSUSE, Debian, Ubuntu and PikaOS, from the [Dux repository](../repo/index.mdx#core-framework). Distribution packages pull it in automatically, and `dfiles run` refuses to start without it. No `quickshell` package or `qs` executable is needed. `dfiles run --qs-child` (or `DFILES_QS_CHILD=1`) runs the UI on upstream `qs` instead, which is unsupported
+- dux-qt-runtime, Dux's build of [Quickshell](https://quickshell.org) that runs the UI: `dux-qt-runtime` on Arch, Fedora and Void, `libdux-qt-runtime0` on openSUSE, Debian and Ubuntu, `libdux-qt-base0` on PikaOS, from the [Dux repository](../repo/index.mdx#core-framework). Distribution packages pull it in automatically, and `dfiles run` refuses to start without it. No `quickshell` package or `qs` executable is needed. `dfiles run --qs-child` (or `DFILES_QS_CHILD=1`) runs the UI on upstream `qs` instead, which is unsupported
 - Go 1.27+ (build from source only; the binary is pure Go with no cgo)
 
 Optional, picked up from `PATH` when the daemon starts:
@@ -221,7 +221,7 @@ make
 sudo make install
 ```
 
-`make` uses the installed dux-qt-base library. `make QTBASE=1` instead builds it from the `dux-qt-base` submodule (needs CMake, Ninja and the Qt 6 development packages) and embeds it in `dfiles`.
+`make` uses the installed dux-qt-runtime library. When none is installed, it builds it from the `dux-qt-runtime` submodule (needs CMake, Ninja and its [build dependencies](../qtruntime/installation.mdx#build-from-source)) and embeds it in `dfiles`. `QTRUNTIME=0` or `QTRUNTIME=1` forces either way.
 
 This installs:
 
@@ -243,7 +243,7 @@ tar -xzf dfiles-linux-amd64.tar.gz
 sudo install -Dm755 dfiles-linux-amd64 /usr/local/bin/dfiles
 ```
 
-The release binary does not embed dux-qt-base, so install the library first (see [Requirements](#requirements)). The binary alone gives you the app and the CLI. The desktop entry, D-Bus activation, polkit policy and portal files come from `make install` in a source checkout.
+The release binary does not embed dux-qt-runtime, so install the library first (see [Requirements](#requirements)). The binary alone gives you the app and the CLI. The desktop entry, D-Bus activation, polkit policy and portal files come from `make install` in a source checkout.
 
 ### NixOS
 

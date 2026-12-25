@@ -45,34 +45,6 @@
   margin: 2rem 0;
 }
 
-.linkButton {
-  display: inline-block;
-  padding: 0.6rem 1.2rem;
-  border-radius: 10px;
-  background: #26222e;
-  color: #cbb8ff;
-  font-weight: 600;
-  text-decoration: none;
-  border: 1px solid #3a3444;
-}
-
-.linkButton:hover {
-  background: #322c3e;
-  color: #e0d4ff;
-  text-decoration: none;
-}
-
-.linkPrimary {
-  background: #7c5cff;
-  border-color: #7c5cff;
-  color: #ffffff;
-}
-
-.linkPrimary:hover {
-  background: #8f73ff;
-  color: #ffffff;
-}
-
 .screenshot {
   margin: 2.5rem 0;
   text-align: center;

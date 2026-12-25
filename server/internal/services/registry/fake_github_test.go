@@ -95,13 +95,26 @@ func rateLimitHeader() map[string]string {
 }
 
 func (f *fakeGitHub) registry(ids ...string) {
+	f.json(registryAPI+"/contents/plugins", f.listing(ids))
+	for _, app := range appFolders {
+		if _, ok := f.routes[registryAPI+"/contents/"+app.path]; !ok {
+			f.status(registryAPI+"/contents/"+app.path, http.StatusNotFound, nil)
+		}
+	}
+}
+
+func (f *fakeGitHub) editorRegistry(ids ...string) {
+	f.json(registryAPI+"/contents/edit/plugins", f.listing(ids))
+}
+
+func (f *fakeGitHub) listing(ids []string) []github.RepoContent {
 	var listing []github.RepoContent
 	for _, id := range ids {
 		entry := f.file("/registry/"+id+".json", models.RegistryPlugin{ID: id, Repo: "https://github.com/dev/" + id})
 		entry[0].Name = id + ".json"
 		listing = append(listing, entry...)
 	}
-	f.json(registryAPI+"/contents/plugins", listing)
+	return listing
 }
 
 func (f *fakeGitHub) plugin(id, version string) {

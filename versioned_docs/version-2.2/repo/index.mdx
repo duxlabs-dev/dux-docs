@@ -1,0 +1,513 @@
+---
+title: Dux Labs Package Repository
+description: Pre-built packages for Arch Linux, Fedora, Enterprise Linux, Debian, Ubuntu, Linux Mint, PikaOS, AerynOS, OpenSUSE, and Void Linux
+---
+
+import Hero from '@site/src/components/Hero';
+import DistroOrbit from '@site/src/components/DistroOrbit';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+<Hero
+  asciiArt={`██████╗ ██╗   ██╗██╗  ██╗    ██╗     ██╗███╗   ██╗██╗   ██╗██╗  ██╗
+██╔══██╗██║   ██║╚██╗██╔╝    ██║     ██║████╗  ██║██║   ██║╚██╗██╔╝
+██║  ██║██║   ██║ ╚███╔╝     ██║     ██║██╔██╗ ██║██║   ██║ ╚███╔╝
+██║  ██║██║   ██║ ██╔██╗     ██║     ██║██║╚██╗██║██║   ██║ ██╔██╗
+██████╔╝╚██████╔╝██╔╝ ██╗    ███████╗██║██║ ╚████║╚██████╔╝██╔╝ ██╗
+╚═════╝  ╚═════╝ ╚═╝  ╚═╝    ╚══════╝╚═╝╚═╝  ╚═══╝ ╚═════╝ ╚═╝  ╚═╝`}
+  hideTitle={true}
+  visual={<DistroOrbit />}
+/>
+
+# Dux Labs Package Repository
+
+The **Dux Labs Repository** provides packages for Dux Modular Shell, its companion apps, and niri.
+
+- [**Arch Linux**](https://archlinux.org/) | [**Fedora**](https://fedoraproject.org/) | [**Enterprise Linux 10**](https://www.centos.org/) | [**OpenSUSE**](https://www.opensuse.org/)
+- [**Debian**](https://www.debian.org/) | [**Ubuntu**](https://ubuntu.com/) | [**Linux Mint**](https://linuxmint.com/) | [**Void Linux**](https://voidlinux.org/)
+- [**PikaOS**](https://wiki.pika-os.com/) (packages ship in PikaOS's own repository)
+- [**AerynOS**](https://aerynos.com/) (packages ship in AerynOS's own repository)
+
+
+### Desktop Environment
+- **Dux Modular Shell (dms)**: The complete desktop shell with widgets and CLI tools
+- **Dux Modular Shell (dms-git)**: Development build with latest features
+
+### Compositors
+- [**Niri**](https://github.com/niri-wm/niri): Scrollable-tiling Wayland compositor
+- [**Niri-git**](https://github.com/niri-wm/niri): Development build of niri
+
+### Core Framework
+- [**dux-qt-runtime**](https://github.com/duxlabs-dev/dux-qt-runtime): Dux's fork of Quickshell built as a shared library (`libdux-qt-runtime.so.0`). `dms`, `dfiles`, `dedit`, `dcal`, and `dms-greeter` load it and run their UI in their own process, so they no longer need a `quickshell` package or a `qs` executable. See [Dux Qt Runtime](../qtruntime/index.mdx) to run your own QML on it
+- [**dux-qt-runtime-git**](https://github.com/duxlabs-dev/dux-qt-runtime): Development build of dux-qt-runtime
+
+The DMS, Dux Files, Dux Edit, Dux Calendar, and Dux Greeter packages pull dux-qt-runtime in automatically, so you normally never install it by hand. Its package name depends on the distribution:
+
+| Distribution | Stable | Development |
+| --- | --- | --- |
+| Arch Linux (AUR) | `dux-qt-runtime` or `dux-qt-runtime-bin` | `dux-qt-runtime-git` |
+| Fedora / Enterprise Linux (COPR `duxlabs/dux-repo`) | `dux-qt-runtime` | `dux-qt-runtime-git` |
+| openSUSE (OBS `home:duxlabs-dev:dux-repo`) | `libdux-qt-runtime0` | `libdux-qt-runtime0-git` |
+| Debian (OBS `home:duxlabs-dev:dux-repo`) | `libdux-qt-runtime0` | `libdux-qt-runtime0-git` |
+| Ubuntu (PPA `ppa:duxlabs/dux-repo`) | `libdux-qt-runtime0` | `libdux-qt-runtime0-git` |
+| Void Linux | `dux-qt-runtime` | |
+| PikaOS | `libdux-qt-base0` (PikaOS repository) | |
+| AerynOS | `dux-qt-base` (AerynOS repository) | |
+
+dux-qt-runtime installs no `qs` binary, desktop file, or QML files, so it does not conflict with `quickshell` or `quickshell-git`. If another shell still needs Quickshell, keep it; otherwise you can uninstall it. dux-qt-runtime uses private Qt APIs and must be rebuilt after Qt updates; the Dux Labs repositories rebuild it automatically.
+
+:::warning[Legacy AvengeMedia repositories]
+
+The legacy `avengemedia` repositories (COPR `avengemedia/*`, OBS `home:AvengeMedia:*`, `ppa:avengemedia/*`) are deprecated and do not carry dux-qt-runtime. Their `-git` packages are frozen at the last Quickshell-based build. Switch to the `duxlabs` repositories with [`dms migrate dux`](../dms/cli-migrate.mdx) to keep receiving updates.
+
+:::
+
+### Utilities
+- [**dgop**](https://github.com/duxlabs-dev/dux-gop): Stateless CPU/GPU monitor system by Dux Labs
+- [**dsearch**](https://github.com/duxlabs-dev/dux-search): An indexed filesystem search service
+- [**Dux Calendar**](https://github.com/duxlabs-dev/dux-calendar) (`dcal`): Standalone calendar app for Local, Google, Microsoft, CalDAV, and iCloud - packages **`dux-calendar`** and **`dux-calendar-git`**
+- [**Dux Files**](https://github.com/duxlabs-dev/dux-files) (`dfiles`): File manager with the Dux Modular Shell look - packages **`dux-files`** and **`dux-files-git`**
+- [**Dux Edit**](https://github.com/duxlabs-dev/dux-edit) (`dedit`): Text and document editor with the Dux Modular Shell look - packages **`dux-edit`** and **`dux-edit-git`**
+- [**Dux Icons**](https://github.com/duxlabs-dev/dux-icons) (`dux-icons`): Icon theme generator that follows your Material colors - package **`dux-icons`** (stable only)
+- [**matugen**](https://github.com/InioX/matugen): Material Design 3 color palette generator for themes
+- [**xWayland-Satellite**](https://github.com/Supreeeme/xwayland-satellite): XWayland integration tool
+- [**xWayland-Satellite-git**](https://github.com/Supreeeme/xwayland-satellite): Development build of xWayland-Satellite
+
+## How to Install
+
+### Installing Dux Modular Shell (DMS)
+
+For DMS and repository setup, see the [Dux Modular Shell Installation Guide](../dms/installation.mdx).
+
+:::tip[Quick Start]
+
+- **Arch Linux**: See the [Arch & Derivatives](../dms/installation.mdx?distro=arch#arch--derivatives) section in the installation guide
+- **Fedora / Enterprise Linux**: See the [Fedora & Enterprise Linux](../dms/installation.mdx?distro=fedora#fedora--enterprise-linux) section in the installation guide
+- **Ubuntu/Debian/Linux Mint**: See the [Ubuntu & Debian](../dms/installation.mdx?distro=debian#debian--ubuntu) section in the installation guide
+- **OpenSUSE**: See the [OpenSUSE](../dms/installation.mdx?distro=opensuse#opensuse--derivatives) section in the installation guide
+- **Void Linux**: See the [Void Linux](../dms/installation.mdx?distro=void#void-linux) section in the installation guide
+- **PikaOS**: See the [PikaOS](../dms/installation.mdx?distro=debian#pikaos) section in the installation guide
+- **AerynOS**: See the [AerynOS](../dms/installation.mdx?distro=aerynos#aerynos) section in the installation guide
+
+:::
+
+:::note[Renamed packages]
+
+The new names exist only in the `duxlabs` repositories (`home:duxlabs-dev` on OBS); the legacy `avengemedia` repositories (`home:AvengeMedia` on OBS) keep the old names. After `dms migrate dux`, an existing install moves to the new names on its next upgrade, because the old names are kept as obsoleted or transitional packages. The commands themselves (`dgop`, `dsearch`, `dcal`, `dms-greeter`) do not change.
+
+<div style={{display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(20rem, 1fr))', gap: '0 1.5rem', alignItems: 'start'}}>
+<div>
+
+**Fedora, Debian, Ubuntu, openSUSE, Void**
+
+| Old package | New package |
+| --- | --- |
+| `dankcalendar` | `dux-calendar` |
+| `dankcalendar-git` | `dux-calendar-git` |
+| `danksearch` | `dux-search` |
+| `dgop` | `dux-gop` |
+| `dms-greeter` | `dux-greeter` |
+| `dms-greeter-git` | `dux-greeter-git` |
+
+</div>
+<div>
+
+**Arch Linux (official repositories and AUR)**
+
+| Old package | New package |
+| --- | --- |
+| `dms-shell`, `dms-shell-git` | `dux-shell`, `dux-shell-git` |
+| `dgop`, `dgop-git` | `dux-gop`, `dux-gop-git` |
+| `dsearch-bin`, `dsearch-git` | `dux-search-bin`, `dux-search-git` |
+| `dankcalendar-bin`, `dankcalendar-git` | `dux-calendar-bin`, `dux-calendar-git` |
+| `greetd-dms-greeter-bin`, `greetd-dms-greeter-git` | `dux-greeter-bin`, `dux-greeter-git` |
+
+</div>
+</div>
+
+`dms migrate dux` makes no changes on Arch, so switch those packages yourself: remove the old package, then install the new one.
+
+:::
+
+### Installing Standalone Packages
+
+Add the repository for your distribution, then install the packages you need.
+
+:::note[xwayland-satellite is automatic]
+
+**xWayland-Satellite** is automatically installed as a dependency when installing **niri** or **niri-git**. You don't need to install it separately.
+
+:::
+
+### Arch Linux
+
+Arch packages come from the official repositories (`extra`) and the [AUR](https://aur.archlinux.org/), not from the Dux Labs build services. Use an AUR helper such as `paru` or `yay` for the AUR packages.
+
+<Tabs groupId="dms-channel">
+<TabItem value="stable" label="Stable Release" default>
+
+```bash
+sudo pacman -S dux-shell dux-gop
+paru -S dux-search-bin dux-calendar-bin dux-greeter-bin
+```
+
+</TabItem>
+<TabItem value="git" label="Latest Development Build">
+
+```bash
+paru -S dux-shell-git dux-gop-git dux-search-git dux-calendar-git dux-greeter-git
+```
+
+</TabItem>
+</Tabs>
+
+| Package | Stable | Development |
+| --- | --- | --- |
+| Dux Modular Shell | `dux-shell` (extra) | `dux-shell-git` (AUR) |
+| Dux GOP | `dux-gop` (extra) | `dux-gop-git` (AUR) |
+| Dux Search | `dux-search-bin` (AUR) | `dux-search-git` (AUR) |
+| Dux Calendar | `dux-calendar-bin` (AUR) | `dux-calendar-git` (AUR) |
+| Dux Greeter | `dux-greeter-bin` (AUR) | `dux-greeter-git` (AUR) |
+| Dux Edit | `dux-edit-bin` (AUR) | `dux-edit-git` (AUR) |
+| Dux Icons | `dux-icons` (AUR) | none |
+| dux-qt-runtime | `dux-qt-runtime` or `dux-qt-runtime-bin` (AUR) | `dux-qt-runtime-git` (AUR) |
+
+`niri` and the other compositors are available from the official Arch repositories. See the [Arch & Derivatives](../dms/installation.mdx?distro=arch#arch--derivatives) installation guide for details.
+
+### Fedora & Enterprise Linux
+
+The COPR repositories provide packages for Fedora 43/44/45, Rawhide, and Enterprise Linux 10 (RHEL, CentOS Stream, Rocky Linux, AlmaLinux) on the latest 10.x minor. Enable EPEL first on Enterprise Linux.
+
+niri comes from its maintainer's COPRs, not `duxlabs/dux-repo`. The development COPR also names its package `niri` (there is no `niri-git` package), so it needs `priority=1` to win over the Fedora build.
+
+<Tabs groupId="dms-channel">
+<TabItem value="stable" label="Stable Release" default>
+
+```bash
+sudo dnf copr enable duxlabs/dux-repo
+sudo dnf copr enable yalter/niri
+sudo dnf install niri
+```
+
+</TabItem>
+<TabItem value="git" label="Latest Development Build">
+
+```bash
+sudo dnf copr enable duxlabs/dux-repo
+sudo dnf copr enable yalter/niri-git
+echo "priority=1" | sudo tee -a /etc/yum.repos.d/_copr:copr.fedorainfracloud.org:yalter:niri-git.repo
+sudo dnf install niri
+# if niri is already installed, switch it to the development build
+sudo dnf distro-sync niri
+```
+
+</TabItem>
+</Tabs>
+
+### Debian
+
+The Dux Labs OBS repository provides **niri**, **libdux-qt-runtime0**, and other companions. Dux apps no longer need `quickshell`, so you do not need the Debian backports package for DMS; if you installed `quickshell` only for DMS, you can remove it with `sudo apt remove quickshell`.
+
+Select your release, then choose stable or development packages.
+
+<Tabs groupId="debian-release">
+<TabItem value="trixie" label="Debian 13 (Trixie)" default>
+
+<Tabs groupId="dms-channel">
+<TabItem value="stable" label="Stable Release" default>
+
+```bash
+curl -fsSL https://download.opensuse.org/repositories/home:duxlabs-dev:dux-repo/Debian_13/Release.key | \
+  sudo gpg --dearmor -o /etc/apt/keyrings/home-duxlabs-dev-dux-repo.gpg
+echo "deb [signed-by=/etc/apt/keyrings/home-duxlabs-dev-dux-repo.gpg] https://download.opensuse.org/repositories/home:/duxlabs-dev:/dux-repo/Debian_13/ /" | \
+  sudo tee /etc/apt/sources.list.d/home-duxlabs-dev-dux-repo.list
+sudo apt update
+sudo apt install niri
+```
+
+</TabItem>
+<TabItem value="git" label="Latest Development Build">
+
+```bash
+curl -fsSL https://download.opensuse.org/repositories/home:duxlabs-dev:dux-repo/Debian_13/Release.key | \
+  sudo gpg --dearmor -o /etc/apt/keyrings/home-duxlabs-dev-dux-repo.gpg
+echo "deb [signed-by=/etc/apt/keyrings/home-duxlabs-dev-dux-repo.gpg] https://download.opensuse.org/repositories/home:/duxlabs-dev:/dux-repo/Debian_13/ /" | \
+  sudo tee /etc/apt/sources.list.d/home-duxlabs-dev-dux-repo.list
+sudo apt update
+sudo apt install niri-git
+```
+
+</TabItem>
+</Tabs>
+
+</TabItem>
+<TabItem value="testing" label="Debian Testing">
+
+<Tabs groupId="dms-channel">
+<TabItem value="stable" label="Stable Release" default>
+
+```bash
+curl -fsSL https://download.opensuse.org/repositories/home:duxlabs-dev:dux-repo/Debian_Testing/Release.key | \
+  sudo gpg --dearmor -o /etc/apt/keyrings/home-duxlabs-dev-dux-repo.gpg
+echo "deb [signed-by=/etc/apt/keyrings/home-duxlabs-dev-dux-repo.gpg] https://download.opensuse.org/repositories/home:/duxlabs-dev:/dux-repo/Debian_Testing/ /" | \
+  sudo tee /etc/apt/sources.list.d/home-duxlabs-dev-dux-repo.list
+sudo apt update
+sudo apt install niri
+```
+
+</TabItem>
+<TabItem value="git" label="Latest Development Build">
+
+```bash
+curl -fsSL https://download.opensuse.org/repositories/home:duxlabs-dev:dux-repo/Debian_Testing/Release.key | \
+  sudo gpg --dearmor -o /etc/apt/keyrings/home-duxlabs-dev-dux-repo.gpg
+echo "deb [signed-by=/etc/apt/keyrings/home-duxlabs-dev-dux-repo.gpg] https://download.opensuse.org/repositories/home:/duxlabs-dev:/dux-repo/Debian_Testing/ /" | \
+  sudo tee /etc/apt/sources.list.d/home-duxlabs-dev-dux-repo.list
+sudo apt update
+sudo apt install niri-git
+```
+
+</TabItem>
+</Tabs>
+
+</TabItem>
+<TabItem value="sid" label="Debian Sid">
+
+<Tabs groupId="dms-channel">
+<TabItem value="stable" label="Stable Release" default>
+
+```bash
+curl -fsSL https://download.opensuse.org/repositories/home:duxlabs-dev:dux-repo/Debian_Unstable/Release.key | \
+  sudo gpg --dearmor -o /etc/apt/keyrings/home-duxlabs-dev-dux-repo.gpg
+echo "deb [signed-by=/etc/apt/keyrings/home-duxlabs-dev-dux-repo.gpg] https://download.opensuse.org/repositories/home:/duxlabs-dev:/dux-repo/Debian_Unstable/ /" | \
+  sudo tee /etc/apt/sources.list.d/home-duxlabs-dev-dux-repo.list
+sudo apt update
+sudo apt install niri
+```
+
+</TabItem>
+<TabItem value="git" label="Latest Development Build">
+
+```bash
+curl -fsSL https://download.opensuse.org/repositories/home:duxlabs-dev:dux-repo/Debian_Unstable/Release.key | \
+  sudo gpg --dearmor -o /etc/apt/keyrings/home-duxlabs-dev-dux-repo.gpg
+echo "deb [signed-by=/etc/apt/keyrings/home-duxlabs-dev-dux-repo.gpg] https://download.opensuse.org/repositories/home:/duxlabs-dev:/dux-repo/Debian_Unstable/ /" | \
+  sudo tee /etc/apt/sources.list.d/home-duxlabs-dev-dux-repo.list
+sudo apt update
+sudo apt install niri-git
+```
+
+</TabItem>
+</Tabs>
+
+</TabItem>
+</Tabs>
+
+### Ubuntu & Linux Mint {/* #ubuntu */}
+
+The PPA supports Ubuntu 26.04 LTS+ (Resolute Raccoon) and Linux Mint 27+.
+
+#### Step 1: Add the Dux Labs PPA
+
+```bash
+sudo add-apt-repository ppa:duxlabs/dux-repo
+sudo apt update
+```
+
+#### Step 2: Install packages
+
+<Tabs groupId="dms-channel">
+<TabItem value="stable" label="Stable Release" default>
+
+```bash
+sudo apt install niri
+```
+
+</TabItem>
+<TabItem value="git" label="Latest Development Build">
+
+```bash
+sudo apt install niri-git
+```
+
+</TabItem>
+</Tabs>
+
+### Void Linux
+
+Add the Dux Labs XBPS repository, synchronize it, and install whichever
+standalone packages you need:
+
+```bash
+echo "repository=https://void.duxlabs.dev/dux-repo/current" | sudo tee /etc/xbps.d/dux.conf
+sudo xbps-install -S
+sudo xbps-install -S dux-gop dux-search dux-calendar dux-files dux-edit dux-icons
+```
+
+The package names are `dux-gop`, `dux-search`, `dux-calendar`, `dux-files`, `dux-edit`, and `dux-icons`; they install
+the `dgop`, `dsearch`, `dcal`, `dfiles`, `dedit`, and `dux-icons` commands respectively. To install DMS itself,
+also configure the separate repository in the [Void Linux DMS installation
+guide](../dms/installation.mdx?distro=void#void-linux).
+
+### OpenSUSE
+
+Select your distribution, then choose stable or development packages.
+
+<Tabs groupId="opensuse-distro">
+<TabItem value="tumbleweed" label="Tumbleweed" default>
+
+<Tabs groupId="dms-channel">
+<TabItem value="stable" label="Stable Release" default>
+
+```bash
+sudo zypper addrepo https://download.opensuse.org/repositories/home:duxlabs-dev:dux-repo/openSUSE_Tumbleweed/home:duxlabs-dev:dux-repo.repo
+sudo zypper refresh
+sudo zypper install niri
+```
+
+</TabItem>
+<TabItem value="git" label="Latest Development Build">
+
+```bash
+sudo zypper addrepo https://download.opensuse.org/repositories/home:duxlabs-dev:dux-repo/openSUSE_Tumbleweed/home:duxlabs-dev:dux-repo.repo
+sudo zypper refresh
+sudo zypper install niri-git
+```
+
+</TabItem>
+</Tabs>
+
+</TabItem>
+<TabItem value="leap16" label="Leap 16">
+
+<Tabs groupId="dms-channel">
+<TabItem value="stable" label="Stable Release" default>
+
+```bash
+sudo zypper addrepo https://download.opensuse.org/repositories/home:duxlabs-dev:dux-repo/16.0/home:duxlabs-dev:dux-repo.repo
+sudo zypper refresh
+sudo zypper install niri
+```
+
+</TabItem>
+<TabItem value="git" label="Latest Development Build">
+
+```bash
+sudo zypper addrepo https://download.opensuse.org/repositories/home:duxlabs-dev:dux-repo/16.0/home:duxlabs-dev:dux-repo.repo
+sudo zypper refresh
+sudo zypper install niri-git
+```
+
+</TabItem>
+</Tabs>
+
+</TabItem>
+<TabItem value="leap161" label="Leap 16.1">
+
+<Tabs groupId="dms-channel">
+<TabItem value="stable" label="Stable Release" default>
+
+```bash
+sudo zypper addrepo https://download.opensuse.org/repositories/home:duxlabs-dev:dux-repo/16.1/home:duxlabs-dev:dux-repo.repo
+sudo zypper refresh
+sudo zypper install niri
+```
+
+</TabItem>
+<TabItem value="git" label="Latest Development Build">
+
+```bash
+sudo zypper addrepo https://download.opensuse.org/repositories/home:duxlabs-dev:dux-repo/16.1/home:duxlabs-dev:dux-repo.repo
+sudo zypper refresh
+sudo zypper install niri-git
+```
+
+</TabItem>
+</Tabs>
+
+</TabItem>
+<TabItem value="slowroll" label="Slowroll">
+
+<Tabs groupId="dms-channel">
+<TabItem value="stable" label="Stable Release" default>
+
+```bash
+sudo zypper addrepo https://download.opensuse.org/repositories/home:duxlabs-dev:dux-repo/openSUSE_Slowroll/home:duxlabs-dev:dux-repo.repo
+sudo zypper refresh
+sudo zypper install niri
+```
+
+</TabItem>
+<TabItem value="git" label="Latest Development Build">
+
+```bash
+sudo zypper addrepo https://download.opensuse.org/repositories/home:duxlabs-dev:dux-repo/openSUSE_Slowroll/home:duxlabs-dev:dux-repo.repo
+sudo zypper refresh
+sudo zypper install niri-git
+```
+
+</TabItem>
+</Tabs>
+
+</TabItem>
+</Tabs>
+
+### Niri Scrollable-Tiling Wayland Compositor
+
+Niri packages are available in both stable and development variants. Supported on distributions where niri is not available in the official repositories.
+
+[**Wiki**](https://yalter.github.io/niri/) | [**GitHub**](https://github.com/niri-wm/niri)
+
+## Repository Links
+
+### Fedora COPR
+
+The COPR provides packages for Fedora 43/44/45, Rawhide, and Enterprise Linux 10. On EL the `dux-repo` COPR also carries packages missing from EPEL 10: `greetd`, `xwayland-satellite`, `alacritty`, `gtk4-layer-shell`, `cava`, and `ghostty` (x86_64 only).
+
+- **Dux Core Repository**: [duxlabs/dux-repo](https://copr.fedorainfracloud.org/coprs/duxlabs/dux-repo/)
+- **DMS Stable**: [duxlabs/dms](https://copr.fedorainfracloud.org/coprs/duxlabs/dms/)
+- **DMS Development**: [duxlabs/dms-git](https://copr.fedorainfracloud.org/coprs/duxlabs/dms-git/)
+
+### Open Build Service (OBS)
+
+The OBS provides packages for OpenSUSE and Debian based distributions:
+
+- **Dux Labs OBS Home**: [home:duxlabs-dev](https://build.opensuse.org/project/show/home:duxlabs-dev)
+- **Dux Core Repository**: [home:duxlabs-dev:dux-repo](https://build.opensuse.org/project/show/home:duxlabs-dev:dux-repo)
+- **DMS Stable**: [home:duxlabs-dev:dms](https://build.opensuse.org/project/show/home:duxlabs-dev:dms)
+- **DMS Development**: [home:duxlabs-dev:dms-git](https://build.opensuse.org/project/show/home:duxlabs-dev:dms-git)
+
+### Launchpad PPA
+
+The Launchpad PPAs provide packages for Ubuntu distributions:
+
+- **Dux Labs Team Page**: [~duxlabs](https://launchpad.net/~duxlabs)
+- **Dux Core PPA**: [ppa:duxlabs/dux-repo](https://launchpad.net/~duxlabs/+archive/ubuntu/dux-repo)
+- **DMS Stable PPA**: [ppa:duxlabs/dms](https://launchpad.net/~duxlabs/+archive/ubuntu/dms)
+- **DMS Development PPA**: [ppa:duxlabs/dms-git](https://launchpad.net/~duxlabs/+archive/ubuntu/dms-git)
+
+## GitHub Repository
+
+The packaging configurations and build scripts are maintained in the official Dux Labs repository:
+
+**Repository**: [github.com/duxlabs-dev/dux-repo](https://github.com/duxlabs-dev/dux-repo)
+
+:::note[Official Dux Labs packages]
+
+**Official Dux Labs packages**: `dms`, `dms-cli`, `dux-gop`, `dsearch`, `dux-calendar`, `dux-calendar-git`, `dux-files`, `dux-files-git`, `dux-edit`, `dux-edit-git`, `dux-icons`, `dux-greeter`, `dux-greeter-git`, and `dms-color-picker` are developed and maintained by the Dux Labs team under the MIT License. External packages in these repositories are maintained by Dux Labs, but originate from upstream projects by their respective authors, credited in the package listings. They are considered unofficial Dux Labs packages unless stated otherwise by the project authors.
+Packages retain their upstream licenses: Niri (GPL-3.0), Quickshell and dux-qt-runtime (LGPL-3.0), Matugen (GPL-2.0), Cliphist (GPL-3.0).
+
+:::
+
+## Support
+
+If you encounter issues with the repositories or packages:
+
+1. Check the [Dux Modular Shell Installation Guide](../dms/installation.mdx) for common solutions
+2. Visit the [Support Page](../support.mdx) for community resources
+3. Report packaging issues on the [Dux Labs Repository](https://github.com/duxlabs-dev/dux-repo/issues)
+4. Report application issues on the [Dux Modular Shell Repository](https://github.com/duxlabs-dev/dux-shell/issues)
+
+## Contributing
+
+To contribute packages, see [Contributing](../contributing.mdx).

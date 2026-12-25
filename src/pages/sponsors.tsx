@@ -6,6 +6,8 @@ import {Favorite} from 'material-symbols/rounded/filled';
 import LandingBackground from '../components/LandingBackground';
 import ExpressiveShape from '../components/ExpressiveShape';
 import {shapePath} from '../components/ExpressiveShape/paths';
+import {Button, ButtonLink} from '@/components/ui/button';
+import {ctaArrow, ctaButton} from '@/components/RouteButton';
 import {
   AVATAR_SHAPES,
   GITHUB_SPONSORS_URL,
@@ -113,10 +115,10 @@ export default function Sponsors(): React.JSX.Element {
                     ? 'Our server is still gathering everyone. Give it a moment and try again.'
                     : 'Something went wrong on the way here. You can still support Dux below.'}
                 </p>
-                <button type="button" className={styles.retryButton} onClick={load}>
-                  <Refresh size={20} />
-                  <span>Try again</span>
-                </button>
+                <Button className="mt-6" onClick={load}>
+                  <Refresh />
+                  Try again
+                </Button>
               </div>
             )}
 
@@ -167,14 +169,14 @@ export default function Sponsors(): React.JSX.Element {
                 </p>
               </div>
               <div className={styles.becomeActions}>
-                <a href={GITHUB_SPONSORS_URL} target="_blank" rel="noopener noreferrer" className={styles.primaryCTA}>
-                  <span>Sponsor on GitHub</span>
-                  <ChevronRight size={20} className={styles.ctaArrow} />
-                </a>
-                <a href={KOFI_URL} target="_blank" rel="noopener noreferrer" className={styles.secondaryCTA}>
+                <ButtonLink variant="filled" className={ctaButton} href={GITHUB_SPONSORS_URL} target="_blank" rel="noopener noreferrer">
+                  Sponsor on GitHub
+                  <ChevronRight className={ctaArrow} />
+                </ButtonLink>
+                <ButtonLink className={ctaButton} href={KOFI_URL} target="_blank" rel="noopener noreferrer">
                   <span className={styles.kofiIcon} aria-hidden="true" />
-                  <span>Tip on Ko-fi</span>
-                </a>
+                  Tip on Ko-fi
+                </ButtonLink>
               </div>
             </div>
           </section>

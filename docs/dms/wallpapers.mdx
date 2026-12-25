@@ -1,0 +1,27 @@
+---
+title: Wallpapers
+description: Pan and zoom static Fill wallpapers per image and per display
+---
+
+# Wallpapers
+
+Wallpaper settings live under **Settings → Appearance** and **Settings → Appearance → Wallpapers**.
+
+## Position and zoom
+
+Position and zoom apply to static image wallpapers (including SVGs) when **Fill mode** is **Fill**. Video wallpapers, Material presets, solid colors, and other fill modes (**Fit**, **Stretch**, **Scroll**, **Tile**, **Tile Vertically**, **Tile Horizontally**, **Pad**) do not use custom positioning.
+
+- **Drag to pan:** Drag the **Desktop** preview under **Settings → Appearance**, or the **Desktop** (or **Light** and **Dark**) preview under **Settings → Appearance → Wallpapers**, along whichever axis overflows the display (`0`–`100%`, centered at `50%`). Center guide lines appear and snap near `50%`, and the active desktop updates live as you drag.
+- **Keyboard nudging:** Focus a draggable preview and press the arrow keys (`Left`, `Right`, `Up`, `Down`) to move the crop in `5%` steps along overflowing axes. On the **Settings → Appearance** preview, where `Left` and `Right` switch between **Desktop** and **Lock screen**, hold `Shift` (`Shift+Left`, `Shift+Right`) to nudge horizontally instead.
+- **Zoom:** Under **Settings → Appearance → Wallpapers** in the **Wallpaper** card, **Scale** zooms a static **Fill** image from `100%` to `300%` in `5%` steps. Above `100%`, both axes overflow and can be panned even when the image matches the display's aspect ratio.
+- **Undo and reset:** Hovering or focusing a repositionable preview shows an **Undo** button that steps back through up to 20 changes in the current session. The reset button on the **Scale** row restores centered `50%` pan and `100%` scale.
+
+## Displays, modes and surfaces
+
+Positions and scale are saved per image path in `~/.local/state/dms/session.json` (`wallpaperPositions`, up to 200 images), so switching away from an image and back keeps its crop.
+
+With **Separate per display** on, choose a monitor in the **Display** dropdown to save an override for that display; displays without an override fall back to the image's global position. With **Separate light and dark** on, the **Light** and **Dark** previews under **Wallpapers** each save a position for their image (different images are positioned independently).
+
+The crop and zoom apply to the desktop wallpaper, the Overview blur layer, and the lock screen when it uses the desktop wallpaper in **Fill** mode. A custom lock screen wallpaper image stays centered at `100%`.
+
+Wallpaper positions are session state and are not included in [config profiles](./config-profiles).

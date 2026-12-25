@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"strings"
+	"time"
 
 	"github.com/duxlabs-dev/dux-docs/server/internal/log"
 )
@@ -12,6 +13,11 @@ const (
 	Topic     = "org.fedoraproject.prod.bodhi.update.complete.stable"
 	EventType = "fedora-qt-update"
 )
+
+// Bodhi reports stable before the mirrors serve the new builds, and dux-repo checks
+// the mirrors, so the same dispatch is sent again once they have caught up.
+// Repeats are no-ops there once the rebuild has happened.
+var defaultRetryDelays = []time.Duration{30 * time.Minute, 2 * time.Hour}
 
 type Dispatcher interface {
 	Dispatch(ctx context.Context, owner, repo, eventType string, payload any) error
@@ -22,6 +28,7 @@ type Watcher struct {
 	repo     string
 	packages map[string]struct{}
 	dispatch Dispatcher
+	retries  []time.Duration
 }
 
 type Payload struct {
@@ -32,6 +39,7 @@ type Payload struct {
 	Release string   `json:"release"`
 	DistTag string   `json:"dist_tag"`
 	Builds  []string `json:"builds"`
+	Attempt int      `json:"attempt"`
 }
 
 type bodhiMessage struct {
@@ -55,7 +63,7 @@ func NewWatcher(owner, repo string, packages []string, dispatch Dispatcher) *Wat
 			watched[p] = struct{}{}
 		}
 	}
-	return &Watcher{owner: owner, repo: repo, packages: watched, dispatch: dispatch}
+	return &Watcher{owner: owner, repo: repo, packages: watched, dispatch: dispatch, retries: defaultRetryDelays}
 }
 
 func (w *Watcher) Handle(ctx context.Context, topic string, body []byte) {
@@ -69,8 +77,32 @@ func (w *Watcher) Handle(ctx context.Context, topic string, body []byte) {
 	}
 
 	log.Info("Fedora qt6 update reached stable, dispatching rebuild", "release", payload.Release, "builds", payload.Builds)
+	w.send(ctx, payload, 1)
+	if len(w.retries) > 0 {
+		go w.resend(ctx, payload)
+	}
+}
+
+func (w *Watcher) send(ctx context.Context, payload Payload, attempt int) {
+	payload.Attempt = attempt
 	if err := w.dispatch.Dispatch(ctx, w.owner, w.repo, EventType, payload); err != nil {
-		log.Error("Failed to dispatch qt rebuild", "err", err, "update", payload.Update)
+		log.Error("Failed to dispatch qt rebuild", "err", err, "update", payload.Update, "attempt", attempt)
+	}
+}
+
+func (w *Watcher) resend(ctx context.Context, payload Payload) {
+	var waited time.Duration
+	for i, at := range w.retries {
+		timer := time.NewTimer(at - waited)
+		select {
+		case <-ctx.Done():
+			timer.Stop()
+			return
+		case <-timer.C:
+		}
+		waited = at
+		log.Info("Dispatching qt rebuild again for mirror lag", "release", payload.Release, "update", payload.Update, "after", at)
+		w.send(ctx, payload, i+2)
 	}
 }
 

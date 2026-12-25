@@ -1,0 +1,136 @@
+---
+title: NixOS Installation (Flake)
+description: Install and configure Dux Greeter on NixOS using flakes
+sidebar_position: 4
+---
+
+import Hero from '@site/src/components/Hero';
+
+<Hero
+  asciiArt={`██████╗ ██╗   ██╗██╗  ██╗     ██████╗ ██████╗ ███████╗███████╗████████╗███████╗██████╗ 
+██╔══██╗██║   ██║╚██╗██╔╝    ██╔════╝ ██╔══██╗██╔════╝██╔════╝╚══██╔══╝██╔════╝██╔══██╗
+██║  ██║██║   ██║ ╚███╔╝     ██║  ███╗██████╔╝█████╗  █████╗     ██║   █████╗  ██████╔╝
+██║  ██║██║   ██║ ██╔██╗     ██║   ██║██╔══██╗██╔══╝  ██╔══╝     ██║   ██╔══╝  ██╔══██╗
+██████╔╝╚██████╔╝██╔╝ ██╗    ╚██████╔╝██║  ██║███████╗███████╗   ██║   ███████╗██║  ██║
+╚═════╝  ╚═════╝ ╚═╝  ╚═╝     ╚═════╝ ╚═╝  ╚═╝╚══════╝╚══════╝   ╚═╝   ╚══════╝╚═╝  ╚═╝`}
+  hideTitle={true}
+/>
+
+Install Dux Greeter with the flake's NixOS module.
+
+:::info[Native NixOS module]
+For a system-wide install on NixOS 26.11, use the [module included in nixpkgs](./nixos.mdx). The upstream flake uses the options documented below.
+:::
+
+## Installation
+
+### 1. Add Flake Inputs
+
+Add the required flake inputs to your `flake.nix` if you haven't yet:
+
+```nix title="flake.nix"
+{
+  inputs = {
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+
+    dux-greeter = {
+      url = "github:duxlabs-dev/dux-greeter";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+  };
+}
+```
+
+### 2. Import the NixOS Module
+
+Add the Dux Greeter module to your NixOS configuration imports:
+
+```nix
+imports = [
+  inputs.dux-greeter.nixosModules.default
+];
+```
+
+:::note[NixOS module only]
+
+Dux Greeter is only available as a NixOS module (not as a home-manager module), since it needs to run at the system level for login management.
+
+:::
+
+### 3. Enable Dux Greeter
+
+Enable and configure the greeter in your NixOS configuration:
+
+```nix
+programs.dms-greeter = {
+  enable = true;
+  compositor.name = "niri";  # Or "hyprland" or "sway"
+};
+```
+
+:::note[Compositors come from NixOS config]
+
+Compositors must be installed via NixOS configuration to appear in Dux Greeter, not via home-manager.
+
+:::
+
+## Configuration Options
+
+```nix
+programs.dms-greeter = {
+  compositor = {
+    name = "niri"; # Required. Can be also "hyprland" or "sway"
+    customConfig = ''
+      # Optional custom compositor configuration
+    '';
+  };
+
+  # Sync your user's Dux Modular Shell theme with the greeter. You'll probably want this
+  configHome = "/home/yourusername";
+
+  # Custom config files for non-standard config locations
+  configFiles = [
+    "/home/yourusername/.config/dms/settings.json"
+  ];
+
+  # Save the logs to a file
+  logs = {
+    save = true;
+    path = "/tmp/dms-greeter.log";
+  };
+
+  # Custom dux-qt-runtime library, built into dms-greeter (optional,
+  # needs a dux-qt-runtime flake input that follows your nixpkgs; defaults to
+  # the one dux-greeter pins, built against your nixpkgs)
+  duxQtRuntime.package = inputs.dux-qt-runtime.packages.${pkgs.stdenv.hostPlatform.system}.dux-qt-runtime;
+};
+```
+
+The greeter no longer uses a Quickshell package. The old `quickshell.package` option is removed; evaluation fails with a message pointing to `duxQtRuntime.package`.
+
+## Binary Cache
+
+dux-qt-runtime, the Quickshell runtime built into Dux Greeter, takes a while to build from source. CI publishes `x86_64-linux` and `aarch64-linux` builds of every commit on `master` to `nix-cache.duxlabs.dev`, built against the latest `nixos-unstable` and `nixos-26.05` channel commits. Releases up to 2.1 use Quickshell from nixpkgs and don't need the cache.
+
+Add the cache to your NixOS configuration:
+
+```nix
+nix.settings = {
+  extra-substituters = [ "https://nix-cache.duxlabs.dev" ];
+  extra-trusted-public-keys = [ "dux-1:lrBykuzHKu9F6WsCbK83C9/uOrfqUY1kflRZtrUcMF0=" ];
+};
+```
+
+The settings apply after a rebuild, so rebuild once with them before enabling Dux Greeter.
+
+The cache has builds for the channel commits CI saw, so it applies when your `nixpkgs` input is on `nixos-unstable` or `nixos-26.05` and the flake follows it, as in the inputs above. A new channel commit reaches the cache within a few hours of the channel moving. Other nixpkgs commits, and overlays that change Qt or its dependencies, build from source.
+
+Keep `inputs.nixpkgs.follows` on the flake input. A build against a different nixpkgs than your system mixes two versions of Qt and the graphics libraries in one session, which can crash.
+
+## Rebuilding
+
+Rebuild to apply the changes:
+
+```bash
+sudo nixos-rebuild switch
+```

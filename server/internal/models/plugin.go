@@ -3,21 +3,28 @@ package models
 import "time"
 
 type RegistryPlugin struct {
-	ID           string   `json:"id"`
-	Name         string   `json:"name"`
-	Capabilities []string `json:"capabilities"`
-	Category     string   `json:"category"`
-	Repo         string   `json:"repo"`
-	Path         string   `json:"path,omitempty"`
-	Author       string   `json:"author"`
-	FirstParty   bool     `json:"firstParty,omitempty"`
-	Featured     bool     `json:"featured,omitempty"`
-	Description  string   `json:"description"`
-	Dependencies []string `json:"dependencies"`
-	Compositors  []string `json:"compositors"`
-	Distro       []string `json:"distro"`
-	Screenshot   string   `json:"screenshot,omitempty"`
-	RequiresDMS  string   `json:"requires_dms,omitempty"`
+	ID           string     `json:"id"`
+	Name         string     `json:"name"`
+	Capabilities []string   `json:"capabilities"`
+	Category     string     `json:"category"`
+	Repo         string     `json:"repo"`
+	Path         string     `json:"path,omitempty"`
+	Author       string     `json:"author"`
+	FirstParty   bool       `json:"firstParty,omitempty"`
+	Featured     bool       `json:"featured,omitempty"`
+	Description  string     `json:"description"`
+	Dependencies []string   `json:"dependencies"`
+	Compositors  []string   `json:"compositors"`
+	Distro       []string   `json:"distro"`
+	Screenshot   string     `json:"screenshot,omitempty"`
+	RequiresDMS  string     `json:"requires_dms,omitempty"`
+	App          *PluginApp `json:"-"`
+}
+
+type PluginApp struct {
+	ID       string `json:"id"`
+	Name     string `json:"name"`
+	Requires string `json:"requires,omitempty"`
 }
 
 type PluginMetadata struct {
@@ -41,32 +48,33 @@ type LyricsProvider struct {
 }
 
 type Plugin struct {
-	ID           string    `json:"id"`
-	Name         string    `json:"name"`
-	Capabilities []string  `json:"capabilities"`
-	Category     string    `json:"category"`
-	Repo         string    `json:"repo"`
-	Author       string    `json:"author"`
-	FirstParty   bool      `json:"firstParty"`
-	Featured     bool      `json:"featured"`
-	Description  string    `json:"description"`
-	Dependencies []string  `json:"dependencies"`
-	Compositors  []string  `json:"compositors"`
-	Distro       []string  `json:"distro"`
-	Screenshot   string    `json:"screenshot"`
-	PreviewURL   string    `json:"previewUrl,omitempty"`
-	ThumbURL     string    `json:"thumbUrl,omitempty"`
-	RequiresDMS  string    `json:"requires_dms,omitempty"`
-	Version      string    `json:"version"`
-	Icon         string    `json:"icon,omitempty"`
-	Permissions  []string  `json:"permissions,omitempty"`
-	UpdatedAt    time.Time `json:"updated_at"`
-	CreatedAt    time.Time `json:"created_at"`
-	Upvotes      int       `json:"upvotes"`
-	IssueURL     string    `json:"issueUrl,omitempty"`
-	IssueNumber  int       `json:"issueNumber,omitempty"`
-	Status       []string  `json:"status,omitempty"`
-	Similar      []string  `json:"similar,omitempty"`
+	ID           string     `json:"id"`
+	Name         string     `json:"name"`
+	Capabilities []string   `json:"capabilities"`
+	Category     string     `json:"category"`
+	Repo         string     `json:"repo"`
+	Author       string     `json:"author"`
+	FirstParty   bool       `json:"firstParty"`
+	Featured     bool       `json:"featured"`
+	Description  string     `json:"description"`
+	Dependencies []string   `json:"dependencies"`
+	Compositors  []string   `json:"compositors"`
+	Distro       []string   `json:"distro"`
+	Screenshot   string     `json:"screenshot"`
+	PreviewURL   string     `json:"previewUrl,omitempty"`
+	ThumbURL     string     `json:"thumbUrl,omitempty"`
+	RequiresDMS  string     `json:"requires_dms,omitempty"`
+	App          *PluginApp `json:"app,omitempty"`
+	Version      string     `json:"version"`
+	Icon         string     `json:"icon,omitempty"`
+	Permissions  []string   `json:"permissions,omitempty"`
+	UpdatedAt    time.Time  `json:"updated_at"`
+	CreatedAt    time.Time  `json:"created_at"`
+	Upvotes      int        `json:"upvotes"`
+	IssueURL     string     `json:"issueUrl,omitempty"`
+	IssueNumber  int        `json:"issueNumber,omitempty"`
+	Status       []string   `json:"status,omitempty"`
+	Similar      []string   `json:"similar,omitempty"`
 }
 
 type ThemeVariantOption struct {

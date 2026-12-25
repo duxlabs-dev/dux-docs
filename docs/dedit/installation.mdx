@@ -20,11 +20,11 @@ import TabItem from '@theme/TabItem';
 
 # Dux Edit Installation
 
-Dux Edit installs a single `dux-edit` binary with the UI embedded, a `dedit` alias, a desktop entry, AppStream metadata, an icon, and a polkit policy for saving files as administrator.
+Dux Edit installs a single `dedit` binary with the UI embedded, a desktop entry, AppStream metadata, an icon, and a polkit policy for saving files as administrator.
 
 ## Requirements
 
-- dux-qt-base 0.4.3 or newer, Dux's build of [Quickshell](https://quickshell.org) that runs the UI: `dux-qt-base` on Arch, Fedora and Void, `libdux-qt-base0` on openSUSE, Debian, Ubuntu and PikaOS, from the [Dux repositories](../repo/index.mdx). Building with `QTBASE=1` embeds the runtime instead.
+- dux-qt-runtime 0.4.3 or newer, Dux's build of [Quickshell](https://quickshell.org) that runs the UI: `dux-qt-runtime` on Arch, Fedora and Void, `libdux-qt-runtime0` on openSUSE, Debian and Ubuntu, `libdux-qt-base0` on PikaOS, from the [Dux repositories](../repo/index.mdx). A source build embeds the runtime when it is not installed.
 - Go 1.27.3 or newer (build from source only; the binary is pure Go with no cgo)
 
 Optional:
@@ -37,7 +37,7 @@ Optional:
 
 ## Distribution Packages
 
-The stable package follows tagged releases (`dux-edit`, or `dux-edit-bin` on Arch). The `dux-edit-git` package builds from upstream `master`; Void carries only the stable package. Where both are available, they conflict, so install one. They pull in dux-qt-base automatically, and on most distributions they also recommend polkit and hunspell. Install Hunspell dictionaries for the languages you want to spellcheck.
+The stable package follows tagged releases (`dux-edit`, or `dux-edit-bin` on Arch). The `dux-edit-git` package builds from upstream `master`; Void carries only the stable package. Where both are available, they conflict, so install one. They pull in dux-qt-runtime automatically, and on most distributions they also recommend polkit and hunspell. Install Hunspell dictionaries for the languages you want to spellcheck.
 
 ### Arch Linux
 
@@ -172,7 +172,7 @@ sudo xbps-install -S dux-edit
 
 On the first sync, `xbps-install` shows the Dux Labs signing key fingerprint and asks you to trust it.
 
-Distribution packages install `dux-edit` and the `dedit` alias to `/usr/bin`, plus the desktop entry, icon, AppStream metadata, polkit policy and shell completions.
+Distribution packages install `dedit` to `/usr/bin`, plus the desktop entry, icon, AppStream metadata, polkit policy and shell completions.
 
 ## Release Binary
 
@@ -180,13 +180,13 @@ Each tagged release publishes `linux-amd64` and `linux-arm64` binaries with the 
 
 
 ```bash
-curl -fsSLO https://github.com/duxlabs-dev/dux-edit/releases/latest/download/dux-edit-linux-amd64.tar.gz
-tar -xzf dux-edit-linux-amd64.tar.gz
-sudo install -Dm755 dux-edit-linux-amd64 /usr/local/bin/dux-edit
+curl -fsSLO https://github.com/duxlabs-dev/dux-edit/releases/latest/download/dedit-linux-amd64.tar.gz
+tar -xzf dedit-linux-amd64.tar.gz
+sudo install -Dm755 dedit-linux-amd64 /usr/local/bin/dedit
 ```
 
 
-The release binary does not embed dux-qt-base, so install it first (see [Requirements](#requirements)). The desktop entry and polkit policy come from a distribution package or `make install`.
+The release binary does not embed dux-qt-runtime, so install it first (see [Requirements](#requirements)). The desktop entry and polkit policy come from a distribution package or `make install`.
 
 ## Build from Source
 
@@ -197,11 +197,11 @@ make
 sudo make install
 ```
 
-`make` builds `core/bin/dux-edit` with the UI embedded. `make QTBASE=1` also builds dux-qt-base from the submodule and embeds it. `make install` puts these under `/usr/local` (change it with `PREFIX`, and stage with `DESTDIR`):
+`make` builds `core/bin/dedit` with the UI embedded. When no dux-qt-runtime is installed, it also builds dux-qt-runtime from the submodule (needs CMake, Ninja and its [build dependencies](../qtruntime/installation.mdx#build-from-source)) and embeds it; `QTRUNTIME=0` or `QTRUNTIME=1` forces either way. `make install` puts these under `/usr/local` (change it with `PREFIX`, and stage with `DESTDIR`):
 
 | File | Location |
 | --- | --- |
-| `dux-edit`, `dedit` | `$PREFIX/bin` |
+| `dedit` | `$PREFIX/bin` |
 | `dev.duxlabs.edit.desktop` | `$PREFIX/share/applications` |
 | `dev.duxlabs.edit.svg` | `$PREFIX/share/icons/hicolor/scalable/apps` |
 | `dev.duxlabs.edit.metainfo.xml` | `$PREFIX/share/metainfo` |
@@ -220,8 +220,8 @@ Builds without the embedded UI and loads `quickshell/` from the repo with hot re
 ## Run It
 
 ```bash
-dux-edit                # show the window, starting the app first if needed
-dux-edit run -d         # start in the background
+dedit                   # show the window, starting the app first if needed
+dedit run -d            # start in the background
 ```
 
 Open it from your launcher, or bind a key. See [IPC](./ipc.mdx#keybinds) for compositor examples.

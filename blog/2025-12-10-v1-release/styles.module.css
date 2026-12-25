@@ -607,32 +607,6 @@
   line-height: 1.5;
 }
 
-/* ===== DISCORD BUTTON ===== */
-.discordButton {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25em;
-  padding: 0 0.35em;
-  background: #5865F2;
-  color: #fff !important;
-  font-size: inherit;
-  font-weight: 600;
-  text-decoration: none !important;
-  border-radius: 3px;
-  transition: all 0.2s ease;
-}
-
-.discordButton:hover {
-  background: #4752c4;
-}
-
-.discordButton img {
-  flex-shrink: 0;
-  height: 0.75em;
-  width: auto;
-  filter: brightness(0) invert(1);
-}
-
 /* ===== RESPONSIVE ===== */
 @media (max-width: 768px) {
   .blogHero {

@@ -1,0 +1,45 @@
+---
+title: Settings
+description: Configure Dux Edit, its appearance, editor and plugins
+sidebar_position: 5
+---
+
+import Hero from '@site/src/components/Hero';
+
+<Hero
+  asciiArt={`██████╗ ██╗   ██╗██╗  ██╗     ███████╗██████╗ ██╗████████╗
+██╔══██╗██║   ██║╚██╗██╔╝     ██╔════╝██╔══██╗██║╚══██╔══╝
+██║  ██║██║   ██║ ╚███╔╝      █████╗  ██║  ██║██║   ██║   
+██║  ██║██║   ██║ ██╔██╗      ██╔══╝  ██║  ██║██║   ██║   
+██████╔╝╚██████╔╝██╔╝ ██╗     ███████╗██████╔╝██║   ██║   
+╚═════╝  ╚═════╝ ╚═╝  ╚═╝     ╚══════╝╚═════╝ ╚═╝   ╚═╝   `}
+  hideTitle={true}
+/>
+
+# Settings
+
+Open Settings with `Ctrl+,` or from the window menu. Changes apply immediately. Use the search field to find a setting, or browse the categories for appearance, the editor, files, spellcheck and plugins.
+
+Settings are stored in `~/.config/dux/edit/settings.json` (or under `$XDG_CONFIG_HOME` when set). Document text is not stored there.
+
+## Appearance
+
+Dux Edit follows Dux Modular Shell colors when they are available. On other desktops it uses a preset, which you can choose in **Appearance**. You can also choose a preset while using DMS. The light or dark theme can follow the system preference or be set manually.
+
+## Editor
+
+The **Editor** category controls the font, line numbers, wrapping, minimap, Vim keys, Markdown preview and formatting toolbar. Tab width can also be set per file by `.editorconfig` or a Vim modeline. See [Keyboard](./keyboard.mdx) for shortcuts and Vim keys.
+
+Syntax highlighting colors follow the theme until customized in **Highlighting**. Highlighting is disabled for documents over 2 MiB, 50,000 lines or with a line longer than 10,000 UTF-16 code units; you can choose a language from the status bar.
+
+## Files
+
+The **Files** category controls autosave, session restoration and what happens when the window closes. It also offers to import DMS notepad tabs and settings without changing the originals. See [Usage](./usage.mdx#drafts-and-recovery) for drafts and crash recovery, and [Running in the Background](./usage.mdx#running-in-the-background) for background mode.
+
+## Spellcheck
+
+Spellcheck needs `hunspell` and a dictionary for each language you want to check. Choose an installed language in **Spellcheck**, or follow the system locale. Words added from the spelling menu are saved in `~/.config/dux/edit/custom_dictionary.txt` (or under `$XDG_CONFIG_HOME` when set).
+
+## Plugins
+
+Use **Plugins** to enable, disable and configure installed plugins. **Rescan** looks for newly installed plugins. See [Plugins](./plugins.mdx) for installation, the plugin API and an example.

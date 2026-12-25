@@ -83,17 +83,13 @@ programs.dsearch = {
   # Custom configuration (TOML format)
   config = {
     # Server configuration
-    listen_addr = ":43654";
+    listen_addr = "127.0.0.1:43654";
     
     # Index settings
     index_path = "~/.cache/dsearch/index";
     max_file_bytes = 2097152;  # 2MB
     worker_count = 4;
     index_all_files = true;
-    
-    # Auto-reindex settings
-    auto_reindex = false;
-    reindex_interval_hours = 24;
     
     # Text file extensions
     text_extensions = [
@@ -152,7 +148,7 @@ programs.dsearch = {
   enable = true;
   
   config = {
-    listen_addr = ":43654";
+    listen_addr = "127.0.0.1:43654";
     max_file_bytes = 5242880;  # 5MB
     worker_count = 8;
     
@@ -217,7 +213,7 @@ If port 43654 is already in use, customize the port in your configuration:
 ```nix
 programs.dsearch = {
   enable = true;
-  config.listen_addr = ":9876";  # Use a different port
+  config.listen_addr = "127.0.0.1:9876";  # Use a different port
 };
 ```
 
@@ -238,40 +234,6 @@ home-manager switch --show-trace
 ```
 
 The `--show-trace` flag will show detailed error messages if there are issues.
-
-## Advanced Configuration
-
-### Using a Custom Package
-
-You can use a specific version or custom build of Dux Search:
-
-```nix
-programs.dsearch = {
-  enable = true;
-  package = pkgs.dsearch.overrideAttrs (oldAttrs: {
-    version = "0.2.0";
-    # Custom package attributes
-  });
-};
-```
-
-### Multiple Index Paths
-
-Configure Dux Search to index multiple directory trees:
-
-```nix
-programs.dsearch = {
-  enable = true;
-  config.index = {
-    paths = [
-      "~"
-      "/mnt/storage"
-      "/opt/projects"
-    ];
-    max_depth = 8;
-  };
-};
-```
 
 ## Next Steps
 

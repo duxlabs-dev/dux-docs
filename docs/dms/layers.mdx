@@ -51,9 +51,6 @@ All popouts share one surface per screen:
 | ------------ | ------------ |
 | Every popout | `dms:popout` |
 
-The per-popout namespaces from earlier releases (`dms:control-center`, `dms:dash`, `dms:app-launcher`, `dms:battery`, `dms:vpn`, `dms:notification-center-popout`, `dms:process-list-popout`, `dms:tray-menu`, `dms:plugins:<namespace>`) no longer exist as layer surfaces. Rules written for them should match `dms:popout` instead.
-
-
 ### Desktop widgets
 Desktop widget (both builtins and plugins) and other layers related to desktop widgets.
 
@@ -109,9 +106,9 @@ On Hyprland 0.56 and newer, DMS blurs its own surfaces through `ext-background-e
 
 :::info[Disable shell animations and dim]
 
-In order for some layer rules (such as `animation`, `blur` and `dimaround`), you will have to disable the shell's animations and dim effect.
+Some layer rules (such as `animation`, `blur` and `dimaround`) need the shell's animations and dim effect disabled.
 
-- You can tone down animations in **Settings** > **Fonts & motion** > **Animations**.
+- You can tone down animations in **Settings** > **Motion**.
 - You can disable the dim in **Settings** > **Launcher** and untoggle **Darken modal background**.
 
 :::
@@ -229,8 +226,6 @@ hyprctl eval 'hl.config({ decoration = { blur = { enabled = false } } })'
 # Test performance
 hyprctl reload
 ```
-
-Hyprland 0.57 removed `hyprctl keyword`.
 
 You can find more about Hyprland's layer rules [here](https://wiki.hypr.land/configuring/core/rules/layer-rules/).
 

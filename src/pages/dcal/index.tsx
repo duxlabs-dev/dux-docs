@@ -1,11 +1,12 @@
 import React from 'react';
 import Head from '@docusaurus/Head';
 import useBaseUrl from '@docusaurus/useBaseUrl';
+import {ButtonLink} from '@/components/ui/button';
 import styles from './index.module.css';
 
 export default function DuxCalendarHome(): React.ReactNode {
   return (
-    <div className={styles.page}>
+    <div className={styles.page} data-theme="dark">
       <Head>
         <title>Dux Calendar</title>
         <meta name="application-name" content="Dux Calendar" />
@@ -51,21 +52,13 @@ export default function DuxCalendarHome(): React.ReactNode {
         </p>
 
         <nav className={styles.links} aria-label="Dux Calendar links">
-          <a className={`${styles.linkButton} ${styles.linkPrimary}`} href="/docs/dcal/installation">
+          <ButtonLink variant="filled" href="/docs/dcal/installation">
             Download Dux Calendar
-          </a>
-          <a className={styles.linkButton} href="/docs/dcal/">
-            Documentation
-          </a>
-          <a className={styles.linkButton} href="/dcal/privacy">
-            Privacy Policy
-          </a>
-          <a className={styles.linkButton} href="/dcal/terms">
-            Terms of Service
-          </a>
-          <a className={styles.linkButton} href="https://github.com/duxlabs-dev/dux-calendar">
-            Source Code
-          </a>
+          </ButtonLink>
+          <ButtonLink href="/docs/dcal/">Documentation</ButtonLink>
+          <ButtonLink href="/dcal/privacy">Privacy Policy</ButtonLink>
+          <ButtonLink href="/dcal/terms">Terms of Service</ButtonLink>
+          <ButtonLink href="https://github.com/duxlabs-dev/dux-calendar">Source Code</ButtonLink>
         </nav>
 
         <figure className={styles.screenshot}>

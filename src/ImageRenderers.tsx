@@ -2,6 +2,7 @@ import type { ImageRenderer, DocsPageData, BlogPageData } from '@acid-info/docus
 import { readFileSync } from 'fs'
 import { join } from 'path'
 import React from 'react'
+import {teddyDamageSvg} from './components/TeddyDamage/art'
 import {shapePath} from './components/ExpressiveShape/paths'
 
 interface PagesPageData {
@@ -607,6 +608,57 @@ export const stormborn = (): ReturnType<ImageRenderer> => [
   {width: BASE_WIDTH, height: BASE_HEIGHT, fonts},
 ]
 
+const teddyDamageDataUrl = `data:image/svg+xml;base64,${Buffer.from(teddyDamageSvg()).toString('base64')}`
+
+const acUnitPath = 'M440-246 337-145q-11 11-27.5 11T282-146q-12-11-12-27.5t12-28.5l158-158v-80h-80L201-281q-11 11-27.5 11T145-282q-11-11-11-27.5t11-27.5l101-103H119q-17 0-28-11.5T80-480t11.5-28.5T120-520h126L145-622q-11-11-11-27.5t12-28.5q11-11 27.5-11t28.5 11l158 158h80v-80L281-758q-11-11-11-27.5t12-28.5q11-11 27.5-11t27.5 11l103 100v-126q0-17 11.5-28.5T480-880t28.5 11.5T520-840v126l102-100q11-11 27.5-11t28.5 11q11 12 11 28.5T678-758L520-600v80h80l158-158q11-11 27.5-11t28.5 12q11 11 11 27.5T814-622L714-520h126q17 0 28.5 11.5T880-480t-11.5 28.5T840-440H714l100 103q11 11 11 27.5T814-282q-12 12-28.5 12T758-282L600-440h-80v80l158 159q11 11 11 27.5T677-145q-11 11-27.5 11T622-145L520-246v127q0 17-11.5 28T480-80t-28.5-11.5T440-120z'
+
+const runtimeFlakes = [
+  {x: 18, y: 16, size: 58, turn: 12, alpha: 0.5},
+  {x: 250, y: 22, size: 26, turn: -20, alpha: 0.42},
+  {x: 470, y: 30, size: 34, turn: 30, alpha: 0.44},
+  {x: 690, y: 14, size: 22, turn: 5, alpha: 0.4},
+  {x: 1110, y: 20, size: 44, turn: -25, alpha: 0.48},
+  {x: 40, y: 560, size: 30, turn: -15, alpha: 0.4},
+  {x: 610, y: 574, size: 24, turn: 22, alpha: 0.38},
+  {x: 1094, y: 528, size: 72, turn: 8, alpha: 0.48},
+]
+
+export const runtimeRelease = (): ReturnType<ImageRenderer> => [
+  <div style={{display: 'flex', width: BASE_WIDTH, height: BASE_HEIGHT, position: 'relative', overflow: 'hidden', backgroundColor: '#1b1723', color: '#e9e1ee', fontFamily: 'Google Sans Flex'}}>
+    <div
+      style={{
+        position: 'absolute',
+        width: '100%',
+        height: '100%',
+        backgroundImage:
+          'linear-gradient(180deg, rgba(199, 182, 255, 0.2) 0%, transparent 26%), radial-gradient(ellipse 55% 50% at 0% 0%, rgba(199, 182, 255, 0.2) 0%, transparent 70%), radial-gradient(ellipse 45% 45% at 100% 100%, rgba(199, 182, 255, 0.18) 0%, transparent 70%)',
+      }}
+    />
+    {runtimeFlakes.map((flake) => (
+      <svg
+        key={`${flake.x}-${flake.y}`}
+        width={flake.size}
+        height={flake.size}
+        viewBox="0 -960 960 960"
+        style={{position: 'absolute', left: flake.x, top: flake.y, opacity: flake.alpha, transform: `rotate(${flake.turn}deg)`}}
+      >
+        <path d={acUnitPath} fill="#b998f3" />
+      </svg>
+    ))}
+    <img src={teddyDamageDataUrl} width={420} height={483} style={{position: 'absolute', right: 32, top: 74}} />
+    <div style={{display: 'flex', flexDirection: 'column', alignItems: 'flex-start', justifyContent: 'center', paddingLeft: 64, width: 740, height: '100%', position: 'relative'}}>
+      <div style={{display: 'flex', flexDirection: 'column', gap: 12, fontSize: 112, fontWeight: 800, lineHeight: 1, letterSpacing: '-0.04em'}}>
+        <span>Dux Desktop</span>
+        <span style={{color: '#b998f3', fontSize: 220}}>2.2</span>
+      </div>
+      <div style={{display: 'flex', marginTop: 34, marginRight: '-0.3em', fontSize: 44, fontWeight: 700, lineHeight: 1, letterSpacing: '0.3em', color: '#cac0d4'}}>
+        TEDDY BEAR
+      </div>
+    </div>
+  </div>,
+  {width: BASE_WIDTH, height: BASE_HEIGHT, fonts},
+]
+
 export const blog: ImageRenderer<BlogPageData> = (data) => {
   // Handle different blog page types
   let title = 'Updates'
@@ -615,6 +667,7 @@ export const blog: ImageRenderer<BlogPageData> = (data) => {
   let isV14Release = false
   let isV20Release = false
   let isV21Release = false
+  let isV22Release = false
   let isDankCalendar = false
   let hasStaticImage = false
 
@@ -630,6 +683,7 @@ export const blog: ImageRenderer<BlogPageData> = (data) => {
     isV14Release = slug === 'v1-4-release'
     isV20Release = slug === 'v2-0-release'
     isV21Release = slug === 'v2-1-release'
+    isV22Release = slug === 'v2-2-release'
     const frontMatter = metadata?.frontMatter as Record<string, unknown> | undefined
     hasStaticImage = Boolean(frontMatter?.image)
     isDankCalendar = slug === 'dankcalendar-release'
@@ -648,6 +702,7 @@ export const blog: ImageRenderer<BlogPageData> = (data) => {
 
   if (isV20Release) return heisenberg()
   if (isV21Release) return stormborn()
+  if (isV22Release) return runtimeRelease()
 
   // Special OG image for v1 release - matches blog hero with bats and confetti
   if (isV1Release) {

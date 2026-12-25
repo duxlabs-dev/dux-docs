@@ -1,0 +1,266 @@
+---
+title: NixOS Installation
+description: Install and configure Dux Modular Shell on NixOS using native nixpkgs
+sidebar_position: 3
+---
+
+import Hero from '@site/src/components/Hero';
+
+<Hero
+  asciiArt={`██████╗ ███╗   ███╗███████╗
+██╔══██╗████╗ ████║██╔════╝
+██║  ██║██╔████╔██║███████╗
+██║  ██║██║╚██╔╝██║╚════██║
+██████╔╝██║ ╚═╝ ██║███████║
+╚═════╝ ╚═╝     ╚═╝╚══════╝`}
+  hideTitle={true}
+/>
+
+NixOS 26.11 provides the `programs.dux-shell` module in nixpkgs. On 26.05, the module is named `programs.dms-shell`. The old name remains a deprecated alias on 26.11.
+
+## Installation
+
+### 1. Enable Dux Modular Shell
+
+In your NixOS configuration, enable Dux Modular Shell:
+
+```nix
+programs.dux-shell.enable = true;
+```
+
+Rebuild with `sudo nixos-rebuild switch`.
+
+## Configuration Options
+
+### Session Startup and Default Packages
+
+The module starts `dms.service` when `graphical-session.target` starts. It restarts the service when the package or configuration changes. You can set a different `systemd.target` if your compositor starts a different session target, or set `systemd.enable = false` if you start `dms` yourself.
+
+Matugen and Cava are installed by default for dynamic theming and the audio visualizer. To leave them out:
+
+```nix
+programs.dux-shell.excludePackages = [ pkgs.matugen pkgs.cava ];
+```
+
+### Upgrading from NixOS 26.05
+
+- Remove `enableSystemMonitoring`. The monitoring features are built into DMS.
+- Replace `enableDynamicTheming` and `enableAudioWavelength` with `excludePackages` if you previously used those options to omit Matugen or Cava.
+- Remove `enableVPN` and configure [NetworkManager and any VPN plugins](./vpn.mdx) separately.
+- Remove `enableCalendarEvents`, then install [Dux Calendar](../dcal/nixos.mdx) or another [supported calendar backend](./calendar-integration.mdx) and select it in DMS settings.
+- If you relied on DMS to enable power-profiles-daemon, set `services.power-profiles-daemon.enable = true` or configure your preferred power profile provider.
+
+### Custom Quickshell Package
+
+If you need a specific version of Quickshell:
+
+```nix
+programs.dux-shell = {
+  enable = true;
+  quickshell.package = pkgs.quickshell; # or your custom package
+};
+```
+
+#### Using Quickshell from Source
+
+To use Quickshell from source, add it as a flake input:
+
+```nix
+{
+  inputs = {
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
+
+    quickshell = {
+      url = "git+https://git.outfoxxed.me/quickshell/quickshell";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+  };
+}
+```
+
+Then use it in your configuration:
+
+```nix
+programs.dux-shell = {
+  enable = true;
+  quickshell.package = inputs.quickshell.packages.${pkgs.stdenv.hostPlatform.system}.quickshell;
+};
+```
+
+### Using Flake Package with NixOS Module
+
+You can use the package from the Dux Modular Shell flake while still using the native NixOS module. This allows you to get quicker updates while keeping the module configuration:
+
+First, add the flake input to your `flake.nix`:
+
+```nix
+{
+  inputs = {
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
+
+    dms = {
+      url = "github:duxlabs-dev/dux-shell/stable";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+  };
+}
+```
+
+:::tip[Using the -git Version]
+If you want to use the -git version from the master branch for quicker updates, remove `/stable` from the URL:
+```nix
+dms.url = "github:duxlabs-dev/dux-shell";
+```
+However, be aware that the -git version may not work properly and could contain breaking changes. The documentation may not reflect the latest changes in the -git version.
+:::
+
+Then use the flake package with the native module:
+
+```nix
+programs.dux-shell = {
+  enable = true;
+  package = inputs.dms.packages.${pkgs.stdenv.hostPlatform.system}.default;
+};
+```
+
+:::warning[Flake package differences]
+
+The native module uses the `dms.service` shipped by the selected package. If you enable systemd startup, use a package that includes that unit. Use the [upstream flake module](./nixos-flake.mdx) for the options and defaults that ship with the flake.
+
+:::
+
+### Plugins
+
+Install Dux Modular Shell plugins declaratively. There are two methods:
+
+#### Method 1: Using the Plugin Registry (Recommended)
+
+The [dms-plugin-registry](https://github.com/duxlabs-dev/dux-plugin-registry) flake provides all community plugins as packages with daily updates.
+
+First, add the plugin registry as a flake input:
+
+```nix
+{
+  inputs = {
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
+
+    dms-plugin-registry = {
+      url = "github:duxlabs-dev/dux-plugin-registry";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+  };
+}
+```
+
+Then import the module and enable plugins:
+
+```nix
+{
+  imports = [ inputs.dms-plugin-registry.nixosModules.default ];
+
+  programs.dux-shell = {
+    enable = true;
+
+    plugins = {
+      # Simply enable plugins by their ID (from the registry)
+      dankBatteryAlerts.enable = true;
+      dockerManager.enable = true;
+    };
+  };
+}
+```
+
+The plugin IDs can be found in the [plugin store](https://duxlabs.dev/plugins) - it's the last part of the install URL. For example, `dms://plugin/install/dankBatteryAlerts` has the ID `dankBatteryAlerts`.
+
+#### Method 2: Manual Installation from Source
+
+If you don't want to use the registry flake, you can install plugins manually by providing the source:
+
+```nix
+programs.dux-shell = {
+  enable = true;
+
+  plugins = {
+    dockerManager = {
+      src = pkgs.fetchFromGitHub {
+        owner = "LuckShiba";
+        repo = "DmsDockerManager";
+        rev = "v1.2.0";
+        sha256 = "sha256-VoJCaygWnKpv0s0pqTOmzZnPM922qPDMHk4EPcgVnaU=";
+      };
+    };
+  };
+};
+```
+
+## Compositor Config Files
+
+The NixOS module installs DMS but doesn't generate compositor-specific config files (keybinds, colors, layout, etc.). Use [`dms setup`](./cli-setup.mdx) to deploy the defaults for your compositor, or generate individual configs:
+
+```bash
+# Deploy all defaults
+dms setup
+
+# Or pick and choose
+dms setup binds
+dms setup colors
+dms setup layout
+```
+
+See the [Setup CLI reference](./cli-setup.mdx) for the full list of subcommands.
+
+## Lock Screen Authentication (PAM)
+
+On NixOS, `/etc/pam.d` is generated by the module system, so DMS's automatic PAM management does not apply to the lock screen. By default it uses a sanitized password-only service in the user state directory. Declare `security.pam.services.dankshell` only if you want to override that password stack (for example, to add faillock).
+
+For security-key (FIDO2/U2F) unlock, the bundled fallback cannot load `pam_u2f` on NixOS, so declare the dedicated key-only service DMS looks for:
+
+```nix
+security.pam.services."dankshell-u2f".text = ''
+  auth     required ${pkgs.pam_u2f}/lib/security/pam_u2f.so cue
+  account  required pam_permit.so
+'';
+```
+
+DMS uses `/etc/pam.d/dankshell-u2f` automatically when present. Restart DMS after the rebuild that first adds it, register your key in `~/.config/Yubico/u2f_keys` (via `pamu2fcfg`), then enable **Security key authentication** in Settings → Lock Screen. See [Lock Screen Authentication](./lock-screen-authentication.mdx) for how the OR/AND factor modes work.
+
+:::tip[DMS Flake Module]
+If you use the NixOS module from the DMS flake, a single option declares the same service for you:
+
+```nix
+programs.dank-material-shell.lockscreen.securityKey.enable = true;
+```
+
+Use `lockscreen.securityKey.moduleArgs` to change the pam_u2f arguments (default `[ "cue" ]`) and `lockscreen.securityKey.package` to override the pam_u2f package.
+:::
+
+## Advanced Configuration
+
+For a complete list of available options, check [the module file](https://github.com/NixOS/nixpkgs/blob/nixos-26.11/nixos/modules/programs/wayland/dux-shell.nix) in nixpkgs.
+
+## Rebuilding
+
+After making configuration changes, rebuild your system:
+
+```bash
+sudo nixos-rebuild switch
+```
+
+## Troubleshooting
+
+### DMS doesn't start automatically
+
+Make sure you have `systemd.enable = true` set:
+
+```nix
+programs.dux-shell = {
+  enable = true;
+  systemd.enable = true;
+};
+```
+
+## Next Steps
+
+- Configure your preferences via [Themes](./application-themes.mdx)
+- Set up compositor keybindings in [Keybinds & IPC](./keybinds-ipc.mdx)
+- Extend functionality with [Plugins](./plugins-overview.mdx)

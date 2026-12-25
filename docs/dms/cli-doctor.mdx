@@ -61,35 +61,35 @@ DMS CLI is the backend and command-line interface for DMS. Its version should ma
 
 ### Quickshell
 
-DMS is built on Qt and runs its UI through **dux-qt-base**, a Qt Quick runtime built as a shared library (`libdux-qt-base.so.0`). The `dms` binary loads the library itself and runs the UI in its own process, so no `quickshell` package or `qs` binary is needed. This check reports the version of that runtime; `dms doctor --verbose` also shows which library file is in use.
+DMS is built on Qt and runs its UI through **dux-qt-runtime**, a Qt Quick runtime built as a shared library (`libdux-qt-runtime.so.0`). The `dms` binary loads the library itself and runs the UI in its own process, so no `quickshell` package or `qs` binary is needed. This check reports the version of that runtime; `dms doctor --verbose` also shows which library file is in use.
 
-**Not installed** means `dms` found no `libdux-qt-base.so.0`, and `dms run` will not start without it. Running the UI on upstream Quickshell with `dms run --qs-child` is unsupported, and the doctor still reports dux-qt-base as missing. See [UI runtime](./cli-process-management.mdx#ui-runtime).
+**Not installed** means `dms` found no `libdux-qt-runtime.so.0`, and `dms run` will not start without it. Running the UI on upstream Quickshell with `dms run --qs-child` is unsupported, and the doctor still reports dux-qt-runtime as missing. See [UI runtime](./cli-process-management.mdx#ui-runtime).
 
 `dms` uses the first runtime it finds:
 
-1. A copy embedded in the `dms` binary (only in source builds made with `make QTBASE=1`)
-2. `libdux-qt-base.so.0` next to the `dms` binary, or in `../lib/dms/` relative to it
+1. A copy embedded in the `dms` binary (the Nix package, and source builds: `make` embeds one when no dux-qt-runtime is installed, or with `QTRUNTIME=1`)
+2. `libdux-qt-runtime.so.0` next to the `dms` binary, or in `../lib/dms/` relative to it
 3. The system library path (`LD_LIBRARY_PATH`, directories listed in `ld.so.conf`, then `/usr/lib` and `/lib` or their `lib64` variants)
 
-Distro packages of DMS pull in dux-qt-base automatically. If the check fails, make sure the package is installed: `dux-qt-base` on Arch, Fedora and Void, `libdux-qt-base0` on Debian, Ubuntu and openSUSE. To see the error, run:
+Distro packages of DMS pull in dux-qt-runtime automatically. If the check fails, make sure the package is installed: `dux-qt-runtime` on Arch, Fedora and Void, `libdux-qt-runtime0` on Debian, Ubuntu and openSUSE. To see the error, run:
 
 ```bash
 dms qs --version
 ```
 
-An `undefined symbol` error mentioning `Qt_6_PRIVATE_API` means dux-qt-base was built against different Qt libraries than those currently installed. dux-qt-base uses private Qt APIs, so it must be rebuilt after every Qt update. The Dux repositories rebuild their packages automatically: update your system so the rebuilt package is installed, then restart DMS. On Arch Linux, rebuild the AUR package you installed (`dux-qt-base` or `dux-qt-base-git`):
+An `undefined symbol` error mentioning `Qt_6_PRIVATE_API` means dux-qt-runtime was built against different Qt libraries than those currently installed. dux-qt-runtime uses private Qt APIs, so it must be rebuilt after every Qt update. The Dux repositories rebuild their packages automatically: update your system so the rebuilt package is installed, then restart DMS. On Arch Linux, rebuild the AUR package you installed (`dux-qt-runtime` or `dux-qt-runtime-git`):
 
 ```bash
-paru -S dux-qt-base --rebuild
+paru -S dux-qt-runtime --rebuild
 # or
-yay -S dux-qt-base --rebuild
+yay -S dux-qt-runtime --rebuild
 systemctl --user restart dms.service
 ```
 
-If you built dux-qt-base yourself, rebuild and reinstall it against the current Qt.
+If you built dux-qt-runtime yourself, rebuild and reinstall it against the current Qt.
 
 :::note[Separate quickshell install]
-A separately installed `quickshell` or `quickshell-git` package is not used by DMS and does not conflict with dux-qt-base, which installs no `qs` binary. Keep it if another shell needs it, or uninstall it.
+A separately installed `quickshell` or `quickshell-git` package is not used by DMS and does not conflict with dux-qt-runtime, which installs no `qs` binary. Keep it if another shell needs it, or uninstall it.
 :::
 
 ### DMS Shell
@@ -150,7 +150,7 @@ All Wayland compositors that implement the [layer shell protocol](https://waylan
 On Hyprland, doctor warns when:
 
 - **Hyprland Lua config**, `Hyprland <version> is older than 0.55`: DMS writes Hyprland config in Lua only, which needs Hyprland 0.55 or newer. Upgrade Hyprland.
-- **Quickshell for Hyprland 0.57**, `Quickshell <version> is older than 0.3.2`: Hyprland 0.57 sends workspace addresses instead of ids, and an older Quickshell runtime collapses named and special workspaces. Update the dux-qt-base package.
+- **Quickshell for Hyprland 0.57**, `Quickshell <version> is older than 0.3.2`: Hyprland 0.57 sends workspace addresses instead of ids, and an older Quickshell runtime collapses named and special workspaces. Update the dux-qt-runtime package.
 - **Hyprland deprecated config**, `<n> deprecated option(s)`: `hyprctl -j deprecated-config` lists options your config still uses that Hyprland has deprecated. Update or remove them.
 
 ### niri config {/* #niri-config */}
@@ -180,7 +180,7 @@ The compositor running in this session.
 
 ## Quickshell Features
 
-These features depend on how the Quickshell runtime was built. The dux-qt-base packages from the Dux repositories include all of them. A feature reported as unavailable usually means an outdated or custom-built runtime.
+These features depend on how the Quickshell runtime was built. The dux-qt-runtime packages from the Dux repositories include all of them. A feature reported as unavailable usually means an outdated or custom-built runtime.
 
 ### Polkit
 
@@ -409,6 +409,14 @@ In a niri session, doctor checks that apps can register global shortcuts through
 - `No shortcuts provider`: start the DMS shell, which provides the shortcut prompts, or install gnome-control-center.
 
 It reports OK with `Provided by DMS`, and Info when gnome-control-center or another process provides the prompts instead of DMS.
+
+In a Hyprland session, doctor checks that apps can register global shortcuts through xdg-desktop-portal-hyprland and that the keys chosen for them can be saved. It warns when:
+
+- `xdg-desktop-portal-hyprland not found`: Install xdg-desktop-portal-hyprland.
+- `Hyprland config is not hyprland.lua`: The chosen keys can only be saved in a Lua config.
+- `DMS binds not included in hyprland.lua`: The chosen keys are saved in the DMS binds and do nothing until `hyprland.lua` includes them.
+
+It reports OK with `Provided by xdg-desktop-portal-hyprland`.
 
 ---
 
