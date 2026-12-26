@@ -479,7 +479,7 @@ Unlike a full `dms-greeter sync`, this updates **only** greetd's `[initial_sessi
 The greeter uses three main configuration files located in `/var/cache/dms-greeter/`. If you defined a custom directory, it will be in `DMS_GREET_CFG_DIR`. For NixOS users it is under `/var/lib/dms-greeter/`:
 
 - `settings.json` - Appearance, behavior, and widget settings
-- `session.json` - Wallpaper configuration
+- `session.json` - Wallpaper and location configuration
 - `colors.json` - Color scheme configuration
 
 On multi-user systems, each account may also have a copied slot under `/var/cache/dms-greeter/users/<username>/` with the same file names plus localized wallpapers and a `profile.*` image for the user picker. See [Multi-user systems](#multi-user-systems) above.
@@ -510,31 +510,43 @@ The `settings.json` file controls the greeter's appearance and behavior. Here's 
 {
   "use24HourClock": true,
   "showSeconds": false,
-  "lockDateFormat": ""
+  "regionDateFormat": ""
 }
 ```
 
 - `use24HourClock`: Use 24-hour format (`true`) or 12-hour format (`false`)
 - `showSeconds`: Display seconds in the clock
-- `lockDateFormat`: Custom Qt date format string (empty = `Locale.LongFormat`)
+- `regionDateFormat`: Qt date format string (empty = `ddd d`). Clock and date widgets with their own format override it
 
 #### Weather
 
 ```json
 {
   "weatherEnabled": true,
-  "weatherLocation": "New York, NY",
-  "weatherCoordinates": "40.7128,-74.0060",
-  "useAutoLocation": false,
-  "useFahrenheit": false
+  "temperatureUnit": "auto"
 }
 ```
 
 - `weatherEnabled`: Show weather widget in top-right
-- `weatherLocation`: Display name for location
-- `weatherCoordinates`: `"latitude,longitude"` string
-- `useAutoLocation`: Auto-detect location via IP geolocation
-- `useFahrenheit`: Use Fahrenheit (`true`) or Celsius (`false`)
+- `temperatureUnit`: `"c"`, `"f"`, or `"auto"` to follow the system locale
+
+The location is read from `session.json`, and follows the [Region location](../dms/date-time-region.mdx#location) set in DMS:
+
+```json
+{
+  "regionLocationAuto": false,
+  "regionLocation": {
+    "name": "Amsterdam",
+    "latitude": 52.378995,
+    "longitude": 4.900610
+  }
+}
+```
+
+- `regionLocationAuto`: Detect the location from the IP address or from geoclue (if installed) instead of using `regionLocation`
+- `regionLocation`: Name and coordinates, or `null` when no location is set
+
+When DMS overrides the location for weather, `session.json` has `weatherLocationOverride` set to `true`, and the greeter uses `weatherLocation` from the same file, or `useAutoLocation` from `settings.json`.
 
 #### Appearance
 
@@ -574,12 +586,9 @@ The `settings.json` file controls the greeter's appearance and behavior. Here's 
 {
   "use24HourClock": true,
   "showSeconds": false,
-  "lockDateFormat": "",
+  "regionDateFormat": "",
   "lockScreenShowPowerActions": true,
-  "useFahrenheit": false,
-  "weatherLocation": "New York, NY",
-  "weatherCoordinates": "40.7128,-74.0060",
-  "useAutoLocation": false,
+  "temperatureUnit": "auto",
   "weatherEnabled": true,
   "currentThemeName": "blue",
   "customThemeFile": "",

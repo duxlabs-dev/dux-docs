@@ -3615,7 +3615,7 @@ For a user on `zh_CN`, DMS tries `zh_CN.json`, then `zh-CN.json`, then `zh.json`
 ### Testing Translations
 
 1. Reload after editing a file: `dms ipc call plugins reload myPlugin`
-2. Switch languages under Settings → Locale - plugin strings retranslate live along with the rest of the shell
+2. Switch languages under Settings → Date, time & region → Region - plugin strings retranslate live along with the rest of the shell
 3. Broken JSON logs a `bad plugin translations` warning in shell output and falls back to English
 
 `ExampleEmojiPlugin` in the DMS repo's `PLUGINS/` directory is a complete working example - `trFor` calls in the widget and settings, plus `es.json` and `fr.json`.
