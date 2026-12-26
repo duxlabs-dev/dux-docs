@@ -43,7 +43,7 @@ Full-screen modal dialogs including settings, power menu, and clipboard history.
 ### Popouts
 Popup panels triggered by bar, island and dock widgets, such as the control center, app drawer, dash, notification center, battery, VPN, process list, tray menus and plugin popouts. These are anchored to the bar and slide out accordingly.
 
-**Connected popouts** in **Settings → Bar → Appearance → Surface** opens a bar's popouts joined to the bar with no gap, on the bar's own background. It needs the bar on the `top` layer, so it is hidden while the Frame is on and unavailable for a bar that uses the overlay layer or has a fully opaque background.
+**Connected popouts** in **Settings → Bar → Appearance → Surface** opens a bar's popouts joined to the bar with no gap, on the bar's own background. It works on the `top` and `overlay` layers. The option is hidden while the Frame is on and unavailable while the bar is hidden or its opacity is 0.
 
 All popouts share one surface per screen:
 
