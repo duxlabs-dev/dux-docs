@@ -238,7 +238,7 @@ Some settings use niri syntax newer than 26.04. DMS shows them only when the run
 - **Settings → System & integrations → niri → Layout overrides**: **Transparent fullscreen backdrop**, so a see-through fullscreen window shows what's behind it instead of black.
 - **Settings → Input → Keyboard shortcuts**: the **Release** and **Non-consuming** bind options, binds on a lone modifier such as `Mod`, and the newer niri actions, such as **Set Fullscreen** and **Focus Previous Window (Same Workspace)**.
 
-**Settings → Notifications → Do not disturb → Hide popups from screen shares** (niri only, on by default) writes a layer rule for `dms:notification-popup` to `dms/layout.kdl`. Popups stay on your screen; newer niri leaves them out of screen shares and recordings, while 26.04 blacks them out instead. A hand-written rule for that namespace is no longer needed.
+**Settings → Notifications → Do not disturb → Hide private content from screen shares** (niri only, on by default) writes a layer rule for notification popups, the notification center and the clipboard history to `dms/layout.kdl`. They stay on your screen; newer niri leaves them out of screen shares and recordings, while 26.04 blacks them out instead. Hand-written rules for these are no longer needed. Content shown in the island is not covered.
 
 Every keybind save runs `niri validate` on the new `dms/binds.kdl`, so a bind the installed niri rejects fails to save with niri's error and the previous file stays.
 

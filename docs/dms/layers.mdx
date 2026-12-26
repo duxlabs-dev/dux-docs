@@ -45,11 +45,12 @@ Popup panels triggered by bar, island and dock widgets, such as the control cent
 
 **Connected popouts** in **Settings → Bar → Appearance → Surface** opens a bar's popouts joined to the bar with no gap, on the bar's own background. It needs the bar on the `top` layer, so it is hidden while the Frame is on and unavailable for a bar that uses the overlay layer or has a fully opaque background.
 
-All popouts share one surface per screen:
+Popouts share one surface per screen, except the clipboard and the notification center. Those two use a second one, so a layer rule can keep them out of screen shares without hiding the rest:
 
-| Component    | Namespace    |
-| ------------ | ------------ |
-| Every popout | `dms:popout` |
+| Component                                        | Namespace            |
+| ------------------------------------------------ | -------------------- |
+| Clipboard history and notification center popout | `dms:popout-private` |
+| Every other popout                               | `dms:popout`         |
 
 ### Desktop widgets
 Desktop widget (both builtins and plugins) and other layers related to desktop widgets.
@@ -165,7 +166,7 @@ Add these layer rules to enable blur for DMS components (only needed below Hyprl
 
 ```lua
 hl.layer_rule({
-    match = { namespace = "dms:popout" },
+    match = { namespace = "dms:popout(-private)?" },
     animation = "slide right"
 })
 
@@ -206,7 +207,7 @@ hl.layer_rule({
 
 -- Shell components (bar, popouts, etc.)
 hl.layer_rule({
-    match = { namespace = "dms:(bar|dock|frame|dankisland|tooltip|toast|context-menu|dock-context-menu|popout|notification-popup|osd)" },
+    match = { namespace = "dms:(bar|dock|frame|dankisland|tooltip|toast|context-menu|dock-context-menu|popout|popout-private|notification-popup|osd)" },
     blur = true,
     ignore_alpha = 0
 })
@@ -236,9 +237,9 @@ Niri uses a different configuration format with `layer-rule` blocks. Each rule c
 #### Layer Rules
 
 ```kdl
-// Block out sensitive components from screencasts
+// Block out all other popouts from screencasts
 layer-rule {
-    match namespace="^dms:clipboard$"
+    match namespace="^dms:popout$"
 
     block-out-from "screencast"
 }
@@ -251,7 +252,7 @@ layer-rule {
 }
 ```
 
-Notification popups need no rule of your own: **Settings → Notifications → Hide popups from screen shares** (on by default) adds one to `dms/layout.kdl`. See [Next niri release](./compositors.mdx#next-niri-release).
+Notification popups, the notification center and the clipboard history need no rule of your own: **Settings → Notifications → Hide private content from screen shares** (on by default) adds one to `dms/layout.kdl`. See [Next niri release](./compositors.mdx#next-niri-release).
 
 #### Shadow Settings
 
