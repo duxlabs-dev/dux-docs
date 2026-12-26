@@ -424,10 +424,10 @@ It reports OK with `Provided by xdg-desktop-portal-hyprland`.
 
 ### QT_QPA_PLATFORMTHEME
 
-Used to set the Qt platform theme - usually one of `gtk3`, `qt6ct`, `qtengine`, or `kde`. This will define how QT applications are themed. Including some elements of DMS (such as icon themes)
+Sets the Qt platform theme, usually one of `gtk3`, `qt5ct`, `qt6ct`, `qtengine` or `kde`. It defines how Qt applications are themed, including some elements of DMS such as icon themes.
 
 :::warning[qt6ct vs qt6ct-kde]
-`qt6ct-kde` is the **package name** (AUR), not a theme value - the value Qt expects is `qt6ct`. With `qt6ct-kde` set as the value, Qt apps load no platform theme at all: palettes stay unstyled and icon lookups fail, which shows up in Quickshell tray menus as black/magenta placeholder icons. `dms doctor` flags this misconfiguration and prints the fix.
+`qt6ct-kde` is the **package name** (AUR), not a theme value - the value Qt expects is `qt6ct`. With `qt6ct-kde` set as the value, Qt apps load no platform theme at all: palettes stay unstyled and icon lookups fail, which shows up in DMS tray menus as black/magenta placeholder icons. `dms doctor` flags this misconfiguration and prints the fix.
 :::
 
 When the variable is set, `dms doctor` also verifies that the plugin it names actually exists in the plugin directory Qt searches (asked via `qmake`/`qtpaths`), warning with the expected path on a miss. Without Qt development tools installed, the check reports "Cannot verify" instead of guessing.
@@ -435,7 +435,7 @@ When the variable is set, `dms doctor` also verifies that the plugin it names ac
 For Qt 6 plugins, it also compares the Qt version the plugin was built against with the installed Qt, and warns on a mismatch (for example `Built for Qt 6.11, Qt is 6.12.0`).
 
 :::warning[Platform theme plugins break after Qt updates]
-Qt only loads a platform theme plugin built for its exact major.minor version and skips any other without a visible error. Plugins built outside your distribution's repositories (an AUR package such as `qt6ct-kde`, a COPR/PPA build, or a local build) stop loading after a Qt minor update until they are rebuilt. Qt apps then fall back to a built-in theme, and Quickshell tray icons and menus show black/magenta placeholders.
+Qt only loads a platform theme plugin built for its exact major.minor version and skips any other without a visible error. Plugins built outside your distribution's repositories (an AUR package such as `qt6ct-kde`, a COPR/PPA build, or a local build) stop loading after a Qt minor update until they are rebuilt. Qt apps then fall back to a built-in theme, and DMS tray icons and menus show black/magenta placeholders.
 
 Rebuild or reinstall the package providing the plugin against the current Qt, then restart DMS. On Arch Linux:
 
@@ -449,7 +449,27 @@ systemctl --user restart dms
 To confirm the cause, run any Qt app from a terminal with `QT_LOGGING_RULES="qt.core.plugin.factoryloader.debug=true"` and look for `Ignoring QPA plugin due to mismatching Qt versions`.
 :::
 
-With `qtengine`, it checks the Qt5 and Qt6 plugins and whether `~/.config/qtengine/config.json` points at the DMS color scheme.
+With `qtengine`, it checks the Qt5 and Qt6 plugins. When DMS itself set the variable (see [qtengine](./application-themes.mdx#option-3-qtengine)), the row reads `qtengine (set by DMS)`.
+
+Two more rows cover qtengine:
+
+**Qt platform theme** reports the platform theme DMS sets (qtengine or qt5ct, see [qtengine](./application-themes.mdx#option-3-qtengine)). It reads the DMS settings, so it is correct in a terminal whose own environment lacks the variable while DMS has it. The variable rows above show the environment `dms doctor` runs in.
+
+| Status | Message | Meaning |
+|--------|---------|---------|
+| 🟢 OK | `qtengine` or `qt5ct` | DMS sets `QT_QPA_PLATFORMTHEME` to this value. |
+| 🟡 Warning | `<value> not found` | The plugin for the chosen value is not installed, so DMS doesn't set the variable. Install it. |
+| ⚪ Info | `Not set by DMS` | No platform theme is chosen, or **Don't change** is. Only shown with `--verbose`. |
+
+**qtengine config** reports the file qtengine reads (`QTENGINE_CONFIG`, else `~/.config/qtengine/config.json`). It appears when qtengine is the chosen platform theme or `QT_QPA_PLATFORMTHEME` is `qtengine`.
+
+| Status | Message | Meaning |
+|--------|---------|---------|
+| 🟢 OK | `Uses DMS colors` | The file points at the DMS color scheme. |
+| ⚪ Info | `Not using DMS colors` | The file sets another color scheme or none. DMS sets its scheme when it generates a theme with the qtengine and KColorScheme templates enabled. |
+| ⚪ Info | `Not found` | There is no config file yet. DMS creates it on the next theme change or **Apply Qt colors**, and until then Qt apps use qtengine's default palette. |
+| ⚪ Info | `Read-only` | DMS can't write the file. Set `theme.colorScheme` there to the DMS color scheme by hand. |
+| 🟡 Warning | `Unreadable` | The file can't be parsed. DMS leaves it as it is, so Qt apps stop following DMS colors until it is fixed or removed. |
 
 ### QS_ICON_THEME
 
