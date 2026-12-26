@@ -31,7 +31,7 @@ A plugin is arbitrary QML that runs with your user's privileges. Manifest permis
 | `~/.config/dux/edit/plugins/<folder>/` | Your plugins (`$XDG_CONFIG_HOME` is honored) |
 | `/usr/share/dux/edit/plugins/<folder>/` | Plugins installed by packages |
 
-When both hold the same `id`, the one in your config directory wins. Dux Edit never watches these folders: it scans them when the Plugins settings page opens, when you press **Rescan**, and at startup when at least one plugin is enabled.
+Plugins listed in the DMS plugin store with the `dux-edit` type install into the first folder (DMS &ge; 2.2.0). **Browse plugins** on the Plugins settings page opens the [plugin directory](/plugins?type=dux-edit). When both hold the same `id`, the one in your config directory wins. Dux Edit never watches these folders: it scans them when the Plugins settings page opens, when you press **Rescan**, and at startup when at least one plugin is enabled.
 
 ## Lifecycle
 
@@ -66,8 +66,9 @@ Same format as a [DMS plugin manifest](../dms/plugin-development.mdx#2-create-ma
 | `type: "editor"` with `component` | The single-surface form of the same thing |
 | `settings` | Optional settings QML file. Its root must be `PluginSettings` |
 | `permissions` | Listed for users to read. Not enforced |
+| `requires_dux_edit` | Optional, `">=x.y.z"`. An older Dux Edit lists the plugin but does not load it. A build from source always loads it |
 
-Component paths are relative to the plugin folder and must stay inside it. A manifest that cannot load is still listed in settings with the reason. Dux Edit does not currently enforce a minimum app version from the manifest.
+Component paths are relative to the plugin folder and must stay inside it. A manifest that cannot load is still listed in settings with the reason. Releases up to 0.2.5 ignore `requires_dux_edit`.
 
 ## API
 
@@ -75,7 +76,7 @@ Component paths are relative to the plugin folder and must stay inside it. A man
 
 | Type | Properties |
 | --- | --- |
-| `EditorPluginComponent` | Set by the host: `pluginId`, `pluginService`, `editor`. Yours to set: `commands`, `statusItem`, `sidePanel` |
+| `EditorPluginComponent` | Set by the host: `pluginId`, `pluginService`, `editor`. Yours to set: `commands`, `statusItem`, `sidePanel`. Read-only: `sidePanelShown`. Functions: `showSidePanel()`, `hideSidePanel()`, `toggleSidePanel()` |
 | `PluginSettings` | `pluginId` (required), `pluginService`. Functions `saveValue(key, value)`, `loadValue(key, default)`, `saveState`, `loadState`, `clearState`. Signal `settingChanged`. Setting controls placed anywhere inside it read and write the plugin's data |
 | `StringSetting` | `settingKey`, `label`, `description`, `placeholder`, `defaultValue`, `value` |
 | `ToggleSetting` | `settingKey`, `label`, `description`, `defaultValue`, `value` |
@@ -86,7 +87,7 @@ Component paths are relative to the plugin folder and must stay inside it. A man
 
 - `commands: [{id, title, icon, shortcut, run}]`: shown in the window menu, with shortcuts listed on the Keyboard Shortcuts settings page. `run` is a function. `shortcut` is a key sequence such as `"Ctrl+Alt+D"`.
 - `statusItem: Component`: an item shown in the status bar.
-- `sidePanel: Component`: a panel shown beside the editor.
+- `sidePanel: Component`: a panel shown beside the editor, under a header with the plugin's name. One panel shows at a time: the window menu lists every plugin's panel, and a plugin can open its own with `showSidePanel()`. The panel's item exists only while it is shown, so build nothing in it that has to outlive a close.
 
 Change any of them at runtime and the window picks the change up.
 
@@ -117,6 +118,7 @@ The active document, or empty values when no document is open.
 | `openFile(path, line)` | Opens or switches to a tab. `line` is 1-based, 0 for none |
 | `activeDocumentChanged()` | The current tab changed |
 | `documentSaved(path)` | Any open document was saved |
+| `documentLoaded(path)` | An open document's text was loaded or reloaded from disk. A tab's text can arrive after `activeDocumentChanged`: read it here |
 
 Edits go through the editor, so they are undoable and saved like typing.
 
@@ -171,3 +173,11 @@ EditorPluginComponent {
 ```
 
 The word count is read on demand when you click it, so the plugin does nothing while you type.
+
+## Dux Forge
+
+[Dux Forge](https://github.com/duxlabs-dev/dux-plugins/tree/master/DuxForge) is the first-party Dux Edit plugin and a full example of the API: commands with shortcuts, a status item, a side panel, and `documentSaved` and `documentLoaded`. It runs the compositor's own config check on niri, Hyprland and Mango configs as you save, lists each problem with a jump to its line, and shows, inserts and picks colors. Install it from the DMS plugin store (filter by **Dux Edit**) and turn it on in Dux Edit under Settings → Plugins. Its [README](https://github.com/duxlabs-dev/dux-plugins/tree/master/DuxForge#readme) covers installing by hand and using it.
+
+![Dux Forge listing two problems in a niri config](/img/dedit-forge-problems.png)
+
+![Dux Forge after the fix: the niri config is valid](/img/dedit-forge-valid.png)

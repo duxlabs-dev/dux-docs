@@ -64,6 +64,16 @@
   --md-sys-color-on-primary-container: #39205f;
   --md-sys-color-outline: #7b7086;
   --md-sys-color-outline-variant: #d2c8dc;
+  --md-sys-color-surface-container-highest: #e0d7e8;
+  --md-sys-color-on-secondary: #ffffff;
+  --md-sys-color-tertiary: #7e525f;
+  --md-sys-color-on-tertiary: #ffffff;
+  --md-sys-color-on-tertiary-container: #633b48;
+  --md-sys-color-error: #ba1a1a;
+  --md-sys-color-error-container: #ffdad6;
+  --md-sys-color-on-error-container: #93000a;
+  --md-sys-color-inverse-surface: #322f35;
+  --md-sys-color-inverse-on-surface: #f5eff7;
   --dank-radius-sm: 0.5rem;
   --dank-radius-md: 0.75rem;
   --dank-radius-lg: 1rem;
@@ -143,6 +153,15 @@
   --md-sys-color-on-primary-container: #eadfff;
   --md-sys-color-outline: #978aa3;
   --md-sys-color-outline-variant: #4a4055;
+  --md-sys-color-on-secondary: #332d41;
+  --md-sys-color-tertiary: #efb8c7;
+  --md-sys-color-on-tertiary: #4a2532;
+  --md-sys-color-on-tertiary-container: #ffd9e2;
+  --md-sys-color-error: #ffb4ab;
+  --md-sys-color-error-container: #93000a;
+  --md-sys-color-on-error-container: #ffdad6;
+  --md-sys-color-inverse-surface: #e6e0e9;
+  --md-sys-color-inverse-on-surface: #322f35;
   --dank-elevation: 0 4px 12px rgba(0, 0, 0, 0.2);
 
   --ifm-background-color: var(--md-sys-color-surface);
@@ -1237,11 +1256,24 @@ details > summary:hover {
   background: var(--dank-tint);
 }
 
-details > summary + div,
-details > [class*='collapsibleContent'] {
+details > summary + div {
   padding: 1.25rem;
   margin-top: 0;
   border-top: 1px solid var(--dank-border);
+}
+
+details [class*='collapsibleContent'] {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+details [class*='collapsibleContent'] > :first-child {
+  margin-top: 0;
+}
+
+details [class*='collapsibleContent'] > :last-child {
+  margin-bottom: 0;
 }
 
 details a {
@@ -1390,7 +1422,7 @@ details li strong {
 }
 
 /* Links: underlined so they never read as headings or inline code. */
-.markdown a:not(.hash-link):not(.button):not([class*='card']) {
+.markdown a:not(.hash-link):not(.button):not([class*='card']):not([class*='getStartedLink']):not(.morph) {
   text-decoration-line: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
@@ -1400,9 +1432,18 @@ details li strong {
     text-decoration-color var(--dank-duration-fast) var(--dank-easing);
 }
 
-.markdown a:not(.hash-link):not(.button):not([class*='card']):hover {
+.markdown a:not(.hash-link):not(.button):not([class*='card']):not([class*='getStartedLink']):not(.morph):hover {
   text-decoration-thickness: 2px;
   text-decoration-color: currentColor;
+}
+
+/* Infima link styles are unlayered and beat the M3E utilities on button links. */
+a.morph,
+a.morph:hover,
+.markdown a.morph,
+.markdown a.morph:hover {
+  color: revert-layer;
+  text-decoration: none;
 }
 
 /* Inline code in context */

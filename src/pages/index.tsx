@@ -7,6 +7,8 @@ import LandingBackground from '../components/LandingBackground';
 import ThemePreview from '../components/ThemePreview';
 import SponsorStrip from '../components/SponsorStrip';
 import ContributorStrip from '../components/ContributorStrip';
+import {ButtonLink} from '@/components/ui/button';
+import {RouteButton, ctaArrow, ctaButton} from '@/components/RouteButton';
 import styles from './index.module.css';
 
 declare global {
@@ -318,13 +320,13 @@ export default function Home() {
               </h1>
 
               <div className={styles.heroCTA}>
-                <Link to="/docs/getting-started" className={styles.primaryCTA}>
-                  <span>Get Started</span>
-                  <ChevronRight size={20} className={styles.ctaArrow} />
-                </Link>
-                <Link to="/docs/" className={styles.secondaryCTA}>
+                <RouteButton variant="filled" className={ctaButton} to="/docs/getting-started">
+                  Get Started
+                  <ChevronRight className={ctaArrow} />
+                </RouteButton>
+                <RouteButton className={ctaButton} to="/docs/">
                   Documentation
-                </Link>
+                </RouteButton>
               </div>
 
               <div className={styles.terminalFloat}>
@@ -424,15 +426,15 @@ export default function Home() {
                     <ChevronRight size={16} className={styles.preconfiguredArrow} />
                   </a>
                   <a
-                    href="https://fedoraproject.org/spins/miraclewm/"
+                    href="https://rakuos.org/"
                     target="_blank"
                     rel="noopener noreferrer"
                     className={styles.preconfiguredCard}
                   >
-                    <img src="/img/fedora-mark.svg" alt="Fedora" className={styles.preconfiguredLogo} />
+                    <img src="/img/rakuos.png" alt="RakuOS" className={styles.preconfiguredLogo} />
                     <div className={styles.preconfiguredInfo}>
-                      <span className={styles.preconfiguredName}>Fedora Miracle Spin</span>
-                      <span className={styles.preconfiguredDesc}>Official Fedora Spin with MiracleWM + Dux Modular Shell</span>
+                      <span className={styles.preconfiguredName}>RakuOS</span>
+                      <span className={styles.preconfiguredDesc}>Fedora-based hybrid atomic OS with niri + Dux Modular Shell</span>
                     </div>
                     <ChevronRight size={16} className={styles.preconfiguredArrow} />
                   </a>
@@ -658,9 +660,10 @@ export default function Home() {
                     <span>Light and dark modes</span>
                   </li>
                 </ul>
-                <Link to="/docs/dms/application-themes" className={styles.themingLink}>
-                  Set up app theming <span aria-hidden="true">↗</span>
-                </Link>
+                <RouteButton className="group mt-4" to="/docs/dms/application-themes">
+                  Set up app theming
+                  <ChevronRight className={ctaArrow} />
+                </RouteButton>
               </div>
               <ThemePreview />
             </div>
@@ -680,18 +683,19 @@ export default function Home() {
                 </p>
               </div>
               <div className={styles.supportActions}>
-                <a
+                <ButtonLink
+                  variant="filled"
+                  className={ctaButton}
                   href="https://ko-fi.com/duxlabs"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={styles.primaryCTA}
                 >
                   <span className={styles.kofiIcon} aria-hidden="true" />
-                  <span>Tip on Ko-fi</span>
-                </a>
-                <Link to="/docs/contributing" className={styles.secondaryCTA}>
+                  Tip on Ko-fi
+                </ButtonLink>
+                <RouteButton className={ctaButton} to="/docs/contributing">
                   Contribute code
-                </Link>
+                </RouteButton>
               </div>
             </div>
           </section>

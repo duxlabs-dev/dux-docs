@@ -526,30 +526,7 @@ dms keybinds show mangowc --path /custom/mangowc/config
 dms keybinds show vim
 ```
 
-## Tips & Best Practices
-
-### Organizing Sway and mangowm Configs
-
-Use section headers to organize your keybinds:
-
-```conf
-##! Window Management
-###! Focus
-bindsym $mod+Left focus left
-bindsym $mod+Right focus right
-
-###! Layout
-bindsym $mod+f fullscreen toggle
-bindsym $mod+Shift+space floating toggle
-
-##! Applications
-bindsym $mod+Return exec kitty
-bindsym $mod+b exec firefox
-```
-
-Hyprland's Lua config has no section headers; the provider categorizes binds by dispatcher.
-
-### Hiding Internal Binds
+## Hiding Binds
 
 On Sway and mangowm, use `[hidden]` to exclude binds from the display:
 
@@ -557,22 +534,3 @@ On Sway and mangowm, use `[hidden]` to exclude binds from the display:
 # This won't appear in the keybinds list
 bindsym $mod+x exec secret-script # [hidden]
 ```
-
-### Descriptive Comments
-
-Add clear comments to override auto-generated descriptions:
-
-```lua
--- Auto-generated: "kitty"
-hl.bind("SUPER + T", hl.dsp.exec_cmd("kitty"))
-
--- Custom: "Open terminal"
-hl.bind("SUPER + T", hl.dsp.exec_cmd("kitty")) -- Open terminal
-```
-
-### Consistent Naming
-
-When creating custom cheatsheets, use consistent naming:
-- Filename: `application.json` (lowercase, no spaces)
-- Provider: Match the filename or use a common identifier
-- Title: Use the application's proper name

@@ -73,7 +73,7 @@ disabledModules = [ "programs/dux-files.nix" ];
 programs.dux-files.enable = true;
 ```
 
-Rebuild and Dux Files is installed with its dux-qt-base runtime built in, the desktop entry and the `FileManager1` activation file. No separate Quickshell package is needed.
+Rebuild and Dux Files is installed with its dux-qt-runtime built in, the desktop entry and the `FileManager1` activation file. No separate Quickshell package is needed.
 
 ## Configuration Options
 
@@ -84,10 +84,10 @@ programs.dux-files = {
   # Use a custom package (optional)
   package = inputs.dfiles.packages.${pkgs.stdenv.hostPlatform.system}.default;
 
-  # Override the dux-qt-base runtime library built into the package (optional,
-  # needs a dux-qt-base flake input that follows your nixpkgs; defaults to
+  # Override the dux-qt-runtime library built into the package (optional,
+  # needs a dux-qt-runtime flake input that follows your nixpkgs; defaults to
   # the one Dux Files pins, built against your nixpkgs)
-  duxQtBase.package = inputs.dux-qt-base.packages.${pkgs.stdenv.hostPlatform.system}.dux-qt-base;
+  duxQtRuntime.package = inputs.dux-qt-runtime.packages.${pkgs.stdenv.hostPlatform.system}.dux-qt-runtime;
 
   # Keep a resident instance so windows open fast and the portal answers at once
   systemd = {
@@ -107,8 +107,8 @@ programs.dux-files = {
 
 | Option | Default | What it does |
 | --- | --- | --- |
-| `package` | the flake package, built against `duxQtBase.package` | The Dux Files package to install |
-| `duxQtBase.package` | the flake's `dux-qt-base` input, built against your nixpkgs | The dux-qt-base library embedded in the default `package` to run the UI |
+| `package` | the flake package, built against `duxQtRuntime.package` | The Dux Files package to install |
+| `duxQtRuntime.package` | the flake's `dux-qt-runtime` input, built against your nixpkgs | The dux-qt-runtime library embedded in the default `package` to run the UI |
 | `systemd.enable` | `false` | Installs and enables the `dfiles` user service |
 | `systemd.target` | `graphical-session.target` | The target the service follows. The home-manager module defaults it to `wayland.systemd.target` |
 | `systemd.restartIfChanged` | `true` | Restart the service when the package changes (NixOS module) |
@@ -116,7 +116,7 @@ programs.dux-files = {
 | `portal.preferred` | `false` | Writes `dfiles` into `xdg.portal.config.<desktop>."org.freedesktop.impl.portal.FileChooser"` |
 | `portal.desktop` | `"common"` | Which portal configuration gets the preference: a lowercased `XDG_CURRENT_DESKTOP` name, or `common` |
 
-The old `quickshell.package` option is removed; evaluation fails with a message pointing to `duxQtBase.package`.
+The old `quickshell.package` option is removed; evaluation fails with a message pointing to `duxQtRuntime.package`.
 
 See [Open and save dialogs](./desktop-integration.mdx#open-and-save-dialogs) for what the portal backend does and which apps use it.
 
@@ -144,7 +144,7 @@ A managed settings file is read-only, so changes made in the app's Settings page
 
 ## Binary Cache
 
-dux-qt-base, the Quickshell runtime built into Dux Files, takes a while to build from source. CI publishes `x86_64-linux` and `aarch64-linux` builds of every commit on `master` to `nix-cache.duxlabs.dev`, built against the latest `nixos-unstable` and `nixos-26.05` channel commits. Releases up to 2.1 use Quickshell from nixpkgs and don't need the cache.
+dux-qt-runtime, the Quickshell runtime built into Dux Files, takes a while to build from source. CI publishes `x86_64-linux` and `aarch64-linux` builds of every commit on `master` to `nix-cache.duxlabs.dev`, built against the latest `nixos-unstable` and `nixos-26.05` channel commits. Releases up to 2.1 use Quickshell from nixpkgs and don't need the cache.
 
 Add the cache to your NixOS configuration:
 

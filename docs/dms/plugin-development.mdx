@@ -29,7 +29,7 @@ cd dux-shell/quickshell
 
 # Generate QML language server config (run again after a reboot)
 dms qs tooling -p .
-# With an older dux-qt-base that lacks `tooling`: rm -f .qmlls.ini && touch .qmlls.ini && dms qs -p .  (Ctrl+C after it starts)
+# With an older dux-qt-runtime that lacks `tooling`: rm -f .qmlls.ini && touch .qmlls.ini && dms qs -p .  (Ctrl+C after it starts)
 
 # Create your plugins here
 mkdir -p dms-plugins/MyPlugin
@@ -174,7 +174,7 @@ PluginSettings {
 ### 5. Load It
 
 1. Open DMS Settings → Plugins
-2. Click "Scan for Plugins"
+2. Click **Scan**
 3. Toggle your plugin on
 4. Add to bar widget list
 5. Restart shell: `dms restart`
@@ -1163,6 +1163,7 @@ QtObject {
 | `trigger` | Prefix that activates the plugin (e.g., `gif`, `:s`, `!calc`) |
 | `viewMode` | Default view: `"list"`, `"grid"`, or `"tile"` |
 | `viewModeEnforced` | If `true`, user cannot change the view mode |
+| `launcherSection` | If `true`, the plugin also shows a live section of cards among the results (see [Live Sections](#live-sections)) |
 
 ### Item Properties
 
@@ -1314,6 +1315,85 @@ property Connections serviceConn: Connections {
     }
 }
 ```
+
+### Live Sections
+
+A launcher plugin can also show a row of cards among the launcher results (not in the app drawer), for things that change while the launcher is open: running timers, media, downloads. Opt in with `"launcherSection": true` in `plugin.json` and implement `getSectionItems(query)`. It gets the full query, trigger included, and returns items in the `getItems()` format, shown in that order. An empty array hides the section.
+
+```qml
+QtObject {
+    id: root
+
+    property var pluginService: null
+    property string pluginId: "timers"
+    property string trigger: "!t"
+
+    property string sectionTitle: "Timers"
+    property string sectionIcon: "timer"
+    property string sectionWhen: "empty"
+    property int sectionMaxCards: 4
+
+    function getSectionItems(query) {
+        return TimerService.timers.map(t => ({
+            id: t.id,
+            name: t.label,
+            icon: "material:timer",
+            comment: t.remaining,
+            action: "open:" + t.id,
+            keepOpen: true
+        }));
+    }
+
+    // getItems() and executeItem() as for any launcher plugin
+}
+```
+
+Each item needs a unique `id`: items without one, and repeated ids, are dropped with a warning. Selection and expansion follow the id across refreshes. The shell asks once per query and again after `pluginService.requestLauncherUpdate(pluginId)`, which refreshes the cards in place. Sections show in "All" mode and under the plugin's own trigger, also on an empty query in a Spotlight that otherwise hides results until something is typed.
+
+Detect support with `PluginService.launcherSectionsVersion` (`1`, undefined on older shells).
+
+**Optional properties** on the launcher component:
+
+| Property | Type | Description |
+|----------|------|-------------|
+| `sectionTitle` | string | Header text (default: plugin name) |
+| `sectionIcon` | string | Header icon (default: plugin icon) |
+| `sectionPriority` | real | Position among sections. Default `1.5`, between Pinned (`1`) and Applications (`2`). Ties follow the user's order, then the plugin id |
+| `sectionWhen` | string | `"empty"`: only on an empty query. `"always"`: also while typing, at its priority. Unset: on an empty query, and below the ranked results while typing. Under the plugin's own trigger it always shows |
+| `sectionMaxCards` | int | At most this many cards, then a "+N" card that switches to the plugin's trigger, or shows every card if the plugin has none |
+| `sectionCard` | Component | Drawn for each card instead of the default row (see below) |
+
+**Extra item keys:**
+
+| Key | Type | Description |
+|-----|------|-------------|
+| `expandable` | bool | Enter toggles the card's expanded state instead of executing; Escape collapses it first. While a card is expanded, Left/Right onto another expandable card of the row expands that one instead; leaving the row collapses it |
+| `keepOpen` | bool | `executeItem()` is called but the launcher stays open and no history is recorded |
+| `preferSelect` | bool | The card takes the initial selection on an empty query. Otherwise the first result outside live sections does |
+
+#### Custom cards
+
+`sectionCard` replaces the default row for every card of the section. The card gets these properties if it declares them:
+
+- `launcherItem`: the item from `getSectionItems()`
+- `selected`, `expanded`: its state in the row
+- `controller`: the launcher controller (`selectIndex()`, `executeItem()`, `collapseExpanded()`...)
+
+An optional `handleKey(event)` gets keys while the card is expanded and selected; return `true` to consume the key.
+
+The shell draws the card surface and the selection highlight, sizes the row to the tallest `implicitHeight` and animates it, and widens the expanded card. Cards draw only their content and do not animate their own height.
+
+Keep cards cheap, since several can be on screen while the user types:
+
+- Bind live values (clock, progress) inside the card, and call `requestLauncherUpdate()` only when the set of cards changes
+- Animate with Animators (`OpacityAnimator`, `XAnimator`...) or a `ShaderEffect`, not Timer-driven JavaScript or a per-frame `Canvas`
+- Use `layer.enabled` only where an effect such as `MultiEffect` needs it
+- Give changing numbers tabular digits (`font.features: { "tnum": 1 }`) so text does not jitter
+- Set `sourceSize` and `asynchronous: true` on `Image`
+
+#### User controls
+
+Right-clicking a section header lets the user hide the section, limit it to an empty search, or move it among sections of the same priority. These choices override `sectionWhen` and are stored per plugin id in the `launcherSectionSettings` setting (`mode`: `"hidden"`, `"empty"` or `"shown"`, and `order`). A hidden section is not queried and shows only under the plugin's trigger; any section header menu can show it again.
 
 ### Persisting Settings
 
@@ -2511,7 +2591,7 @@ Times are local wall-clock times without an offset (`2026-11-02T14:00`), dates a
 
 | Field | |
 |-------|---|
-| `current` | `time`, `temperature_2m`, `apparent_temperature`, `relative_humidity_2m`, `is_day`, `weather_code` (WMO code), `surface_pressure`, `wind_speed_10m`, `wind_direction_10m`. |
+| `current` | `time`, `temperature_2m`, `apparent_temperature`, `relative_humidity_2m`, `is_day`, `weather_code` (WMO code), `surface_pressure`, `wind_speed_10m`, `wind_direction_10m`, and the air quality fields below. |
 | `hourly` | `time` and arrays indexed like it: `temperature_2m`, `apparent_temperature`, `relative_humidity_2m`, `dew_point_2m`, `weather_code`, `precipitation_probability`, `wind_speed_10m`, `surface_pressure`, `visibility`, `uv_index`, `is_day`. |
 | `daily` | `time` and arrays indexed like it: `sunrise`, `sunset`, `moonrise`, `moonset`, `temperature_2m_max`, `temperature_2m_min`, `weather_code`, `precipitation_probability_max`. |
 | `timezone` | Recommended. The IANA name of the zone your times are in, such as `Europe/Zurich`. |
@@ -2521,6 +2601,7 @@ Times are local wall-clock times without an offset (`2026-11-02T14:00`), dates a
 - `is_day` is 1 or 0 per hour. Without it, day and night follow the daily sunrise and sunset.
 - With `timezone` and `utc_offset_seconds`, values filled in from another provider land on the right hour even when that provider reports in a different zone. `timezone` also keeps them lined up across a DST change. Without either, hours are matched by their local time string.
 - A forecast without `current`, `hourly` or `daily`, or without any hours or days, is a failure.
+- A missing `apparent_temperature` filled in from another provider is that provider's difference between feels-like and its own temperature, added to yours, so it matches the temperature shown next to it.
 
 | Output | Means |
 |--------|-------|
@@ -2532,6 +2613,22 @@ Times are local wall-clock times without an offset (`2026-11-02T14:00`), dates a
 - Output over 2 MiB is rejected.
 - On a non-zero exit the last 512 bytes of stderr are added to the error, so say why you failed there. Otherwise stderr is dropped.
 - It runs at low priority with the environment and working directory of the `dms` process. Find your own files relative to the script.
+
+### Air Quality
+
+A provider can also report the current air quality, for example from measuring stations in its country. These `current` fields feed the air quality tile on the weather dash:
+
+| Field | |
+|-------|---|
+| `european_aqi` | European Air Quality Index (EAQI), 0 to 100 and above. |
+| `us_aqi` | US AQI, 0 to 500. |
+| `pm2_5` | PM2.5, µg/m³. |
+| `pm10` | PM10, µg/m³. |
+| `pm2_5_mean_24h` | Mean PM2.5 of the past 24 hours, µg/m³. The tile compares it with the WHO guideline. |
+
+- DMS only asks for air quality while the tile is on the weather dash. Your command runs either way, so report the fields whenever you have them.
+- Values you report win. Whatever no provider has is filled in from Open-Meteo's modelled air quality, so leave out what you do not measure rather than guessing.
+- A provider can report air quality only, with every weather field `null`. It still needs `current`, `hourly` and `daily` with at least one hour and one day, and it should not be first in the list, or it would be the forecast's source.
 
 ### Example
 
@@ -2573,6 +2670,7 @@ Then move it to the top of the provider list. Changing the first provider refres
 1. **Report your zone** - Set `timezone` and `utc_offset_seconds`, or filled-in hours can land on their neighbour
 2. **Leave out what you do not have** - `null` or a missing field is filled from the next provider, a made-up value wins over them
 3. **Answer in time** - Keep your own request timeouts well under 15 seconds, and under 3 if you want to fill in for a provider above you
+4. **Cache slow-changing data** - Stations report air quality about once an hour; reuse your last answer instead of asking your source on every lookup
 
 ## Icon Folder Recipes
 

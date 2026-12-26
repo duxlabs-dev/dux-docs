@@ -3,6 +3,7 @@
   --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
   --card-radius: var(--dank-radius-xl);
   --card-radius-hover: 2.5rem;
+  --card-grow: 0 0 0 4px var(--md-sys-color-surface-container);
   min-height: 100vh;
   overflow-x: hidden;
   position: relative;
@@ -132,54 +133,6 @@
   animation: fadeInUp 0.8s var(--ease-out-quart) 0.5s backwards;
 }
 
-.primaryCTA,
-.secondaryCTA {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  text-decoration: none;
-  font-weight: 600;
-  font-size: 1.0625rem;
-  min-height: 3.5rem;
-  padding: 0.875rem 1.5rem;
-  justify-content: center;
-  border-radius: 1.75rem;
-  transition: border-radius 350ms var(--ease-spring),
-              background-color 150ms var(--ease-effect),
-              color 150ms var(--ease-effect);
-}
-
-/* M3 state layer: 8% hover overlay of the content colour, no glow or lift */
-.primaryCTA {
-  background: var(--md-sys-color-primary);
-  color: var(--md-sys-color-on-primary);
-}
-
-.primaryCTA:hover {
-  background: color-mix(in srgb, var(--md-sys-color-primary) 92%, var(--md-sys-color-on-primary));
-  color: var(--md-sys-color-on-primary);
-  text-decoration: none;
-}
-
-.ctaArrow {
-  transition: transform 350ms var(--ease-spring);
-}
-
-.primaryCTA:hover .ctaArrow {
-  transform: translateX(4px);
-}
-
-.secondaryCTA {
-  background: var(--md-sys-color-primary-container);
-  color: var(--md-sys-color-on-primary-container);
-}
-
-.secondaryCTA:hover {
-  background: color-mix(in srgb, var(--md-sys-color-primary-container) 92%, var(--md-sys-color-on-primary-container));
-  color: var(--md-sys-color-on-primary-container);
-  text-decoration: none;
-}
-
 /* ===== Terminal window ===== */
 
 .terminalFloat {
@@ -196,12 +149,12 @@
   border-radius: var(--card-radius);
   cursor: pointer;
   transition: border-radius 500ms var(--spring-spatial),
-              scale 500ms var(--spring-spatial),
+              box-shadow 500ms var(--spring-spatial),
               background-color 200ms var(--ease-effect);
 }
 
 .terminalWindow:hover {
-  scale: 1.012;
+  box-shadow: var(--card-grow);
   border-radius: var(--card-radius-hover);
   background: var(--md-sys-color-surface-container);
   text-decoration: none;
@@ -400,12 +353,12 @@
   background: var(--md-sys-color-surface-container-low);
   border-radius: var(--dank-radius-lg);
   transition: border-radius 500ms var(--spring-spatial),
-              scale 500ms var(--spring-spatial),
+              box-shadow 500ms var(--spring-spatial),
               background-color 200ms var(--ease-effect);
 }
 
 .preconfiguredCard:hover {
-  scale: 1.03;
+  box-shadow: var(--card-grow);
   border-radius: var(--dank-radius-full);
   background: var(--md-sys-color-surface-container);
   text-decoration: none;
@@ -521,16 +474,16 @@
   background: var(--md-sys-color-surface-container-low);
   border-radius: var(--card-radius);
   transition: border-radius 500ms var(--spring-spatial),
-              scale 500ms var(--spring-spatial),
+              box-shadow 500ms var(--spring-spatial),
               opacity 400ms var(--ease-effect),
               transform 600ms var(--spring-spatial),
               background-color 200ms var(--ease-effect);
 }
 
-/* Expressive hover: the container grows slightly and its corners morph. No glow, lift or border. */
+/* Expressive hover: the surface grows slightly and its corners morph. No glow, lift or border. */
 .featureCard:hover,
 .screenshotCard:hover {
-  scale: 1.012;
+  box-shadow: var(--card-grow);
   border-radius: var(--card-radius-hover);
   background: var(--md-sys-color-surface-container);
   text-decoration: none;
@@ -780,31 +733,6 @@
   stroke: var(--md-sys-color-primary);
 }
 
-.themingLink {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.75rem;
-  min-height: 2.75rem;
-  margin-top: 1rem;
-  padding: 0.625rem 1.25rem;
-  border-radius: 1.5rem;
-  background: var(--md-sys-color-primary-container);
-  color: var(--md-sys-color-on-primary-container);
-  font-weight: 600;
-  transition: border-radius 350ms var(--ease-spring),
-              background-color 150ms var(--ease-effect);
-}
-
-.themingLink:hover {
-  background: color-mix(in srgb, var(--md-sys-color-primary-container) 92%, var(--md-sys-color-on-primary-container));
-  color: var(--md-sys-color-on-primary-container);
-  text-decoration: none;
-}
-
-.themingLink:active {
-  border-radius: var(--dank-radius-md);
-}
-
 /* ===== Support ===== */
 
 .support {
@@ -970,11 +898,6 @@
   .terminalWindow {
     overflow-x: auto;
   }
-}
-
-.primaryCTA:active,
-.secondaryCTA:active {
-  border-radius: var(--dank-radius-md);
 }
 
 .terminalBody:focus-visible {

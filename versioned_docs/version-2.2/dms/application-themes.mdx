@@ -1,0 +1,723 @@
+---
+title: Application Theming
+description: Theme GTK, Qt, browsers, Discord, editors and terminals to match your desktop
+sidebar_position: 4.2
+---
+
+import Hero from '@site/src/components/Hero';
+import ThemedImage from '@theme/ThemedImage';
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+<Hero
+  asciiArt={`████████╗██╗  ██╗███████╗███╗   ███╗███████╗███████╗
+╚══██╔══╝██║  ██║██╔════╝████╗ ████║██╔════╝██╔════╝
+     ██║   ███████║█████╗  ██╔████╔██║█████╗  ███████╗
+     ██║   ██╔══██║██╔══╝  ██║╚██╔╝██║██╔══╝  ╚════██║
+     ██║   ██║  ██║███████╗██║ ╚═╝ ██║███████╗███████║
+     ╚═╝   ╚═╝  ╚═╝╚══════╝╚═╝     ╚═╝╚══════╝╚══════╝`}
+  hideTitle={true}
+/>
+
+Dux Modular Shell automatically generates theme files for native applications when Matugen is enabled. These files are created on wallpaper changes and theme switches.
+
+## Source Color
+
+**Source Color** picks which color in the wallpaper Matugen uses to generate the theme. The default is Dominant.
+
+| Value | What it does | matugen flag |
+|---|---|---|
+| Dominant | The wallpaper's most common color. Default; matches DMS's existing behavior. | `--source-color-index 0` |
+| Colorful | Favors a vivid, well-lit color over a larger but duller one. Computed by DMS. | none |
+| Darkest | Picks among matugen's candidates by darkness. | `--prefer darkness` |
+| Lightest | Picks among matugen's candidates by lightness. | `--prefer lightness` |
+| Most Saturated | Picks among matugen's candidates by saturation. | `--prefer saturation` |
+| Least Saturated | The inverse of Most Saturated. | `--prefer less-saturation` |
+| Most Vivid | Picks among matugen's candidates by HSV value. | `--prefer value` |
+
+Colorful has no matugen flag because matugen has no equivalent. The five `--prefer` modes sort matugen's own candidate list by one property; Colorful re-quantizes the image and scores it on a mix of prominence and colorfulness instead.
+
+The five `--prefer` modes need matugen 4.1 or newer and fall back to Dominant on anything older.
+
+Set it at **Settings → Theme & Colors → Source Color**.
+
+## Surface Tint
+
+**Surface tint** sets how much of the wallpaper's color the backgrounds take: panels, popouts, app windows and browser frames. It needs the **Dux** palette version, set at **Settings → Theme & colors → Palette → Version**.
+
+| Value | What it does |
+|---|---|
+| Off | Plain gray backgrounds; only the accents follow the wallpaper |
+| Low | Half the default tint |
+| Default | The Material 3 tint |
+| High | Twice the default tint |
+
+Text and outline colors keep their lightness at every level, so contrast doesn't change. DMS applies the same amount of tint whatever the wallpaper's hue, but warm hues such as red or orange still look more tinted than blue at the same level. If a warm wallpaper makes your backgrounds look brown, lower the tint.
+
+The setting applies to every theme DMS generates: the shell, GTK, Qt, terminals, editors, Discord and browsers. Set it at **Settings → Theme & colors → Palette → Surface tint**, or pass `--surface-tint off|low|default|high` with `--spec dms` to `dms matugen generate`.
+
+## Terminal Opacity and Colors
+
+**Settings → Appearance → App theming → Portal & terminals** has two terminal options.
+
+**Opacity** makes the terminal background translucent while text stays opaque. DMS adds the terminal's own opacity setting to the theme file it generates. At 100 it writes nothing and your terminal config applies.
+
+| Terminal | Applies |
+|---|---|
+| kitty | Live, in windows started after Opacity was first lowered. Already open windows need a restart, unless your `kitty.conf` sets `dynamic_background_opacity yes` |
+| ghostty | Live. A `background-opacity` in your own config takes precedence |
+| alacritty | Live. A `[window] opacity` in your own config takes precedence |
+| foot | New windows only, since foot does not reload its config |
+| WezTerm | Not managed. Set `config.window_background_opacity` in `wezterm.lua` |
+
+**Colors from wallpaper** pulls the red, green and yellow terminal colors toward the wallpaper's primary color. **Intensity** sets how far: Low, Medium or High. Off keeps the standard palette. The other slots already follow the primary color, see [dank16 color slots](./cli-dank16.mdx#color-slots).
+
+## Disabling Matugen
+
+Set the environment variable `DMS_DISABLE_MATUGEN` to `1` or `true` before launching to disable theme generation entirely.
+
+:::tip[Setting environment variables]
+
+For detailed instructions on setting environment variables, see [Advanced Configuration - Setting Environment Variables](/docs/dms/advanced-configuration#setting-environment-variables).
+
+:::
+
+## Custom Matugen Templates
+
+You can add your own Matugen templates to theme additional applications. Templates must use absolute paths and be defined under the `[config]` section. DMS will execute these templates alongside its built-in templates.
+
+See the [matugen wiki](https://github.com/InioX/matugen/wiki/Configuration) for full configuration and templating options.
+
+Create or edit `~/.config/matugen/config.toml`:
+
+```toml title="~/.config/matugen/config.toml"
+[config]
+
+[templates.mytemplate]
+input_path = '/home/username/.config/matugen/templates/mytemplate.toml'
+output_path = '/home/username/.local/share/mytemplate/themes/matugen.toml'
+
+[templates.myapp]
+input_path = '/home/username/.config/matugen/templates/myapp.conf'
+output_path = '/home/username/.config/myapp/colors.conf'
+```
+
+### Available Template Variables
+
+Your templates have access to all standard [matugen color keywords](https://iniox.github.io/#matugen/templates/material-design-3), plus DMS provides the full `dank16` palette for terminal and editor theming.
+
+#### dank16 Color Structure
+
+dank16 colors use a variant structure matching the material color system:
+
+```text
+{{dank16.color0.default.hex}}
+{{dank16.color0.dark.hex}}
+{{dank16.color0.light.hex}}
+```
+
+| Variant | Use Case |
+|---------|----------|
+| `.default` | Mode-aware colors (recommended for most uses) |
+| `.dark` | Always dark, regardless of system mode |
+| `.light` | Always light, regardless of system mode |
+
+Each variant includes all standard [matugen color formats](https://iniox.github.io/#matugen/templates/color-formats).
+
+#### Terminal Templates
+
+Terminal templates should use `.default` variants. The **Terminals - Always use Dark Theme** setting automatically substitutes `.default` with `.dark` at build time for terminal configs (kitty, alacritty, ghostty, foot, wezterm).
+
+Here's an example kitty template using both matugen colors and dank16:
+
+```text
+cursor                {{colors.on_surface.default.hex}}
+cursor_text_color     {{colors.on_surface_variant.default.hex}}
+
+foreground            {{colors.on_surface.default.hex}}
+background            {{colors.background.default.hex}}
+selection_foreground  {{colors.on_secondary.default.hex}}
+selection_background  {{colors.secondary_fixed_dim.default.hex}}
+url_color             {{colors.primary.default.hex}}
+
+color0   {{dank16.color0.default.hex}}
+color1   {{dank16.color1.default.hex}}
+color2   {{dank16.color2.default.hex}}
+color3   {{dank16.color3.default.hex}}
+color4   {{dank16.color4.default.hex}}
+color5   {{dank16.color5.default.hex}}
+color6   {{dank16.color6.default.hex}}
+color7   {{dank16.color7.default.hex}}
+color8   {{dank16.color8.default.hex}}
+color9   {{dank16.color9.default.hex}}
+color10  {{dank16.color10.default.hex}}
+color11  {{dank16.color11.default.hex}}
+color12  {{dank16.color12.default.hex}}
+color13  {{dank16.color13.default.hex}}
+color14  {{dank16.color14.default.hex}}
+color15  {{dank16.color15.default.hex}}
+```
+
+
+## Generated Files
+
+When Matugen is enabled, these files are regenerated on every theme change, unless their template is turned off under **Matugen templates**:
+
+- `~/.config/gtk-3.0/dank-colors.css`
+- `~/.config/gtk-4.0/dank-colors.css`
+- `~/.config/qt5ct/colors/matugen.conf`
+- `~/.config/qt6ct/colors/matugen.conf`
+- `~/.config/qtengine/config.json` (when `QT_QPA_PLATFORMTHEME=qtengine`)
+
+The **Apply GTK colors** and **Apply Qt colors** buttons in **Settings → Appearance → App theming** point applications at these files. You only need to press them once.
+
+## GTK Applications
+
+### Install Prerequisites
+
+```bash
+# Arch
+sudo pacman -S adw-gtk-theme
+
+# Fedora
+sudo dnf install adw-gtk3-theme
+
+# NixOS
+environment.systemPackages = [ pkgs.adw-gtk3 ];
+```
+
+### Enable via Settings
+
+1. Open **Settings → Appearance → App theming**
+2. Click **Apply GTK colors** under **GTK & Qt**
+
+With adw-gtk3 installed, DMS copies the theme (light and dark variants) into `~/.local/share/themes`, patches the copies with your generated colors, and sets the GTK theme to `adw-gtk3` or `adw-gtk3-dark`. GTK3 applications then switch between light and dark live without a restart. When the system theme updates, the copy refreshes on the next theme apply; a copy you created yourself is never touched.
+
+After that first apply, DMS only swaps between `adw-gtk3` and `adw-gtk3-dark` to follow dark mode. If you pick a different GTK theme, DMS leaves it alone until you press **Apply GTK colors** again. Pressing it saves the theme it replaces to `~/.config/gtk-3.0/gtk-theme.dms-backup`, and DMS only patches an adw-gtk3 copy it made itself or one you applied to (backed up as `gtk.css.dms-backup`).
+
+Without adw-gtk3, GTK3 falls back to a global `dank-colors.css` import in `~/.config/gtk-3.0/gtk.css`, and GTK4 uses the same import mechanism in `~/.config/gtk-4.0`.
+
+With GTK 4.22 or newer, GTK4 and libadwaita apps that are already open pick up new colors right away: DMS briefly toggles the system reduced-motion setting, which makes GTK re-read its colors. With older GTK4, open apps keep their old colors until restarted, unless you opt into [`DMS_ENABLE_GTK_REFRESH`](/docs/dms/advanced-configuration#dms_enable_gtk_refresh).
+
+`dms doctor` reports which mode is active under **Optional Features → adw-gtk3**.
+
+### Manual Integration
+
+If you manage your own GTK theme but want DMS colors:
+
+```css
+/* In ~/.config/gtk-3.0/gtk.css or gtk-4.0/gtk.css */
+@import url("dank-colors.css");
+```
+
+DMS treats either file carrying this import as opted in, including a `gtk.css` symlinked from home-manager or another dotfile manager, and keeps adw-gtk3 and the GNOME accent color in sync. It never rewrites a symlinked `gtk.css`.
+
+## Qt Applications
+
+Qt theming offers three approaches: basic GTK passthrough, dedicated Qt control via qt6ct, or qtengine for both Qt5 and Qt6.
+
+:::tip[Systemd / Dux Installer Users]
+
+If you installed via the Dux Installer or manage DMS with systemd, set environment variables in `~/.config/environment.d/90-dms.conf`. For example, to switch to qt6ct:
+
+```ini title="~/.config/environment.d/90-dms.conf"
+QT_QPA_PLATFORMTHEME=qt6ct
+```
+
+Log out and back in for changes to take effect.
+
+You can also run `systemctl --user edit dms` and add `Environment=QT_QPA_PLATFORMTHEME=qt6ct` under `[Service]`. This only affects DMS and apps it launches, whereas `90-dms.conf` applies to all user sessions.
+
+:::
+
+### Option 1: GTK Passthrough (Simple)
+
+Best for users who primarily run GTK applications. Qt apps will use the GTK theme. The Dux Installer sets this up for non-systemd sessions; with the default systemd setup, set the variables yourself.
+
+**niri Configuration:**
+```kdl
+environment {
+  QT_QPA_PLATFORMTHEME "gtk3"
+  QT_QPA_PLATFORMTHEME_QT6 "gtk3"
+}
+```
+
+**Hyprland Configuration:**
+```lua
+hl.env("QT_QPA_PLATFORMTHEME", "gtk3")
+hl.env("QT_QPA_PLATFORMTHEME_QT6", "gtk3")
+```
+
+### Option 2: Dedicated Qt Control (Advanced)
+
+Use qt6ct to configure Qt colors and styles.
+
+**Install qt6ct:**
+
+```bash
+# Arch
+paru -S qt6ct-kde
+
+# Fedora
+sudo dnf install qt6ct
+
+# Other distributions
+# Follow instructions at https://www.opencode.net/trialuser/qt6ct
+```
+
+**Configure Environment:**
+
+If you manage DMS with systemd (including Dux Installer users), edit `~/.config/environment.d/90-dms.conf`:
+```ini title="~/.config/environment.d/90-dms.conf"
+QT_QPA_PLATFORMTHEME=qt6ct
+```
+
+You can also run `systemctl --user edit dms` and add `Environment=QT_QPA_PLATFORMTHEME=qt6ct` under `[Service]`. This only affects DMS and apps it launches, whereas `90-dms.conf` applies to all user sessions.
+
+:::warning[KDE/Plasma Users]
+
+Setting `QT_QPA_PLATFORMTHEME` in `environment.d` will break KDE/Plasma sessions. Instead, use `systemctl --user edit dms` and add the environment variable there:
+
+```bash
+systemctl --user edit dms
+```
+
+Add the following:
+
+```ini
+[Service]
+Environment=QT_QPA_PLATFORMTHEME=qt6ct
+```
+
+Then restart:
+
+```bash
+systemctl --user restart dms.service
+```
+
+:::
+
+Otherwise, add to your compositor config:
+
+**niri:**
+```kdl
+environment {
+  QT_QPA_PLATFORMTHEME "qt6ct"
+  QT_QPA_PLATFORMTHEME_QT6 "qt6ct"
+}
+```
+
+**Hyprland:**
+```lua
+hl.env("QT_QPA_PLATFORMTHEME", "qt6ct")
+hl.env("QT_QPA_PLATFORMTHEME_QT6", "qt6ct")
+```
+
+**Enable Qt Theming:**
+
+1. Log out and back in (for environment.d changes) or restart your compositor
+2. Open **Settings → Appearance → App theming**
+3. Click **Apply Qt colors** under **GTK & Qt**
+
+This links the generated matugen color files to qt5ct/qt6ct configurations.
+
+Outside Plasma it also sets the color scheme KDE apps such as Dolphin use, by writing `ColorScheme=DankMatugen` under `[UiSettings]` in `~/.config/kdeglobals`. KDE apps read it when they start, so reopen them. To go back to Breeze, remove that line.
+
+### Option 3: qtengine
+
+[qtengine](https://github.com/kossLAN/qtengine) is a single platform theme plugin that serves both Qt5 and Qt6, so it needs neither the qt5ct/qt6ct split nor `qt6ct-kde`.
+
+Worth considering if qt6ct's menu positioning bug affects you, or if GTK passthrough leaves your Qt applications without the matugen accent color.
+
+**Install qtengine:**
+
+```bash
+# Arch
+paru -S qtengine
+
+# Other distributions
+# Follow instructions at https://github.com/kossLAN/qtengine
+```
+
+**Configure Environment:**
+
+One value covers both toolkits, so no `QT_QPA_PLATFORMTHEME_QT6` is needed.
+
+If you manage DMS with systemd (including Dux Installer users), edit `~/.config/environment.d/90-dms.conf`:
+```ini title="~/.config/environment.d/90-dms.conf"
+QT_QPA_PLATFORMTHEME=qtengine
+```
+
+You can also run `systemctl --user edit dms` and add `Environment=QT_QPA_PLATFORMTHEME=qtengine` under `[Service]`. This only affects DMS and apps it launches, whereas `90-dms.conf` applies to all user sessions.
+
+:::warning[KDE/Plasma Users]
+
+Setting `QT_QPA_PLATFORMTHEME` in `environment.d` will break KDE/Plasma sessions. Instead, use `systemctl --user edit dms` and add the environment variable there:
+
+```bash
+systemctl --user edit dms
+```
+
+Add the following:
+
+```ini
+[Service]
+Environment=QT_QPA_PLATFORMTHEME=qtengine
+```
+
+Then restart:
+
+```bash
+systemctl --user restart dms.service
+```
+
+:::
+
+Otherwise, add to your compositor config:
+
+**niri:**
+```kdl
+environment {
+  QT_QPA_PLATFORMTHEME "qtengine"
+}
+```
+
+**Hyprland:**
+```lua
+hl.env("QT_QPA_PLATFORMTHEME", "qtengine")
+```
+
+**Enable Qt Theming:**
+
+1. Log out and back in, or restart your compositor
+2. Open **Settings → Appearance → App theming**
+3. Leave **qtengine** enabled under the matugen templates
+
+DMS then writes `~/.config/qtengine/config.json` on every theme change, pointing it at the generated color scheme and keeping the icon theme in sync. Running applications repaint on their own; no restart needed.
+
+Settings you put in that file yourself are preserved. DMS only manages `theme.colorScheme` and `theme.iconTheme`, so `theme.style`, the font entries and the `misc` block stay as you left them.
+
+:::warning[Arch: Qt5 plugin path]
+
+Older versions of these docs recommended symlinking the Qt5 plugin into `/usr/lib/qt/plugins`, as a workaround for a bug in the AUR package. The package installed the plugin to `/usr/lib/qt5/plugins`, where Qt5 applications could not find it. This is fixed in `qtengine` 0.2.3-3, which installs to the correct directory, so the workaround is no longer needed.
+
+The leftover symlinks conflict with the fixed package, and pacman stops the upgrade with a `conflicting files` error. If they were created, remove them before upgrading:
+
+```sh
+sudo rm /usr/lib/qt/plugins/platformthemes/libqt5engine-plugin.so /usr/lib/qt/plugins/styles/libqt5engine-style.so
+```
+
+Run `dms doctor` afterwards to check that the plugin is found.
+
+:::
+
+### Dolphin File Manager
+
+Dolphin requires `qt6ct-kde` or `qtengine` (not standard `qt6ct`) for proper color theming. With standard `qt6ct`, Dolphin's colors will render poorly.
+
+**With qtengine:**
+
+Nothing to configure. qtengine supplies the generated color scheme through the platform theme itself, so Dolphin and other KDE applications pick it up the same way they would follow a Plasma color scheme.
+
+**With qt6ct-kde installed:**
+
+Set the color scheme to **Dank Shell (matugen)** in qt6ct's Appearance tab under KColorScheme.
+
+**Alternative (if neither is available):**
+
+Create `~/.config/dolphinrc`:
+
+```ini title="~/.config/dolphinrc"
+[UiSettings]
+ColorScheme=DankMatugen
+```
+
+## Browsers
+
+**Settings → Appearance → App theming → Browsers** has two switches. Both are off by default, because each one changes setup that belongs to the browser rather than to DMS. Turning a switch off undoes what it did.
+
+### Chromium Browsers
+
+The **Chromium browsers** switch sets the theme color of Chrome, Chromium, Brave, Edge and Helium to match your theme, and keeps it updated on every theme change. DMS writes the `BrowserThemeColor` policy to `dms-theme.json` in the managed policy directory of each browser it finds installed:
+
+| Browser | Policy file |
+|---|---|
+| Chromium, Helium, ungoogled-chromium | `/etc/chromium/policies/managed/dms-theme.json` |
+| Google Chrome | `/etc/opt/chrome/policies/managed/dms-theme.json` |
+| Brave | `/etc/brave/policies/managed/dms-theme.json` |
+| Microsoft Edge | `/etc/opt/edge/policies/managed/dms-theme.json` |
+
+The browser builds its whole frame from that one color, makes the toolbar a little lighter, and picks a light or dark frame from how bright the color is. So DMS sends its surface container color for the current mode rather than the accent: a dark tinted frame in dark mode and a light one in light mode. Menus and dialogs take their accent from the same color. [Surface Tint](#surface-tint) sets how strongly the frame is tinted.
+
+After writing the policy, DMS asks each running browser to reload its policies, so the color changes right away. Browsers that aren't running read it at launch.
+
+:::warning[The policy locks the browser's theme picker]
+
+While the policy is set, the browser shows "Your browser is managed by your organization", even on a personal account, and its own theme choices, including **Use GTK** and **Use QT**, are disabled. Turn the switch off to get it back; DMS then removes every `dms-theme.json` it wrote. Other policy files in those directories are never touched.
+
+:::
+
+The policy directories belong to root, so DMS writes them through `pkexec`, and only when the color actually changed. The polkit rule shipped with DMS (`/usr/share/polkit-1/rules.d/dev.duxlabs.shell.rules`) lets local administrators (`wheel` or `sudo` group) do this without a password, and allows nothing but setting or clearing this one policy. Without the rule, DMS asks for your password on each color change. Distro packages install the rule; from a source build, run `sudo make install-polkit`. The rule only covers `dms` in `/usr/bin` or `/usr/local/bin`.
+
+The policy is system-wide. With several accounts on one machine, the browsers take the color of whichever account changed its theme last, and only an account that turned the switch on removes the policy again.
+
+DMS refuses to write into a policy directory that isn't owned by root or that other users can write to, since that would let them redirect a root write. If a previous setup made these directories world-writable, reset them with `sudo chmod 755` on each directory.
+
+Flatpak and Snap builds of Chromium browsers don't read these directories and aren't themed. Vivaldi is not supported yet.
+
+### Firefox and Zen
+
+The **Firefox and Zen profiles** switch wires DMS colors into every profile listed in each browser's `profiles.ini`. It covers Firefox, LibreWolf, Floorp, Waterfox and Zen, both native and Flatpak installs. Restart the browser after turning it on; later theme changes need a restart as well.
+
+| Browser | What DMS does |
+|---|---|
+| Zen | Copies `~/.config/dms/zen.css` to `chrome/dms-zen.css` and adds `@import "dms-zen.css";` to the top of `chrome/userChrome.css`. The rest of your `userChrome.css` is kept |
+| Firefox, LibreWolf, Floorp, Waterfox | In profiles that already have [Material Fox](#material-fox) installed, replaces `chrome/theme-material-blue.css` with `~/.config/dms/firefox.css`, keeping the original as `theme-material-blue.css.dms-orig`. Profiles without Material Fox are left alone |
+
+DMS also adds the `about:config` preferences the theme needs to the profile's `user.js`: `toolkit.legacyUserProfileCustomizations.stylesheets` for both, plus `svg.context-properties.content.enabled` and `userChrome.theme-material` for Material Fox. A preference that `user.js` already sets, even to `false`, is left as it is.
+
+Turning the switch off removes `dms-zen.css` and the import line, and restores Material Fox's original colors from the backup. The preferences stay in `user.js`.
+
+A file you linked yourself with the manual steps below is never overwritten, so the manual setup keeps working with the switch on or off.
+
+### Material Fox
+
+[Material Fox](https://github.com/edelvarden/material-fox-updated) gives Firefox a Chrome-like layout, and DMS generates its colors in `~/.config/dms/firefox.css`. Close Firefox, then install it into your profile. The first command finds the profile of a native or Flatpak Firefox:
+
+```bash
+export PROFILE_DIR=$(find ~/.mozilla/firefox ~/.config/mozilla/firefox ~/.var/app/org.mozilla.firefox/.mozilla/firefox ~/.var/app/org.mozilla.firefox/config/mozilla/firefox -maxdepth 1 -type d -name "*.default-release" 2>/dev/null | head -n 1)
+curl -L -o "$PROFILE_DIR/chrome.zip" https://github.com/edelvarden/material-fox-updated/releases/download/v2.0.0/chrome.zip
+unzip -o "$PROFILE_DIR/chrome.zip" -d "$PROFILE_DIR"
+rm "$PROFILE_DIR/chrome.zip"
+```
+
+In Firefox, switch **Settings → Appearance → Browser theme** to the built-in default, named **System theme — auto** or, in newer Firefox, **Default**. A theme such as Ash or Lagoon paints its own colors over Material Fox's.
+
+Then turn on **Firefox and Zen profiles**. DMS wires a profile on its next theme run, so if the switch was already on, turn it off and on again or change the wallpaper. Or link the colors by hand:
+
+```bash
+rm -f "$PROFILE_DIR/chrome/theme-material-blue.css"
+ln -sf ~/.config/dms/firefox.css "$PROFILE_DIR/chrome/theme-material-blue.css"
+```
+
+For the manual route, also set these in `about:config`, creating the last one as a boolean:
+- `toolkit.legacyUserProfileCustomizations.stylesheets` = `true`
+- `svg.context-properties.content.enabled` = `true`
+- `userChrome.theme-material` = `true`
+
+Restart Firefox to apply changes.
+
+### Pywalfox
+
+Pywalfox themes Firefox through an extension instead of `userChrome.css`, and updates without a restart.
+
+**Install Pywalfox:**
+
+```bash
+# Arch
+paru -S python-pywalfox
+
+# Other distributions
+# Install from https://github.com/Frewacom/pywalfox
+```
+
+**Install Browser Extension:**
+
+Install the [Pywalfox extension](https://addons.mozilla.org/firefox/addon/pywalfox/) from Firefox Add-ons.
+
+**Enable DMS Colors:**
+
+```bash
+ln -sf ~/.cache/wal/dank-pywalfox.json ~/.cache/wal/colors.json
+```
+
+Restart DMS to generate the palette, then enable Pywalfox in the browser.
+
+### Zen Browser Manual Setup
+
+Zen ignores Pywalfox and Firefox theme extensions; it is themed through `userChrome.css`. The **Firefox and Zen profiles** switch handles this for you. To set it up by hand instead, link `~/.config/dms/zen.css` as your profile's `userChrome.css` (Native/Flatpak):
+
+```bash
+# Find default profile directory
+for PROFILE_DIR in \
+    "$(find "$HOME/.zen" -maxdepth 1 -type d -name "*.Default Profile" 2>/dev/null | head -n 1)" \
+    "$(find "$HOME/.config/zen" -maxdepth 1 -type d -name "*Default (release)" 2>/dev/null | head -n 1)" \
+    "$(find "$HOME/.var/app/app.zen_browser.zen/.zen" -maxdepth 1 -type d -name "*Default (release)" 2>/dev/null | head -n 1)"
+do
+    [ -z "$PROFILE_DIR" ] && continue
+    mkdir -p "$PROFILE_DIR/chrome"
+    ln -sf "$HOME/.config/dms/zen.css" "$PROFILE_DIR/chrome/userChrome.css"
+done
+```
+
+:::note[Enable userChrome in Zen]
+Theming must be enabled in Zen browser for changes to userChrome.css to take effect! Open `about:config` and enable `toolkit.legacyUserProfileCustomizations.stylesheets`. Restart your browser.
+:::
+
+Disable conflicting browser theme extensions when using DMS colors.
+
+## Discord
+
+DMS writes a Discord theme for each client mod it finds, as long as its template is on under **Matugen templates**:
+
+| Client | Theme file |
+|---|---|
+| Vesktop | `~/.config/vesktop/themes/dank-discord.css` |
+| Vencord | `~/.config/Vencord/themes/dank-discord.css` |
+| Equicord | `~/.config/Equicord/themes/dank-discord.css` |
+| Equibop | `~/.config/equibop/themes/dank-discord.css` |
+| BetterDiscord | `~/.config/BetterDiscord/themes/dank-discord.theme.css` |
+
+For the Vesktop Flatpak and for Vencord, Equicord or BetterDiscord installed into the Discord Flatpak, the same file goes under `~/.var/app/<app id>/config/` instead. DMS only writes there when the client mod's folder already exists, so a plain Discord Flatpak gets nothing.
+
+Turn on the theme named **DMS** once in the client's **Themes** settings. After that, the client reloads the file on every theme change.
+
+## Editors
+
+DMS generates editor themes with matugen and dank16.
+
+### VSCode / Codium / Cursor / Windsurf / Positron
+
+Install from the VS Code Marketplace by searching for "DMS - Dux Modular Shell Theme":
+
+![VS Code Marketplace](/img/vscode-marketplace.png)
+
+Or install manually:
+
+```bash
+wget https://github.com/duxlabs-dev/dux-shell/raw/refs/heads/master/quickshell/matugen/dms-theme.vsix
+code --install-extension dms-theme.vsix
+# or: codium / cursor / windsurf / positron --install-extension ...
+```
+
+**Activate:** Open command palette (`Ctrl+Shift+P`), select `Preferences: Color Theme`, choose `Dynamic Base16 DankShell`.
+
+**Trigger colors:** Restart DMS or change wallpaper/theme to generate dynamic colors.
+
+<ThemedImage
+  alt="VS Code theme selection"
+  sources={{
+    light: useBaseUrl('/img/vscodelight.png'),
+    dark: useBaseUrl('/img/vscode.png'),
+  }}
+  style={{ maxWidth: '800px', width: '100%' }}
+/>
+
+### Neovim
+
+Theming for Neovim requires the [base46 plugin](https://github.com/duxlabs-dev/base46) be installed. You can install this with your preferred Neovim plugin manager. For example, using `lazy.nvim`:
+
+```lua
+{
+  "duxlabs-dev/base46",
+  lazy = true,
+  opts = {},
+}
+```
+
+DMS generates `~/.config/nvim/colors/dms.lua` and `~/.config/nvim/lua/lualine/themes/dms.lua` that work in conjuction with the base46 plugin.
+
+Load the colorscheme in your Neovim config:
+
+```lua
+vim.cmd.colorscheme("dms")
+```
+
+Those that use LazyVim may instead prefer to override and set their colorscheme similar to what is shown in the official [LazyVim documentation](https://www.lazyvim.org/plugins/colorscheme):
+
+```lua title="~/.config/nvim/lua/plugins/colorscheme.lua"
+-- ~/.config/nvim/lua/plugins/colorscheme.lua
+
+return {
+  "LazyVim/LazyVim",
+  opts = { colorscheme = "dms" },
+}
+```
+
+## Terminal Applications
+
+DMS generates terminal palettes with matugen and [dank16](./cli-dank16.mdx).
+
+### Ghostty
+
+```bash
+echo "theme = dankcolors" >> ~/.config/ghostty/config
+```
+
+Optional - disable excessive notifications:
+
+```bash
+echo "app-notifications = no-clipboard-copy,no-config-reload" >> ~/.config/ghostty/config
+```
+
+### kitty
+
+```bash
+echo "include dank-tabs.conf" >> ~/.config/kitty/kitty.conf
+echo "include dank-theme.conf" >> ~/.config/kitty/kitty.conf
+```
+
+:::tip[Stale kitty theme files]
+
+If you have customized the kitty theme, kitty may save `dark-theme.auto.conf`, `light-theme.auto.conf`, `no-preference-theme.auto.conf` in the configuration directory (usually `~/.config/kitty`). Please delete them to make the theme take effect.
+
+:::
+
+### foot
+
+foot requires absolute paths in its configuration, edit `~/.config/foot/foot.ini` to add the include:
+
+```ini title="~/.config/foot/foot.ini"
+[main]
+include=/home/<USERNAME>/.config/foot/dank-colors.ini
+```
+
+### alacritty
+
+Add the alacritty theme to your imports secton in `~/.config/alacritty/alacritty.toml`
+
+```bash
+[general]
+import = [
+    "~/.config/alacritty/dank-theme.toml"
+]
+```
+
+Reload or restart the terminal to apply colors.
+
+## Troubleshooting
+
+**GTK apps not themed:**
+- Verify adw-gtk3 is installed: `dms doctor` lists it under **Optional Features → adw-gtk3**
+- Check the import is present: `grep dank-colors ~/.config/gtk-4.0/gtk.css ~/.config/gtk-3.0/gtk.css`
+- Press **Apply GTK colors** again in **Settings → Appearance → App theming**
+- Make sure the **GTK** template is on under **Matugen templates**
+- On GTK older than 4.22, restart GTK4 apps that were open during the theme change
+
+**Qt apps not themed:**
+- Verify environment variables are set in compositor config
+- Restart compositor session after changing environment
+- Check `qt6ct` is installed if using Option 2
+- Press **Apply Qt colors** in **Settings → Appearance → App theming**
+
+**Firefox theme not working:**
+- Verify `about:config` settings are correct
+- Check that theme files exist in profile directory
+- Material Fox must be installed in the profile before **Firefox and Zen profiles** themes it. Installed with the switch already on, it is wired on the next theme run: turn the switch off and on, or change the wallpaper
+- Use the default Firefox theme (**System theme — auto** or **Default**) and disable other Firefox theme extensions
+- Restart Firefox after making changes
+
+**Chromium browser color not changing:**
+- Open `chrome://policy` and check that `BrowserThemeColor` is listed; press **Reload policies** if it isn't
+- Check the file: `cat /etc/chromium/policies/managed/dms-theme.json` (see the [table](#chromium-browsers) for other browsers)
+- If DMS asks for a password on every change, install the polkit rule with `sudo make install-polkit`
+- If the log says a policy directory `is writable by other users` or `is not owned by root`, fix its ownership and permissions (`sudo chown root:root` and `sudo chmod 755`)
+- Flatpak and Snap builds don't read system policies
+
+**Discord theme not applied:**
+- Turn on the **DMS** theme once in the client's **Themes** settings
+- Make sure the client's template is on under **Matugen templates**
+
+**Terminal colors not updating:**
+- Verify config lines are added to terminal config
+- Check that theme files exist in `~/.config/dms/`
+- Restart terminal application

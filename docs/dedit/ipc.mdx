@@ -20,37 +20,37 @@ import TabItem from '@theme/TabItem';
 
 # IPC
 
-The `dux-edit` app exposes its operations over a unix socket. Invoke a method and pass params as `key=value` pairs:
+Dux Edit exposes its operations over a unix socket. Invoke a method and pass params as `key=value` pairs:
 
 ```bash
-dux-edit ipc ui.toggle
-dux-edit ipc ui.open paths=/etc/hostname line=3
-dux-edit ipc ui.open paths=/tmp/a paths=/tmp/b
-dux-edit ipc search.find docId=1 version=4 query=TODO
+dedit ipc ui.toggle
+dedit ipc ui.open paths=/etc/hostname line=3
+dedit ipc ui.open paths=/tmp/a paths=/tmp/b
+dedit ipc search.find docId=1 version=4 query=TODO
 ```
 
 List every available method and its params from the running app:
 
 ```bash
-dux-edit ipc describe
+dedit ipc describe
 ```
 
-Results print JSON. Params marked `*` are required. Values that parse as JSON are sent typed, anything else as a string. A key given twice is sent as a list, and so is a list param such as `paths`, even when given once. `ipc` needs the running app; method and param names complete with the shell (see `dux-edit completion`). Set `DUX_EDIT_SOCKET` to talk to a specific socket.
+Results print JSON. Params marked `*` are required. Values that parse as JSON are sent typed, anything else as a string. A key given twice is sent as a list, and so is a list param such as `paths`, even when given once. `ipc` needs the running app; method and param names complete with the shell (see `dedit completion`). Set `DEDIT_SOCKET` to talk to a specific socket.
 
 Expected failures are results, `{"ok": false, "code": "..."}`, not IPC errors. Offsets are UTF-16 code units and lines are 0-based on the socket, except `ui.open`, whose `line` and `column` are 1-based like the CLI flags.
 
 ## Keybinds
 
-For a key that shows the window, run `dux-edit` itself: it starts the app when it is not running. `ui.toggle` hides the window again, but needs the app already running.
+For a key that shows the window, run `dedit` itself: it starts the app when it is not running. `ui.toggle` hides the window again, but needs the app already running.
 
 <Tabs groupId="compositor">
 <TabItem value="niri" label="niri" default>
 
 ```kdl
 binds {
-    Mod+E { spawn "dux-edit"; }
-    Mod+Shift+E { spawn "dux-edit" "ipc" "ui.toggle"; }
-    Mod+Alt+E { spawn "dux-edit" "--new-instance"; }
+    Mod+E { spawn "dedit"; }
+    Mod+Shift+E { spawn "dedit" "ipc" "ui.toggle"; }
+    Mod+Alt+E { spawn "dedit" "--new-instance"; }
 }
 ```
 
@@ -58,18 +58,18 @@ binds {
 <TabItem value="hyprland" label="Hyprland">
 
 ```ini
-bind = SUPER, E, exec, dux-edit
-bind = SUPER SHIFT, E, exec, dux-edit ipc ui.toggle
-bind = SUPER ALT, E, exec, dux-edit --new-instance
+bind = SUPER, E, exec, dedit
+bind = SUPER SHIFT, E, exec, dedit ipc ui.toggle
+bind = SUPER ALT, E, exec, dedit --new-instance
 ```
 
 </TabItem>
 <TabItem value="mangowm" label="mangowm">
 
 ```ini
-bind=SUPER,e,spawn,dux-edit
-bind=SUPER+SHIFT,e,spawn,dux-edit ipc ui.toggle
-bind=SUPER+ALT,e,spawn,dux-edit --new-instance
+bind=SUPER,e,spawn,dedit
+bind=SUPER+SHIFT,e,spawn,dedit ipc ui.toggle
+bind=SUPER+ALT,e,spawn,dedit --new-instance
 ```
 
 </TabItem>

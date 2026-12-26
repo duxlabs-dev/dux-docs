@@ -1,0 +1,345 @@
+---
+title: Advanced Configuration
+description: Advanced settings and customization options
+sidebar_position: 9
+---
+
+import Hero from '@site/src/components/Hero';
+
+<Hero
+  asciiArt={`██████╗ ███╗   ███╗███████╗
+██╔══██╗████╗ ████║██╔════╝
+██║  ██║██╔████╔██║███████╗
+██║  ██║██║╚██╔╝██║╚════██║
+██████╔╝██║ ╚═╝ ██║███████║
+╚═════╝ ╚═╝     ╚═╝╚══════╝`}
+  hideTitle={true}
+/>
+
+Dux Modular Shell supports several advanced configuration options through environment variables prefixed with `DMS_`. The dux-qt-runtime reads a few of its own, prefixed with `QS_`.
+
+## Core Configuration
+
+### DMS_SOCKET
+
+Custom Unix socket path for DMS internal services communication. Used by DMSService, NetworkService, SessionService, and PortalService for IPC.
+
+```bash
+DMS_SOCKET=/tmp/custom-dms.sock dms run
+```
+
+## Display & Rendering
+
+### DMS_DISABLE_MATUGEN
+
+Disables Matugen dynamic theming system for troubleshooting or when using static themes. Set to `1` or `true` to disable.
+
+```bash
+DMS_DISABLE_MATUGEN=1 dms run
+```
+
+### DMS_ENABLE_GTK_REFRESH
+
+Enables the GTK live theme refresh after each matugen rebuild. Running GTK4/libadwaita apps only reload `~/.config/gtk-4.0` colors when the system color-scheme changes, so DMS briefly round-trips `color-scheme` through the opposite value to force it. Some apps that follow the portal color-scheme (notably Chromium/Chrome) can miss the restore signal and get stuck in the wrong mode, so this is disabled by default. GTK 4.22 and newer don't need it: DMS refreshes them by briefly toggling the reduced-motion setting instead. On older GTK4 without it, apps pick up new colors on their next launch. Set to `1` to enable.
+
+```bash
+DMS_ENABLE_GTK_REFRESH=1 dms run
+```
+
+### DMS_DISABLE_CAVA
+
+Disables the built-in Cava audio visualizer. Set to `1` to disable.
+
+```bash
+DMS_DISABLE_CAVA=1 dms run
+```
+
+### DMS_DISABLE_LAYER
+
+Disables layer effects on popout widgets for performance or compatibility reasons. Set to `true` to disable layer rendering.
+
+```bash
+DMS_DISABLE_LAYER=true dms run
+```
+
+### DMS_NO_DDC
+
+Disables DDC/CI brightness control for external monitors. DMS probes i2c buses to discover DDC-capable displays and rescans them on hotplug and resume; some monitors handle DDC poorly (brightness commands ignored, or wake behavior disturbed by probe traffic). Set to `1` to skip the DDC backend entirely - laptop backlight control is unaffected.
+
+```bash
+DMS_NO_DDC=1 dms run
+```
+
+### Render Control
+
+DMS draws its windows through the render loop in dux-qt-runtime instead of Qt's. On OpenGL, it can redraw only the changed part of a surface; Vulkan uses full redraws. Hidden windows release their surface buffers, and input-only windows use a transparent pixel instead of a full-size buffer. Render control is on by default.
+
+It turns itself off and DMS uses Qt's rendering when the renderer cannot draw into dmabufs, when the compositor does not offer dmabuf feedback (`zwp_linux_dmabuf_v1` version 4), or when Qt runs on anything other than OpenGL or Vulkan. The log then has the line `Render control is unavailable`.
+
+To turn it off yourself, use any one of these, then run `dms restart`:
+
+- **Settings → Appearance → Performance → Render control**
+- `"renderControlEnabled": false` in `~/.config/dms/settings.json`
+- the environment variable `QS_DISABLE_RENDER_CONTROL=1`
+
+```bash
+QS_DISABLE_RENDER_CONTROL=1 dms run
+```
+
+Turn it off to rule it out when you see rendering glitches, or to compare GPU memory use.
+
+### Startup Cache
+
+dux-qt-runtime keeps the compiled form of the shell's QML, so a start does not compile it again. It is on by default.
+
+The cache lives in the runtime directory, `$XDG_RUNTIME_DIR/quickshell/vfs/<id>/qmlcache`, which is memory. It is saved as one file, `~/.cache/quickshell/by-shell/<id>/qmlcache.pack`, and read back on the first start after a boot. Entries that go unused for 30 days are dropped.
+
+Things to know:
+
+- The first start after an update rebuilds the cache and is slightly slower than a start without it. Later starts are faster.
+- The cache and the copy of the shell's QML it loads from take roughly 35 to 40 MB of the runtime directory.
+- It turns itself off when the runtime directory is not on tmpfs.
+- With DMS itself installed on a hard disk, a cold boot can be slower with the cache than without it.
+
+To turn it off yourself, use any one of these, then run `dms restart`:
+
+- **Settings → Appearance → Performance → Startup cache**
+- `"qmlCacheEnabled": false` in `~/.config/dms/settings.json`
+- the environment variable `QS_DISABLE_DISK_CACHE=1` (Qt's own `QML_DISABLE_DISK_CACHE=1` works too)
+
+```bash
+QS_DISABLE_DISK_CACHE=1 dms run
+```
+
+To rebuild the cache from scratch, delete the pack and restart:
+
+```bash
+rm ~/.cache/quickshell/by-shell/*/qmlcache.pack
+dms restart
+```
+
+### Shadows
+
+Shadows are set in **Settings → Interface style → Shadows**. The keys below are for editing `~/.config/dms/settings.json` or a `config.d` file by hand.
+
+| Key | Values |
+| --- | --- |
+| `m3ElevationEnabled` | `true` or `false`. Turns all shadows on or off. |
+| `m3ElevationLightDirection` | `autoBar`, `top`, `topLeft`, `topRight`, `bottom` |
+| `barElevationEnabled` | `true` or `false`. Turns bar shadows on or off. |
+| `barConfigs[].shadowIntensity` | Above `0`, the bar uses its own shadow intensity, color, and direction instead of the global ones. |
+| `barConfigs[].shadowDirectionMode` | `inherit`, `autoBar`, `manual` |
+| `barConfigs[].shadowDirection` | `top`, `topLeft`, `topRight`, `bottom`. Used when the mode is `manual`. |
+
+A bar shows a shadow only when both `m3ElevationEnabled` and `barElevationEnabled` are on. The per-bar keys change how that shadow looks, not whether it shows, and the direction mode only applies while `shadowIntensity` is above `0`. Any other direction value, including the old `left` and `right`, falls back to `top`.
+
+### Layer Variables And Fullscreen Toggles
+
+DMS uses the compositor's layer-shell protocol for fullscreen stacking. By
+default, bar, dock, launcher, popout, modal, and notification surfaces use their
+documented `top` behavior. Use `overlay` only for surfaces that should appear
+above fullscreen windows.
+
+The Settings UI provides **Use Overlay Layer** toggles for the bar, Dock, and
+Launcher. These toggles map directly to `top` when off and `overlay` when on.
+Environment variables are stronger overrides: if a matching `DMS_*_LAYER`
+variable is set, that value wins over the UI toggle.
+
+Frame mode is separate from fullscreen policy. A visible Frame renders on the
+`top` layer by default. In Connected mode the bar and dock are merged into the
+frame window itself, so they share that layer rather than opening as separate
+surfaces. A bar or dock with **Use Overlay Layer** enabled is the exception: it
+is not merged into the frame and instead renders as a standalone `overlay`
+surface stacked above it. Fullscreen windows are still handled by the compositor
+and by the per-surface layer choices above.
+
+Bars and island satellites can have the connected look without a Frame.
+**Connected popouts** connects popouts to the bar or satellite they opened from
+and respects its opacity, goth corners and custom radius. It is in the bar's
+appearance settings, under Surface for a bar, where it replaces the popup gap,
+and under Satellites for the island, where it needs the satellite background. It is off by default
+and not available while Frame is on.
+
+### DMS_DANKBAR_LAYER
+
+Controls Wayland layer for the bar panel. Valid values: `bottom`, `overlay`, `background`, or `top` (default). Useful for window stacking issues.
+
+The Settings UI also has per-bar **Use Overlay Layer** toggles. If this
+environment variable is set, it takes precedence over the UI toggle for the bar
+layer.
+
+```bash
+DMS_DANKBAR_LAYER=overlay dms run
+```
+
+
+### DMS_POPOUT_LAYER
+
+Controls Wayland layer for bar popout widgets. Valid values: `bottom`, `overlay`, `background`, or `top` (default). Useful for window stacking issues.
+
+When this is unset, bar-launched popouts inherit the triggering bar's effective
+layer. For example, a bar with **Use Overlay Layer** enabled opens its
+popouts on `overlay`. Setting `DMS_POPOUT_LAYER` explicitly overrides that
+inheritance.
+
+```bash
+DMS_POPOUT_LAYER=overlay dms run
+```
+
+### DMS_MODAL_LAYER
+
+Controls Wayland layer for modal windows like the launcher, settings panel, and other popups. Valid values: `bottom`, `overlay`, `background`, or `top` (default).
+
+The Launcher settings page also has **Use Overlay Layer**. If
+`DMS_MODAL_LAYER` is set, the environment variable wins for modal and launcher
+layering. When it is unset, the launcher can still use `overlay` through its UI
+toggle or by inheriting an overlay trigger from the Dock launcher button.
+
+```bash
+DMS_MODAL_LAYER=overlay dms run
+```
+
+### DMS_OSD_LAYER
+
+Controls Wayland layer for on-screen displays (volume, brightness, etc.). Valid values: `bottom`, `overlay` (default), `background`, or `top`.
+
+```bash
+DMS_OSD_LAYER=top dms run
+```
+
+### DMS_NOTIFICATION_LAYER
+
+Controls Wayland layer for notification popups. Valid values: `bottom`, `overlay`, `background`, or `top` (default).
+
+This remains an environment-only layer override for notification popups.
+
+```bash
+DMS_NOTIFICATION_LAYER=overlay dms run
+```
+
+## System Integration
+
+### DMS_DISABLE_POLKIT
+
+Disables the built-in polkit agent so you can use another one.
+
+```bash
+DMS_DISABLE_POLKIT=1 dms run
+```
+
+### DMS_PREFERRED_BATTERY
+
+Forces specific battery device when multiple batteries detected (e.g., dual-battery laptops). Provide the UPower device name/path. May need to be set if DMS doesn't detect your battery and shows no stats in the UI.
+
+```bash
+DMS_PREFERRED_BATTERY=/org/freedesktop/UPower/devices/battery_BAT0 dms run
+```
+
+### DMS_HIDE_TRAYIDS
+
+Comma-separated list of system tray icon IDs to hide from the system tray bar.
+
+```bash
+DMS_HIDE_TRAYIDS=discord,spotify,steam dms run
+```
+
+### DMS_FORCE_EXTWS
+
+Forces use of the `ext-workspace-v1` protocol even on compositors that ship an alternative implementation. Useful when you prefer the standardized protocol over a compositor-specific one.
+
+```bash
+DMS_FORCE_EXTWS=1 dms run
+```
+
+## Printing Configuration
+
+### DMS_IPP_HOST
+
+Specifies the hostname or IP address of the IPP/CUPS print server. Defaults to `localhost` if not set.
+
+```bash
+DMS_IPP_HOST=printserver.local dms run
+```
+
+### DMS_IPP_PORT
+
+Specifies the port number for the IPP/CUPS print server. Defaults to `631` (standard IPP port) if not set.
+
+```bash
+DMS_IPP_PORT=631 dms run
+```
+
+### DMS_IPP_USERNAME
+
+Username for authenticating with the IPP/CUPS print server. Leave unset if authentication is not required.
+
+```bash
+DMS_IPP_USERNAME=printuser dms run
+```
+
+### DMS_IPP_PASSWORD
+
+Password for authenticating with the IPP/CUPS print server. Leave unset if authentication is not required.
+
+```bash
+DMS_IPP_PASSWORD=secret dms run
+```
+
+## Setting Environment Variables
+
+:::tip[Systemd / Dux Installer Users]
+
+If you manage DMS with systemd (including Dux Installer users), set environment variables in `~/.config/environment.d/90-dms.conf`:
+
+```ini title="~/.config/environment.d/90-dms.conf"
+TERMINAL=ghostty
+DMS_DISABLE_MATUGEN=1
+DMS_DANKBAR_LAYER=overlay
+DMS_HIDE_TRAYIDS=discord,spotify
+```
+At least the TERMINAL variable should be present, if you want to use the `System Updates` widget.
+Log out and back in for changes to take effect.
+
+You can also run `systemctl --user edit dms` and add `Environment=` lines under `[Service]`:
+
+```ini
+[Service]
+Environment=TERMINAL=ghostty
+Environment=DMS_DISABLE_MATUGEN=1
+```
+
+This only affects DMS and apps it launches, whereas `90-dms.conf` applies to all user sessions.
+
+:::
+
+### niri
+
+Add to your niri config:
+
+```kdl
+environment {
+  DMS_DISABLE_MATUGEN "1"
+  DMS_DANKBAR_LAYER "overlay"
+  DMS_HIDE_TRAYIDS "discord,spotify"
+}
+```
+
+### Hyprland
+
+Add to your Hyprland config:
+
+```lua
+hl.env("DMS_DISABLE_MATUGEN", "1")
+hl.env("DMS_DANKBAR_LAYER", "overlay")
+hl.env("DMS_HIDE_TRAYIDS", "discord,spotify")
+```
+
+### Manual Launch
+
+Set variables before launching:
+
+```bash
+export DMS_DISABLE_MATUGEN=1
+export DMS_DANKBAR_LAYER=overlay
+dms run
+```

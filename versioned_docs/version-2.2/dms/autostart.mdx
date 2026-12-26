@@ -1,0 +1,113 @@
+---
+title: Autostart Apps
+description: Start applications and commands at login through XDG autostart entries
+sidebar_position: 5
+---
+
+import Hero from '@site/src/components/Hero';
+
+<Hero
+  asciiArt={`██████╗ ███╗   ███╗███████╗
+██╔══██╗████╗ ████║██╔════╝
+██║  ██║██╔████╔██║███████╗
+██║  ██║██║╚██╔╝██║╚════██║
+██████╔╝██║ ╚═╝ ██║███████║
+╚═════╝ ╚═╝     ╚═╝╚══════╝`}
+  hideTitle={true}
+/>
+
+DMS manages startup applications through XDG in `~/.config/autostart/`. Entries are ordinary
+`.desktop` files, so entries created by other tools show up in DMS, and entries created in DMS
+work in any desktop that reads XDG autostart.
+
+Entries are handled in **Settings → Applications → Autostart apps**.
+
+## Adding an entry
+
+Pick a **Type** in the **Add entry** card:
+
+- **Desktop app** starts an installed application. Choose it under **App**. The **Command**
+  field wraps the app's command, and `%command%` is replaced by it. For example,
+  `env GDK_SCALE=2 %command%` launches the chosen app with `GDK_SCALE` set to `2`.
+- **Command line** starts any command. Give it a **Name** and the **Command** to run.
+
+**Add to autostart** writes the entry.
+
+In the **Entries** card, the toggle disables an entry without deleting it by setting
+`Hidden=true` in its file, and the delete button removes the file.
+
+## How entries start
+
+DMS writes the files, and one of these starts them at login. **Settings → Applications → Autostart apps** shows which one in the **Started by** row.
+
+| Setup | Started by |
+|-------|------------|
+| uwsm | uwsm, nothing to set up |
+| systemd with a session unit that wants `xdg-desktop-autostart.target` | systemd (`systemd-xdg-autostart-generator` turns each entry into an `app-<name>@autostart.service`) |
+| Hyprland, niri or Mango without systemd or without a usable session unit | DMS, see [When DMS starts the entries](#when-dms-starts-the-entries) |
+| Any other compositor | Nothing: you start the entries yourself, for example with `dex -a` from the compositor config. With systemd the page shows a warning |
+
+The Hyprland, niri and Mango session units are `hyprland-session.target`, `niri.service` and `mango-session.target`. The installer hooks the target onto the one of your compositor, which takes effect from the next login.
+
+## Target not active
+
+When systemd could start the entries but the session unit does not pull in `xdg-desktop-autostart.target`, the page shows a banner with a **Setup** button. It runs:
+
+```bash
+dms autostart fix
+```
+
+The entries run from the next login. To do it by hand, add the target to the session unit:
+
+```bash
+systemctl --user edit <session>.target
+```
+
+```ini
+[Unit]
+Wants=xdg-desktop-autostart.target
+```
+
+Replace `<session>` with `hyprland-session`, or use `niri.service` or `mango-session.target`. Log out and back in.
+
+## When DMS starts the entries
+
+Where systemd cannot start them, DMS does it once per login, with the same rules as the systemd generator: `Hidden`, `OnlyShowIn`, `NotShowIn`, `TryExec` and start conditions are respected. This covers:
+
+- No systemd
+- Mango before 0.17.1
+- A Hyprland config that never starts `hyprland-session.target`
+- niri started without `niri.service`
+
+If you already run `dex -a` or exec lines for these entries on such a setup, remove them, or the apps start twice.
+
+## Command line
+
+```bash
+dms autostart status [--json]   # what starts the entries
+dms autostart fix               # hook xdg-desktop-autostart.target onto the session unit
+dms autostart entries [--json]  # the entries that apply to this session
+```
+
+`dms doctor` shows the same state in its [Autostart row](./cli-doctor.mdx#autostart).
+
+## Tray icons
+
+If apps started at login are missing from the system tray, they probably started before DMS.
+**Tray icon fix → Generate override** writes
+`~/.config/systemd/user/app-@autostart.service.d/override.conf` with `After=dms.service`, so
+autostart entries wait for DMS. The card is only shown when systemd starts the entries.
+
+## Troubleshooting
+
+### An entry does not start
+
+List the units the generator created:
+
+```bash
+systemctl --user list-units 'app-*@autostart.service' --all
+```
+
+If an entry has no unit, the generator skipped it. It skips entries that have `Hidden=true`
+(disabled in DMS), an `OnlyShowIn` or `NotShowIn` that excludes your `$XDG_CURRENT_DESKTOP`,
+or a `TryExec` binary that is not installed.

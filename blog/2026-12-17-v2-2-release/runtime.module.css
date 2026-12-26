@@ -1,0 +1,111 @@
+.diagram {
+  --bench-new: #6b46c1;
+  margin: 2rem 0;
+}
+
+:global([data-theme='dark']) .diagram {
+  --bench-new: #9f7cf7;
+}
+
+.lane {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  border-radius: 1.5rem;
+  background: var(--md-sys-color-surface-container);
+}
+
+.lane + .lane {
+  margin-top: 0.5rem;
+}
+
+.laneNew {
+  background: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+}
+
+.laneTag {
+  flex-shrink: 0;
+  width: 3rem;
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.laneBody {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.box {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  padding: 0.5rem 0.875rem;
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: 0.875rem;
+  background: var(--md-sys-color-surface);
+  font-size: 0.75rem;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.box code {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--md-sys-color-on-surface);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.boxAccent {
+  border-color: transparent;
+  background: var(--bench-new);
+  color: var(--md-sys-color-surface);
+}
+
+.boxAccent code {
+  color: var(--md-sys-color-surface);
+}
+
+.host {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0.5rem 0.5rem 0.875rem;
+  border: 1.5px solid currentColor;
+  border-radius: 1.125rem;
+}
+
+.host > code {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-weight: 700;
+}
+
+.arrow {
+  flex-shrink: 0;
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--md-sys-color-outline);
+}
+
+@media (max-width: 720px) {
+  .laneTag {
+    width: auto;
+    font-size: 1.125rem;
+  }
+
+  .lane {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+}

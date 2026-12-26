@@ -19,3 +19,16 @@ index 56d7746..47f21f3 100644
              this.pages.push({
                  data: value,
                  plugin: options,
+diff --git a/node_modules/@acid-info/docusaurus-og/lib/server/document.js b/node_modules/@acid-info/docusaurus-og/lib/server/document.js
+index c336e99..c96afe6 100644
+--- a/node_modules/@acid-info/docusaurus-og/lib/server/document.js
++++ b/node_modules/@acid-info/docusaurus-og/lib/server/document.js
+@@ -40,7 +40,7 @@ class Document {
+     }
+     load = async () => {
+         const htmlString = await fsp.readFile(this.path, 'utf-8');
+-        this.root = (0, node_html_parser_1.parse)(htmlString);
++        this.root = (0, node_html_parser_1.parse)(htmlString, { comment: true });
+         this.loaded = true;
+     };
+     write = async () => {

@@ -115,8 +115,7 @@
   text-decoration: none;
 }
 
-.more:focus-visible,
-.link:focus-visible {
+.more:focus-visible {
   outline: 2px solid var(--md-sys-color-primary);
   outline-offset: 2px;
 }
@@ -124,39 +123,6 @@
 .skeleton {
   background: var(--md-sys-color-surface-container-high);
   animation: pulse 1.6s ease-in-out infinite;
-}
-
-.link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25rem;
-  min-height: 2.75rem;
-  padding: 0.5rem 1rem;
-  border-radius: 1.75rem;
-  font-size: 0.9375rem;
-  font-weight: 600;
-  color: var(--md-sys-color-primary);
-  text-decoration: none;
-  transition: background-color 150ms var(--ease-effect),
-              border-radius 350ms var(--ease-spring);
-}
-
-.link:hover {
-  background: color-mix(in srgb, var(--md-sys-color-primary) 8%, transparent);
-  color: var(--md-sys-color-primary);
-  text-decoration: none;
-}
-
-.link:active {
-  border-radius: var(--dank-radius-md);
-}
-
-.arrow {
-  transition: transform 350ms var(--ease-spring);
-}
-
-.link:hover .arrow {
-  transform: translateX(3px);
 }
 
 @keyframes pulse {
@@ -167,8 +133,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .avatar,
-  .avatar img,
-  .arrow {
+  .avatar img {
     transition: none;
   }
 

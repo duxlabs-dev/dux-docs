@@ -422,6 +422,7 @@ when two profiles share a name, use the id. The first call creates a **Default**
 | `save <profile>` | Save the current settings into a profile | profile id or name |
 | `create <name>` | Create a profile from the current settings with all groups and sync on | profile name |
 | `rename <profile> <name>` | Rename a profile | profile id or name, new name |
+| `move <profile> <position>` | Move a profile to a position in the order, counting from 1 | profile id or name, position |
 | `remove <profile>` | Delete a profile; the active one is refused | profile id or name |
 | `toggle` | Open the [profile picker](./config-profiles.mdx#picker), or close it when it is open | - |
 
@@ -435,13 +436,15 @@ dms ipc call config-profile prev
 dms ipc call config-profile save Work
 dms ipc call config-profile create Work
 dms ipc call config-profile rename Work "Work 2"
+dms ipc call config-profile move Work 1
 dms ipc call config-profile remove "Work 2"
 dms ipc call config-profile toggle
 ```
 
 **Notes:**
 - Names with spaces or special characters go in double quotes
-- `next` and `prev` follow the order of the profiles page and wrap around; with only one profile they return an error
+- `list`, `next` and `prev` follow the order of the profiles page, and `next` and `prev` wrap around; with only one profile they return an error
+- A `move` position below 1 moves the profile to the first place, and any position past the last moves it to the end
 - Everything except `list` and `current` returns `SUCCESS: <message>` or `ERROR: <reason>`; `create` includes the new id, and `remove` deletes the files in the background, with a toast when it's done
 - `apply`, `next` and `prev` reply `SUCCESS: Switching to <name>` while the switch is still running
 - Returns `ERROR: Profiles are not loaded yet` while the shell is still reading them; try again a moment later
@@ -871,14 +874,13 @@ Each category in the settings sidebar can be opened directly. Names are case-ins
 
 | Category | Tab | Also accepts |
 | --- | --- | --- |
-| Wallpaper & colors | `personalization` | `wallpaper`, `colors`, `wallpaper_colors` |
+| Appearance | `personalization` | `wallpaper`, `colors`, `wallpaper_colors`, `theme_cursor_icons`, `appearance` |
 | Interface style | `theme_surfaces` | `interface`, `interface_style` |
-| Fonts & motion | `typography` | `fonts`, `fonts_motion` |
+| Motion | `motion` | `motions`, `fonts_motion` |
+| Accessibility | `accessibility` | - |
 | Bar | `dankbar` | `bar` |
-| Bar widgets | `dankbar_widgets` | `bar_widgets`, `workspaces` |
-| Dock | `dock` | `dock_launcher` |
+| Dock | `dock` | `desktop`, `dock_launcher` |
 | Launcher | `launcher` | - |
-| Dashboard | `dank_dash` | `dashboard` |
 | Desktop widgets | `desktop_widgets` | - |
 | Notifications | `notifications` | - |
 | On-screen displays | `osd` | - |
@@ -1476,58 +1478,3 @@ dms ipc call toast hide
 - Use empty strings (`""`) for optional parameters you want to skip
 - Categories allow grouping related toasts for batch dismissal
 - The `status` function returns `hidden` or `visible:level:message`
-
-## Scripting and Automation
-
-IPC commands are designed for integration with keybindings, scripts, and automation tools.
-
-### Time-based Automation
-
-```bash
-#!/bin/bash
-# Toggle night mode based on time of day
-hour=$(date +%H)
-if [ $hour -ge 20 ] || [ $hour -le 6 ]; then
-    dms ipc call night enable
-else
-    dms ipc call night disable
-fi
-```
-
-### Status Checking
-
-```bash
-# Check if screen is locked before performing action
-if dms ipc call lock isLocked | grep -q "false"; then
-    dms ipc call notifications open
-fi
-```
-
-### Conditional Logic
-
-```bash
-# Increase brightness only if below threshold
-current=$(dms ipc call brightness status | grep -oP '\d+')
-if [ "$current" -lt 50 ]; then
-    dms ipc call brightness set 50
-fi
-
-# Cycle power profile only when not in performance mode
-if [ "$(dms ipc call powerprofile status)" != "performance" ]; then
-    dms ipc call powerprofile cycle
-fi
-```
-
-## Return Values
-
-Most IPC functions return string messages indicating:
-- Success confirmation with current values
-- Error messages if operation fails
-- Status information for query functions
-- Empty/void return for simple action functions
-
-Functions that return void (like media controls) execute the action but don't provide feedback. Check the application state through other means if needed.
-
-## Next Steps
-
-See compositor-specific keybinding configuration in your compositor's documentation to integrate these IPC commands with your workflow.

@@ -23,6 +23,8 @@ import Hero from '@site/src/components/Hero';
 
 Custom compositor configurations allow you to configure displays (resolution, refresh rate, position, etc.) specifically for the greeter.
 
+On niri and Hyprland, `dms-greeter sync` already copies your DMS display settings to the greeter, so you only need a custom config to set them differently.
+
 :::
 
 ### niri
@@ -62,6 +64,8 @@ Custom compositor configurations allow you to configure displays (resolution, re
 ### Hyprland
 
 Hyprland 0.55 or newer is required, and the `-C` config must be Lua. A hyprlang config is ignored with a warning and the built-in config is used. Do not exec the greeter yourself, `dms-greeter` appends the launch.
+
+`dms-greeter sync` copies DMS's `~/.config/hypr/dms/outputs.lua` to `/etc/greetd/hypr/outputs.lua`. The greeter loads it before your `-C` config, so monitor rules in `-C` take precedence.
 
 1. Create a baseline configuration file at `/etc/greetd/hypr.lua`:
   ```bash
@@ -164,6 +168,7 @@ The installer will:
 - Set up ACL permissions on parent directories for greeter access
 - Configure group permissions on DMS config directories
 - Create symlinks to sync settings, wallpapers, and color themes
+- On niri and Hyprland, copy your display settings (resolution, scale, position) to the greeter
 - Link your per-user theme slot at `/var/cache/dms-greeter/users/<username>/` to your live DMS state (for the multi-account picker)
 
 :::note[Log out after syncing]

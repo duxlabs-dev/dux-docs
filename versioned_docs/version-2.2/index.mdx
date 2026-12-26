@@ -1,0 +1,113 @@
+---
+title: Welcome
+description: Welcome to Dux
+sidebar_position: 1
+image: img/homepage/dux-preview.png
+---
+
+import Hero from '@site/src/components/Hero';
+import ThemedImage from '@theme/ThemedImage';
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+<Hero
+  asciiArt={`██████╗ ██╗   ██╗██╗  ██╗
+██╔══██╗██║   ██║╚██╗██╔╝
+██║  ██║██║   ██║ ╚███╔╝
+██║  ██║██║   ██║ ██╔██╗
+██████╔╝╚██████╔╝██╔╝ ██╗
+╚═════╝  ╚═════╝ ╚═╝  ╚═╝`}
+  hideTitle={true}
+/>
+
+## Quick Start
+
+*This will set up Dux on your system, including all dependencies, the Dux Modular Shell™, and default compositor and terminal configurations.*
+
+```bash
+curl -fsSL https://install.duxlabs.dev | sh
+```
+
+Supports Arch Linux + Derivatives, Fedora + Derivatives, Ubuntu, Debian, PikaOS, openSUSE, and Gentoo.
+
+:::tip[What the installer does]
+
+The installer adds the appropriate repository (COPR, OBS, or PPA) or installs from official repos and installs packages through your distro's package manager. Future updates come through normal system updates. If you install DMS directly from packages, run `dms setup` to generate starter compositor and terminal configs (niri/Hyprland only). DMS also runs on other Wayland compositors with layer-shell support; see [manual configuration](./dms/compositors.mdx#other-compositors).
+
+:::
+
+<figure style={{ textAlign: 'center' }}>
+  <ThemedImage
+    alt="Dash Overview"
+    sources={{
+      light: useBaseUrl('/img/dankdashlight.png'),
+      dark: useBaseUrl('/img/dankdash.png'),
+    }}
+    style={{ maxWidth: '600px', width: '100%' }}
+  />
+  <figcaption>Dux Modular Shell's Dash with a Suite of Widgets</figcaption>
+</figure>
+
+## The Suite
+
+- **[Dux Modular Shell](./dms/overview.mdx)** - A Wayland desktop shell built with Qt and [Go](https://go.dev/), using [dux-qt-runtime](./qtruntime/index.mdx).
+- **[Dux Greeter](./dms-greeter/index.mdx)** - A login screen for greetd.
+- **[Dux GOP](./dgop/index.mdx)** - A stateless, cursor-based system and process monitoring tool with a tui, cli, and REST API.
+- **[Dux Search](./dsearch/index.mdx)** - An indexed filesystem search service with a CLI and REST API.
+- **[Dux Installer](./duxinstall.mdx)** - An installer for the Dux suite.
+- **[Dux Calendar](./dcal/index.mdx)** - A standalone calendar app that unifies Local, Google, Microsoft, CalDAV, and iCloud calendars.
+- **[Dux Files](./dfiles/index.mdx)** - A standalone file manager with tabs, split view, search, trash, devices, and network shares.
+- **[Dux Edit](./dedit/index.mdx)** - A standalone text and document editor with tabs, syntax highlighting, Markdown preview, spellcheck, crash recovery, and plugins.
+- **[Dux Icons](./dicons/index.mdx)** - An icon theme that follows your Material colors, with each app's own icon on a badge plus drawn folders and file types.
+- **[Dux Labs Package Repository](./repo/index.mdx)** - Pre-built packages for Fedora, CentOS, Debian, Ubuntu, openSUSE, and Void Linux.
+
+## Desktop
+
+Dux Modular Shell includes a bar, launcher, notifications, lock screen, clipboard history, media controls, and network, Bluetooth, and audio settings. Colors can follow your wallpaper or a custom theme. Plugins add widgets and launcher functions.
+
+<figure style={{ textAlign: 'center' }}>
+  <ThemedImage
+    alt="Control Center"
+    sources={{
+      light: useBaseUrl('/img/cclight.png'),
+      dark: useBaseUrl('/img/cc.png'),
+    }}
+    style={{ maxWidth: '600px', width: '100%' }}
+  />
+  <figcaption>Control Center with system controls and quick settings</figcaption>
+</figure>
+
+<figure style={{ textAlign: 'center' }}>
+  <ThemedImage
+    alt="Desktop Overview"
+    sources={{
+      light: useBaseUrl('/img/desktoplight.png'),
+      dark: useBaseUrl('/img/desktop.png'),
+    }}
+    style={{ maxWidth: '800px', width: '100%' }}
+  />
+  <figcaption>Full desktop view with terminal, launcher, and system monitoring</figcaption>
+</figure>
+
+## Open Source
+
+Source and license information are available in each repository.
+
+Source code:
+
+- [Dux Modular Shell (dms)](https://github.com/duxlabs-dev/dux-shell)
+- [Dux Modular Shell backend (core) + Dux Installer](https://github.com/duxlabs-dev/dux-shell/tree/master/core)
+- [dms first-party plugins](https://github.com/duxlabs-dev/dux-plugins)
+- [dgop GitHub](https://github.com/duxlabs-dev/dux-gop)
+- [Dux Search GitHub](https://github.com/duxlabs-dev/dux-search)
+- [Dux Calendar GitHub](https://github.com/duxlabs-dev/dux-calendar)
+- [Dux Files GitHub](https://github.com/duxlabs-dev/dux-files)
+- [Dux Edit GitHub](https://github.com/duxlabs-dev/dux-edit)
+- [Dux Icons GitHub](https://github.com/duxlabs-dev/dux-icons)
+- [Dux Labs Packaging GitHub](https://github.com/duxlabs-dev/dux-repo)
+
+## Join the Community
+
+- **GitHub**: [github.com/duxlabs-dev](https://github.com/duxlabs-dev)
+- **Discord**: `Dux Modular Shell` has a subsection on the niri discord server, keep relevant discussions in the relevant `#dms-*` channels.
+  - [niri discord](https://discord.gg/ppWTpKmPgT)
+- **Support Development**: [Ko-fi](https://ko-fi.com/duxlabs) - Tip us if you'd like to support the project!

@@ -17,7 +17,7 @@ import Hero from '@site/src/components/Hero';
   hideTitle={true}
 />
 
-Dux Modular Shell (DMS) is a Wayland desktop shell built with Qt and [Go](https://go.dev/), using [dux-qt-base](../qtbase/index.mdx). It runs on any Wayland compositor with layer-shell support and provides the bar, launcher, notifications, lock screen, and system controls. Feature availability varies by compositor; see [Compositor Setup](./compositors.mdx).
+Dux Modular Shell (DMS) is a Wayland desktop shell built with Qt and [Go](https://go.dev/), using [dux-qt-runtime](../qtruntime/index.mdx). It runs on any Wayland compositor with layer-shell support and provides the bar, launcher, notifications, lock screen, and system controls. Feature availability varies by compositor; see [Compositor Setup](./compositors.mdx).
 
 ## General Features
 
@@ -46,7 +46,7 @@ Dux Modular Shell (DMS) is a Wayland desktop shell built with Qt and [Go](https:
 
 ## Architecture
 
-Dux Modular Shell uses a client-server architecture where a Go backend (`dms`) manages system integrations and spawns the Qt Quick UI as a child process. That process (`dms qs`) loads [dux-qt-base](../qtbase/index.mdx) as a shared library. Communication happens over Unix socket using REQ/REP and PUB/SUB patterns.
+Dux Modular Shell uses a client-server architecture where a Go backend (`dms`) manages system integrations and spawns the Qt Quick UI as a child process. That process (`dms qs`) loads [dux-qt-runtime](../qtruntime/index.mdx) as a shared library. Communication happens over Unix socket using REQ/REP and PUB/SUB patterns.
 
 <div style={{overflowX: 'auto', maxWidth: '100%'}}>
 
@@ -55,7 +55,7 @@ flowchart TB
     DMS[dms]
 
     subgraph UI[" "]
-        QS["dux-qt-base<br/>Qt Quick runtime"]
+        QS["dux-qt-runtime<br/>Qt Quick runtime"]
         QML[QML App]
         SOCK[Unix Socket<br/>REQ/REP & PUB/SUB]
     end
@@ -117,7 +117,7 @@ flowchart TB
 | Component | Role |
 | --- | --- |
 | **Dux Modular Shell - UI** | Qt Quick frontend for widgets, modals, and settings. |
-| **dux-qt-base** | Qt Quick runtime loaded by `dms` to run the frontend. |
+| **dux-qt-runtime** | Qt Quick runtime loaded by `dms` to run the frontend. |
 | **Dux Modular Shell - Backend (cli)** | Bridges DBus, Wayland, and plugin APIs - also a management CLI |
 | **dgop** | System telemetry library built into the backend for resource widgets. |
 | **dsearch** | Optional filesystem search engine used by the Spotlight launcher. |

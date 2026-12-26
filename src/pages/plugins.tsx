@@ -2,9 +2,11 @@ import React, { useState, useEffect } from 'react';
 import Layout from '@theme/Layout';
 import Head from '@docusaurus/Head';
 import { useLocation, useHistory } from '@docusaurus/router';
-import {ArrowDownward, ArrowUpward, Download, Forum, GridView, KeyboardArrowDown, ThumbUp, ViewList} from 'material-symbols/rounded';
+import {ArrowDownward, ArrowUpward, Close, Download, Forum, GridView, KeyboardArrowDown, ThumbUp, ViewList} from 'material-symbols/rounded';
 import LandingBackground from '../components/LandingBackground';
+import {Button, ButtonLink} from '@/components/ui/button';
 import {IconButton} from '@/components/ui/icon-button';
+import {FilterChip} from '@/components/FilterChip';
 import {Segmented} from '@/components/ui/segmented';
 import styles from './plugins.module.css';
 
@@ -26,6 +28,7 @@ interface Plugin {
   icon?: string;
   permissions?: string[];
   requires_dms?: string;
+  app?: { id: string; name: string; requires?: string };
   updated_at: string;
   upvotes: number;
   issueUrl?: string;
@@ -225,14 +228,13 @@ function FilterChipGroup({ label, options, selected, onChange }: FilterChipGroup
         {options.map(option => {
           const active = option.id === 'all' ? selected.length === 0 : selected.includes(option.id);
           return (
-            <button
+            <FilterChip
               key={option.id}
-              className={`${styles.filterButton} ${active ? styles.active : ''}`}
-              aria-pressed={active}
+              selected={active}
               onClick={() => onChange(option.id === 'all' ? [] : toggleValue(selected, option.id))}
             >
               {option.label}
-            </button>
+            </FilterChip>
           );
         })}
       </div>
@@ -247,6 +249,8 @@ const compositors = [
   { id: 'sway', label: 'Sway' },
   { id: 'any', label: 'Any' },
 ];
+
+const iconOnly = 'w-10 px-0 rounded-[50%]';
 
 const sortOptions = [
   { id: 'upvotes', label: 'Upvotes' },
@@ -463,6 +467,11 @@ export default function Plugins() {
   }, [plugins]);
 
   const categories = React.useMemo(() => categoryOptions(plugins), [plugins]);
+  const typeOptions = React.useMemo(() => {
+    const apps = new Map<string, string>();
+    plugins.forEach(plugin => plugin.app && apps.set(plugin.app.id, plugin.app.name));
+    return [...pluginTypes, ...Array.from(apps, ([id, label]) => ({ id, label }))];
+  }, [plugins]);
 
   useEffect(() => {
     const next = writeUrlFilters(location.search, {
@@ -774,37 +783,19 @@ export default function Plugins() {
               />
               <div className={styles.controlsRight}>
                 {activeTab === 'plugins' && (
-                  <label className={styles.checkboxLabel}>
-                    <input
-                      type="checkbox"
-                      checked={showFirstPartyOnly}
-                      onChange={(e) => setShowFirstPartyOnly(e.target.checked)}
-                      className={styles.checkbox}
-                    />
-                    <span>First-party only</span>
-                  </label>
+                  <FilterChip selected={showFirstPartyOnly} onClick={() => setShowFirstPartyOnly(current => !current)}>
+                    First-party only
+                  </FilterChip>
                 )}
                 {activeTab === 'plugins' && (
-                  <label className={styles.checkboxLabel}>
-                    <input
-                      type="checkbox"
-                      checked={showReviewedOnly}
-                      onChange={(e) => setShowReviewedOnly(e.target.checked)}
-                      className={styles.checkbox}
-                    />
-                    <span>Reviewed only</span>
-                  </label>
+                  <FilterChip selected={showReviewedOnly} onClick={() => setShowReviewedOnly(current => !current)}>
+                    Reviewed only
+                  </FilterChip>
                 )}
                 {activeTab === 'plugins' && (
-                  <label className={styles.checkboxLabel}>
-                    <input
-                      type="checkbox"
-                      checked={hideBroken}
-                      onChange={(e) => setHideBroken(e.target.checked)}
-                      className={styles.checkbox}
-                    />
-                    <span>Hide broken</span>
-                  </label>
+                  <FilterChip selected={hideBroken} onClick={() => setHideBroken(current => !current)}>
+                    Hide broken
+                  </FilterChip>
                 )}
                 <div className={styles.sortGroup}>
                   <span className={styles.filterLabel} id="sort-select-label">Sort by</span>
@@ -843,7 +834,7 @@ export default function Plugins() {
             {activeTab === 'plugins' && (
               <div className={styles.filterRow}>
                 <FilterChipGroup label="Category" options={categories} selected={selectedCategories} onChange={setSelectedCategories} />
-                <FilterChipGroup label="Type" options={pluginTypes} selected={selectedTypes} onChange={setSelectedTypes} />
+                <FilterChipGroup label="Type" options={typeOptions} selected={selectedTypes} onChange={setSelectedTypes} />
                 <FilterChipGroup label="Compositor" options={compositors} selected={selectedCompositors} onChange={setSelectedCompositors} />
               </div>
             )}
@@ -865,12 +856,7 @@ export default function Plugins() {
           {error && (
             <div className={styles.errorContainer}>
               <p>Error: {error}</p>
-              <button
-                onClick={activeTab === 'plugins' ? fetchPlugins : fetchThemes}
-                className={styles.retryButton}
-              >
-                Retry
-              </button>
+              <Button onClick={activeTab === 'plugins' ? fetchPlugins : fetchThemes}>Retry</Button>
             </div>
           )}
 
@@ -935,7 +921,7 @@ export default function Plugins() {
                       <div className={styles.pluginCapabilities}>
                         {plugin.capabilities.slice(0, 2).map(cap => (
                           <span key={cap} className={styles.capability}>
-                            {pluginTypeLabel(cap)}
+                            {cap === plugin.app?.id ? plugin.app.name : pluginTypeLabel(cap)}
                           </span>
                         ))}
                         {plugin.capabilities.length > 2 && (
@@ -967,56 +953,55 @@ export default function Plugins() {
                         </div>
                       )}
 
+                      {viewMode === 'grid' && plugin.app?.requires && (
+                        <div className={styles.pluginRequires}>
+                          <strong>Requires {plugin.app.name}:</strong> {plugin.app.requires}
+                        </div>
+                      )}
+
                       {plugin.similar && plugin.similar.length > 0 && (
                         <div className={styles.pluginRelated}>
                           <strong>Related:</strong>
                           {plugin.similar.map(id => (
-                            <button
-                              key={id}
-                              type="button"
-                              className={styles.relatedChip}
-                              onClick={() => {
-                                setSearchQuery(pluginsById[id]?.name || id);
-                              }}
-                            >
+                            <FilterChip key={id} onClick={() => setSearchQuery(pluginsById[id]?.name || id)}>
                               {pluginsById[id]?.name || id}
-                            </button>
+                            </FilterChip>
                           ))}
                         </div>
                       )}
                     </div>
 
                     <div className={styles.pluginActions}>
-                      <a
+                      <ButtonLink
+                        variant="filled"
                         href={`dms://plugin/install/${plugin.id}`}
-                        className={styles.installButton}
+                        aria-label={viewMode === 'list' ? 'Install' : undefined}
+                        className={viewMode === 'list' ? iconOnly : 'flex-1'}
                       >
-                        <Download size={18} />
+                        <Download />
                         {viewMode === 'grid' && 'Install'}
-                      </a>
-                      <a
+                      </ButtonLink>
+                      <ButtonLink
                         href={plugin.repo}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className={styles.repoButton}
-                        title="View Repository"
+                        aria-label={viewMode === 'list' ? 'Repository' : undefined}
+                        className={viewMode === 'list' ? iconOnly : 'flex-1'}
                       >
-                        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
-                          <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
-                        </svg>
-                        {viewMode === 'grid' && <span>Repository</span>}
-                      </a>
+                        <span className={styles.githubIcon} aria-hidden="true" />
+                        {viewMode === 'grid' && 'Repository'}
+                      </ButtonLink>
                       {plugin.issueUrl && (
-                        <a
+                        <ButtonLink
                           href={plugin.issueUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className={styles.discussButton}
-                          title="Discuss / Vote"
+                          aria-label={viewMode === 'list' ? 'Discuss and vote' : undefined}
+                          className={viewMode === 'list' ? iconOnly : 'flex-1'}
                         >
-                          <Forum size={18} />
-                          {viewMode === 'grid' && <span>Discuss</span>}
-                        </a>
+                          <Forum />
+                          {viewMode === 'grid' && 'Discuss'}
+                        </ButtonLink>
                       )}
                     </div>
                   </div>
@@ -1047,14 +1032,13 @@ export default function Plugins() {
                         <label className={styles.variantLabel}>Variant</label>
                         <div className={styles.variantButtons}>
                           {theme.variants.options.map(variant => (
-                            <button
+                            <FilterChip
                               key={variant.id}
-                              className={`${styles.variantButton} ${getSelectedVariant(theme) === variant.id ? styles.active : ''}`}
-                              aria-pressed={getSelectedVariant(theme) === variant.id}
+                              selected={getSelectedVariant(theme) === variant.id}
                               onClick={() => setSelectedVariants(prev => ({ ...prev, [theme.id]: variant.id }))}
                             >
                               {variant.name}
-                            </button>
+                            </FilterChip>
                           ))}
                         </div>
                       </div>
@@ -1066,14 +1050,13 @@ export default function Plugins() {
                           <label className={styles.variantLabel}>Flavor</label>
                           <div className={styles.variantButtons}>
                             {theme.variants.flavors?.map(flavor => (
-                              <button
+                              <FilterChip
                                 key={flavor.id}
-                                className={`${styles.variantButton} ${getSelectedFlavor(theme) === flavor.id ? styles.active : ''}`}
-                                aria-pressed={getSelectedFlavor(theme) === flavor.id}
+                                selected={getSelectedFlavor(theme) === flavor.id}
                                 onClick={() => setSelectedFlavors(prev => ({ ...prev, [theme.id]: flavor.id }))}
                               >
                                 {flavor.name}
-                              </button>
+                              </FilterChip>
                             ))}
                           </div>
                         </div>
@@ -1081,14 +1064,13 @@ export default function Plugins() {
                           <label className={styles.variantLabel}>Accent</label>
                           <div className={styles.variantButtons}>
                             {theme.variants.accents?.map(accent => (
-                              <button
+                              <FilterChip
                                 key={accent.id}
-                                className={`${styles.variantButton} ${getSelectedAccent(theme) === accent.id ? styles.active : ''}`}
-                                aria-pressed={getSelectedAccent(theme) === accent.id}
+                                selected={getSelectedAccent(theme) === accent.id}
                                 onClick={() => setSelectedAccents(prev => ({ ...prev, [theme.id]: accent.id }))}
                               >
                                 {accent.name}
-                              </button>
+                              </FilterChip>
                             ))}
                           </div>
                         </div>
@@ -1170,13 +1152,10 @@ export default function Plugins() {
                     </div>
 
                     <div className={styles.pluginActions}>
-                      <a
-                        href={getInstallUrl(theme)}
-                        className={styles.installButton}
-                      >
-                        <Download size={18} />
+                      <ButtonLink variant="filled" className="flex-1" href={getInstallUrl(theme)}>
+                        <Download />
                         Install Theme
-                      </a>
+                      </ButtonLink>
                     </div>
                   </div>
                 </div>
@@ -1187,7 +1166,7 @@ export default function Plugins() {
           {!loading && !error && activeTab === 'plugins' && filteredPlugins.length === 0 && (
             <div className={styles.emptyState}>
               <p>No plugins found matching your criteria.</p>
-              <button
+              <Button
                 onClick={() => {
                   setSelectedCategories([]);
                   setSelectedTypes([]);
@@ -1199,31 +1178,29 @@ export default function Plugins() {
                   setSortBy('upvotes');
                   setSortOrder('desc');
                 }}
-                className={styles.resetButton}
               >
                 Reset Filters
-              </button>
+              </Button>
             </div>
           )}
 
           {!loading && !error && activeTab === 'themes' && filteredThemes.length === 0 && (
             <div className={styles.emptyState}>
               <p>No themes found matching your criteria.</p>
-              <button
+              <Button
                 onClick={() => {
                   setSearchQuery('');
                   setSortBy('updated_at');
                 }}
-                className={styles.resetButton}
               >
                 Reset Filters
-              </button>
+              </Button>
             </div>
           )}
         </div>
       </div>
       {lightboxPlugin && (
-        <div className={styles.lightboxOverlay} onClick={() => setLightboxPlugin(null)}>
+        <div className={styles.lightboxOverlay} data-theme="dark" onClick={() => setLightboxPlugin(null)}>
           <div className={styles.lightboxContent} onClick={e => e.stopPropagation()}>
             <img
               src={lightboxPlugin.previewUrl || lightboxPlugin.screenshot}
@@ -1237,9 +1214,9 @@ export default function Plugins() {
                   Open raw screenshot
                 </a>
               )}
-              <button onClick={() => setLightboxPlugin(null)} aria-label="Close">
-                ✕
-              </button>
+              <IconButton label="Close" variant="text" className="ml-auto" onClick={() => setLightboxPlugin(null)}>
+                <Close />
+              </IconButton>
             </div>
           </div>
         </div>

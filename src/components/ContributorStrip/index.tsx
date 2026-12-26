@@ -1,6 +1,7 @@
 import React, {useEffect, useId, useState} from 'react';
 import Link from '@docusaurus/Link';
 import {ChevronRight} from 'material-symbols/rounded';
+import {RouteButton, ctaArrow} from '@/components/RouteButton';
 import {shapePath} from '../ExpressiveShape/paths';
 import {AVATAR_SHAPES} from '@/lib/sponsors';
 import {fetchContributors, sizedAvatar, type CodeContributor, type ContributorsFeed} from '@/lib/contributors';
@@ -68,10 +69,10 @@ export default function ContributorStrip(): React.JSX.Element {
         </ul>
       ) : null}
 
-      <Link to="/contributors" className={styles.link}>
+      <RouteButton variant="text" className="group text-primary" to="/contributors">
         Meet our contributors
-        <ChevronRight size={18} className={styles.arrow} />
-      </Link>
+        <ChevronRight className={ctaArrow} />
+      </RouteButton>
     </section>
   );
 }
