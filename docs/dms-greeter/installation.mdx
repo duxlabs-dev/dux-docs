@@ -595,7 +595,7 @@ After running `dms-greeter sync`, you will need to log out and log back in for g
 
 :::tip[Multi-user systems]
 
-One **main admin** runs `dms-greeter sync` once for system setup. Add every other user to the `greeter` group in **Settings → Users** (greeter access toggle), or with `sudo usermod -aG greeter <username>`. Each of those accounts should then run **`dms-greeter sync --profile`** after logging out and back in - not full sync. See [Configuration → Multi-user systems](./configuration.mdx#multi-user-systems).
+One **main admin** runs `dms-greeter sync` once for system setup. Add every other user to the `greeter` group in **Settings → Users & accounts** (**Allow greeter login access**), or with `sudo usermod -aG greeter <username>`. Each of those accounts should then run **`dms-greeter sync --profile`** after logging out and back in - not full sync. See [Configuration → Multi-user systems](./configuration.mdx#multi-user-systems).
 
 :::
 
