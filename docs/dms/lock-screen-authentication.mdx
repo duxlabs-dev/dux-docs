@@ -120,7 +120,7 @@ session  required   pam_permit.so
 
 The dedicated scan starts on return activity after locking — moving the pointer, pressing a key, resuming, or opening the lid — not when the screen locks, and at most 3 automatic scans run per lock. A sleep or suspend request cancels an in-progress automatic scan.
 
-If the primary PAM stack already contains a face module (`pam_howdy`, `pam_sentinel`, `pam_face`, `pam_gaze`, or `libbiopass_pam`, directly or in an included stack), DMS ignores `/etc/pam.d/dankshell-face` to avoid scanning twice and starts the primary stack on return activity instead. On NixOS, declare `/etc/pam.d/dankshell-face` with `security.pam.services."dankshell-face"` or `programs.dank-material-shell.lockscreen.faceAuth` (see [NixOS](./nixos.mdx)).
+If the primary PAM stack already contains a face module (`howdy`, including `pam_howdy` and howdy 2.x's `pam_python.so .../howdy/pam.py` line; `pam_sentinel`, `pam_face`, `pam_gaze`, or `libbiopass_pam`, directly or in an included stack), DMS ignores `/etc/pam.d/dankshell-face` to avoid scanning twice and starts the primary stack on return activity instead. On NixOS, declare `/etc/pam.d/dankshell-face` with `security.pam.services."dankshell-face"` or `programs.dank-material-shell.lockscreen.faceAuth` (see [NixOS](./nixos.mdx)).
 
 ## Troubleshooting
 

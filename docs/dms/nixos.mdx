@@ -250,7 +250,7 @@ security.pam.services."dankshell-face".text = ''
 
 Replace `pkgs.face-pam-package` and `pam_howdy.so` with the package and module file that provide your face provider. DMS uses `/etc/pam.d/dankshell-face` automatically when present. The scan starts on return activity (moving the pointer, pressing a key, resuming, or opening the lid), never at the moment the screen locks, and is capped at 3 automatic attempts per lock.
 
-Keep the face module out of the primary lock stack while using the dedicated service. If the primary stack already contains one of `pam_howdy`, `pam_sentinel`, `pam_face`, `pam_gaze`, or `libbiopass_pam` (directly or through an included stack), DMS ignores `/etc/pam.d/dankshell-face` to avoid scanning twice and starts the primary stack on return activity instead.
+Keep the face module out of the primary lock stack while using the dedicated service. If the primary stack already contains a face module (`howdy`, including `pam_howdy` and howdy 2.x's `pam_python.so .../howdy/pam.py` line; `pam_sentinel`, `pam_face`, `pam_gaze`, or `libbiopass_pam`, directly or through an included stack), DMS ignores `/etc/pam.d/dankshell-face` to avoid scanning twice and starts the primary stack on return activity instead.
 
 :::tip[DMS Flake Module]
 `lockscreen.faceAuth` declares the dedicated face service for you:
