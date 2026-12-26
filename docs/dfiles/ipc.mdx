@@ -147,9 +147,11 @@ A running [Dux Search](../dsearch/index.mdx) answers when its index covers the s
 
 | Method | Params |
 | --- | --- |
-| `network.mounts` | gvfs mounts, connectable schemes and portable devices waiting to be mounted |
+| `network.mounts` | gvfs mounts, kernel mounts without a block device (network and FUSE mounts, `/etc/fstab` entries, mounted or not), connectable schemes and portable devices waiting to be mounted |
+| `network.mount` | `id*` (mount id or path): mount an `/etc/fstab` entry listed by `network.mounts`, or trigger its automount |
 | `network.connect` | `uri*` (a password inside it is moved out first), `password`, `autoconnect` (turn it on for the share once connected; an answer to the sign-in question overrides it): mount a share, or list the shares of a bare `smb://server` |
 | `network.disconnect` | `id*` (mount id, uri or path): unmount a gvfs or kernel mount. Autoconnect for a gvfs share pauses until the daemon restarts or the share is connected by hand |
+| `network.rename` | `id*` (mount id, uri or path), `name`: a custom name for a connected gvfs network share, kept with it in the recent servers (empty goes back to the gvfs name) |
 | `network.autoconnect` | `id*` (mount id, uri or path, or a saved uri to turn it off), `enabled*`: connect a gvfs network share when the daemon starts and when NetworkManager reports the network back |
 | `network.reconnect` | `uri*` (from `network.recent`): connect an autoconnect share now, asking for credentials if needed |
 | `network.answer` | `id*`, `password`, `user`, `domain`, `anonymous`, `save` (0 never, 1 session, 2 permanently), `choice`, `abort`, `autoconnect` (when the question has `canAutoconnect`; true saves the password permanently if gvfs allows it) |
