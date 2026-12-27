@@ -234,6 +234,39 @@ programs.dank-material-shell.lockscreen.securityKey.enable = true;
 Use `lockscreen.securityKey.moduleArgs` to change the pam_u2f arguments (default `[ "cue" ]`) and `lockscreen.securityKey.package` to override the pam_u2f package.
 :::
 
+### Face unlock
+
+Face recognition is provided by a separate PAM module. DMS runs a face-only service in its own PAM conversation concurrently with the password prompt, so a scan never blocks password entry. Declare `/etc/pam.d/dankshell-face`:
+
+```nix
+security.pam.services."dankshell-face".text = ''
+  auth     sufficient ${pkgs.face-pam-package}/lib/security/pam_howdy.so
+  auth     required   pam_deny.so
+  account  required   pam_permit.so
+  password required   pam_deny.so
+  session  required   pam_permit.so
+'';
+```
+
+Replace `pkgs.face-pam-package` and `pam_howdy.so` with your face provider's package and PAM module. DMS picks up `/etc/pam.d/dankshell-face` automatically on the next lock; scans start on return activity (pointer movement, keypress, resume, or lid open), never at lock time, and run at most 3 automatic attempts per lock.
+
+Keep the face module out of the primary lock stack when using the dedicated service. If a face module is already in the primary stack (directly or via an `auth` include), DMS ignores `/etc/pam.d/dankshell-face` to avoid scanning twice and starts the primary stack on return activity instead. See [Lock Screen Authentication](./lock-screen-authentication.mdx#face-unlock) for the full interaction details.
+
+:::tip[DMS Flake Module]
+If you use the NixOS module from the DMS flake, `lockscreen.faceAuth` declares the dedicated service for you:
+
+```nix
+programs.dank-material-shell.lockscreen.faceAuth = {
+  enable = true;
+  package = pkgs.callPackage ./my-face-pam.nix { };
+  module = "pam_howdy.so";
+  moduleArgs = [ ];
+};
+```
+
+`package` is the package providing the face PAM module, `module` is its file name under `lib/security`, and `moduleArgs` are passed to the module in `/etc/pam.d/dankshell-face` (default `[ ]`).
+:::
+
 ## Advanced Configuration
 
 For a complete list of available options, check [the module file](https://github.com/NixOS/nixpkgs/blob/nixos-26.11/nixos/modules/programs/wayland/dux-shell.nix) in nixpkgs.

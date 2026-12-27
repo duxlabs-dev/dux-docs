@@ -1,6 +1,6 @@
 ---
 title: Lock Screen Authentication
-description: Configure password, fingerprint, and security-key unlock for DMS
+description: Configure password, fingerprint, security-key, and face unlock for DMS
 sidebar_position: 4
 ---
 
@@ -102,6 +102,45 @@ dms auth validate --purpose u2f --path /etc/pam.d/dankshell-u2f
 On NixOS, define the dedicated U2F-only PAM service declaratively, then select
 its generated path. Do not select the general `login` service as the Security
 Key PAM Source.
+
+## Face unlock
+
+DMS does not ship a face-recognition PAM module. When `/etc/pam.d/dankshell-face`
+exists, the lock screen runs that face-only service in its own PAM conversation
+concurrently with the password prompt (and fingerprint). Whichever succeeds
+first wins (and passes into the security-key check in **AND** mode), a failed
+or unavailable scan never blocks password entry, and typing stays live during a
+scan.
+
+A minimal face-only service looks like:
+
+```pam
+#%PAM-1.0
+auth     sufficient /usr/lib/security/pam_howdy.so
+auth     required   pam_deny.so
+account  required   pam_permit.so
+password required   pam_deny.so
+session  required   pam_permit.so
+```
+
+Scans start on return activity after locking — moving the pointer, clicking,
+pressing a key, resuming from suspend, or opening the lid after a brief
+stillness period — never at the moment the screen locks, and at most 3
+automatic scans run per lock. `Escape` cancels an in-flight scan, and a sleep
+request or turning the monitors off stops an automatic scan.
+
+If the primary PAM stack already includes a face module (`howdy`, including
+`pam_howdy` and Howdy 2.x's `pam_python.so .../howdy/pam.py`; `pam_sentinel`,
+`pam_face`, `pam_gaze`, or `libbiopass_pam`, directly or via `auth` includes),
+DMS suppresses `/etc/pam.d/dankshell-face` to avoid scanning twice and instead
+starts the primary stack on return activity with the same stillness window,
+attempt cap, and live typing. Selecting a custom primary PAM source or **Use
+system PAM authentication** also suppresses `/etc/pam.d/dankshell-face` so it
+cannot bypass that stack.
+
+On NixOS, declare `/etc/pam.d/dankshell-face` declaratively with
+`security.pam.services."dankshell-face"` or the flake module's
+`lockscreen.faceAuth` option; see [NixOS](./nixos.mdx#face-unlock).
 
 ## Troubleshooting
 
