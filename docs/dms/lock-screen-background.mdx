@@ -1,0 +1,20 @@
+---
+title: Lock Screen Background
+description: Configure the lock screen wallpaper and video playback
+sidebar_position: 4.1
+---
+
+# Lock screen background
+
+By default, the lock screen uses your desktop wallpaper. You can choose a separate lock screen image in **Settings → Lock Screen → Appearance → Background**; a custom image always takes precedence over the desktop wallpaper.
+
+## Video wallpapers
+
+When your desktop wallpaper is a video, the lock screen shows a still frame from it by default. To play the video while the lock screen is visible, enable **Play video wallpaper** in **Settings → Lock Screen → Appearance**.
+
+The setting is off by default to keep the locked screen idle and avoid using resources for video playback. Video playback:
+
+- Requires QtMultimedia; without it, the lock screen keeps the still frame.
+- Pauses when the display is off, or when **Pause video wallpaper on battery** is enabled and the device is on battery.
+- Stops on inactive lock screens and while the lock-widget editor or video screensaver is showing.
+- Loops while locked without advancing desktop wallpaper cycling.
