@@ -438,6 +438,19 @@ export default function Home() {
                     </div>
                     <ChevronRight size={16} className={styles.preconfiguredArrow} />
                   </a>
+                  <a
+                    href="https://sciroccoos.org/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={styles.preconfiguredCard}
+                  >
+                    <img src="/img/scirocco.svg" alt="Scirocco" className={styles.preconfiguredLogo} />
+                    <div className={styles.preconfiguredInfo}>
+                      <span className={styles.preconfiguredName}>Scirocco</span>
+                      <span className={styles.preconfiguredDesc}>Debian-based OS with niri + Dux Modular Shell</span>
+                    </div>
+                    <ChevronRight size={16} className={styles.preconfiguredArrow} />
+                  </a>
                 </div>
               </div>
             </div>
