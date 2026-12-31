@@ -438,6 +438,17 @@ With **Remember last user** and **Remember last session** enabled (the defaults 
 
 Picking a session by hand overrides the remembered one for that login and is saved as the new default for that account once the session starts. The entries live in `/var/cache/dms-greeter/.local/state/memory.json` and are cleared when the corresponding toggle is turned off.
 
+## Turning displays off when idle
+
+The greeter turns displays off after a period without input, and back on when you press a key or move the pointer. It uses the timeouts from **Settings → Power & Sleep → Idle** in DMS, and there is no separate greeter setting:
+
+1. **Turn off displays after lock**, if set.
+2. Otherwise, **Turn off displays after**.
+
+If both are off, which is the default, displays stay on at the login screen. Set one of them to avoid burn-in on OLED screens. On a laptop, plugged in and battery have separate values.
+
+This works on niri, Hyprland, Sway, Scroll, and Miracle WM. On other compositors the displays stay on.
+
 ## Auto-login on startup
 
 Auto-login uses greetd's `[initial_session]`:
@@ -535,6 +546,20 @@ The `settings.json` file controls the greeter's appearance and behavior. Here's 
 - `weatherCoordinates`: `"latitude,longitude"` string
 - `useAutoLocation`: Auto-detect location via IP geolocation
 - `useFahrenheit`: Use Fahrenheit (`true`) or Celsius (`false`)
+
+#### Displays
+
+```json
+{
+  "acPostLockMonitorTimeout": 60,
+  "acMonitorTimeout": 0,
+  "batteryPostLockMonitorTimeout": 60,
+  "batteryMonitorTimeout": 0
+}
+```
+
+- `acPostLockMonitorTimeout`, `batteryPostLockMonitorTimeout`: Seconds without input before displays turn off, when plugged in or on battery (`0` = not set)
+- `acMonitorTimeout`, `batteryMonitorTimeout`: Used when the matching value above is `0` (`0` = never)
 
 #### Appearance
 
