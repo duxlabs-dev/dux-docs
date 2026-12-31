@@ -1,12 +1,20 @@
 ---
 title: Battery
-description: Style the battery bar widget, choose which devices it shows and arrange the battery popout
+description: Set a charge limit, choose which batteries appear in the bar and arrange the battery popout
 sidebar_position: 6.6
 ---
 
 # Battery
 
 The battery widget shows the system battery and, if wanted, the batteries of connected peripherals. Its options, including the popout's, are under **Settings → Bar → Bar widgets** (click the battery widget).
+
+## Charge limit
+
+Open **Settings → Power & battery → Battery → Protection**. Set **Charge limit** and click **Apply to hardware**. Authenticate when prompted. Check **Hardware charge limit** to see the limit the laptop reports. Moving the slider alone only changes the value saved in DMS.
+
+To keep the limit after a reboot, turn on **Restore charge limit at startup** before applying. DMS saves a system-wide udev rule for all supported laptop batteries. UPower reads the same limit at startup. To remove the rule, turn the option off and click **Apply to hardware** again. This still applies the selected limit for the current session.
+
+The startup option requires `udevadm` and a battery that exposes `charge_control_end_threshold`. On NixOS, the system manages udev rules, so DMS hides this option. You can still apply the limit for the current session.
 
 ## Bar widget
 
