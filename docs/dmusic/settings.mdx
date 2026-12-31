@@ -1,0 +1,152 @@
+---
+title: Settings
+description: Every settings page in Dux Music with its defaults
+sidebar_position: 6
+---
+
+import Hero from '@site/src/components/Hero';
+
+<Hero hideTitle={true} />
+
+# Settings
+
+Open Settings with `Ctrl+,` or from the navigation. Changes apply immediately. Use the search field to find a setting.
+
+Rows for something that isn't installed or connected are hidden or say what is missing.
+
+## Sources
+
+**Add source**, and one page per source with its folders or server, connection, favorites sync and scrobbling. **Preferred source** decides where a song plays from when several sources have it (default: Best quality). See [Sources](./sources.mdx).
+
+## Downloads
+
+| Setting | Default |
+| --- | --- |
+| Size limit of the cache | 10 GB |
+| Cache on metered connections | off |
+| Cache automatically | recently played songs |
+| Download location | Ask every time |
+| YouTube Music file format | Opus |
+| Download automatically | no rules |
+
+Rules under **Cache automatically** and **Download automatically** cover favorites, single playlists, albums and artists, and more. See [Offline Copies](./usage.mdx#offline-copies).
+
+## General
+
+| Setting | Default |
+| --- | --- |
+| Language | System default (English or German) |
+| Keep running in the background | on |
+| Start at login | off |
+| Show tray icon | on |
+| Proxy | empty |
+| Open settings in | Inline |
+| Floating windows | see [Window Rules](./usage.mdx#window-rules) |
+| Automatic backups | Off |
+
+This page also has **Keyboard shortcuts**, export and import of the layout, backup and restore, and **Quit Dux Music**.
+
+## Appearance
+
+| Setting | Default |
+| --- | --- |
+| Follow Dux Shell (shown with DMS) | on |
+| Palette | Dux |
+| Color mode | System |
+| Color from the cover | Off |
+| Density | Default |
+| Opacity | off |
+| Title bars | on |
+| Window layout | Integrated |
+| Reduce motion | off |
+
+**Follow Dux Shell** takes the colors and style of DMS while it runs. The palette can also be a preset (Catppuccin, Gruvbox, Nord, Tokyo Night, Dracula, Rosé Pine, Everforest, Solarized, One Dark, Kanagawa), generated from one color, or a Dux Shell theme file.
+
+## Pages
+
+Choose, order and rename the navigation entries, and add your own pages.
+
+| Setting | Default |
+| --- | --- |
+| Navigation | Automatic: a rail from 760 px wide, a bottom bar below |
+| Bar position | Bottom |
+| Labels | Automatic |
+| Cover color on pages | On |
+
+## Now Playing
+
+| Setting | Default |
+| --- | --- |
+| Player look | Floating |
+| Album name | off |
+| Seekbar | Slider, with a wave while playing |
+| Full view layout | Side panel |
+| Ambient mode (the blurred cover behind the full view) | off |
+
+The **Card** player look has more switches, for its Add to playlist button, device button and volume control.
+
+## Playback
+
+| Setting | Default | Needs |
+| --- | --- | --- |
+| Gapless playback | on | |
+| Crossfade | off, 5 seconds when on | mpv |
+| Fade on pause | off | |
+| Skip silence | off | ffmpeg |
+| Skip parts without music | off | YouTube Music source |
+| Prevent suspend while playing | off | |
+| Normalize volume | Track | ffmpeg, for files without ReplayGain tags |
+| Volume controls | App volume | WirePlumber, for System volume |
+| Allow volume above 100% | off | |
+| Keep playing | Similar | |
+| Equalizer | off | mpv and the PipeWire tools |
+
+The equalizer has ten bands, presets, a preset per output, and headphone correction imported from AutoEQ or Equalizer APO files. **Skip parts without music** uses [SponsorBlock](https://sponsor.ajay.app) for music videos.
+
+## Lyrics
+
+| Setting | Default |
+| --- | --- |
+| Show lyrics | on |
+| Online lyrics | on |
+| Match timing to the audio (needs ffmpeg) | on |
+| Text size | Medium |
+| Word and syllable sync | on |
+| Latin letters | off |
+
+**Providers** sets which services are asked, and in which order.
+
+## Scrobbling
+
+Connect ListenBrainz with a user token, and Last.fm by signing in. **Send hearts to ListenBrainz** is off by default.
+
+## Playback Device
+
+Choose the output, and whether playback pauses when it disconnects. With mpv and the PipeWire tools, **Multiple outputs** plays on several at once, and **Sync** sets a delay for each.
+
+## Integrations
+
+- **Discord Rich Presence** shows the playing track, with a template for each line. The templates use the fields in [Text Templates](./ipc.mdx#text-templates).
+- **Look up artist info online** gets biographies and pictures. Some services need an API key.
+
+## Privacy
+
+**Use online services** turns all of them off or on. Below it are switches for YouTube Music in search, similar artists, improved discovery, **Hide known AI songs**, and the check for new releases, all on by default, and YouTube Music history, off by default.
+
+**Data collection** has the listening history and suggestion activity. Both stay on the device. The page also lists blocked songs and artists.
+
+## About
+
+The version, installed components, and licenses.
+
+## Files
+
+| Path | Contents |
+| --- | --- |
+| `~/.config/dmusic/settings.json` | playback and player settings |
+| `~/.config/dmusic/ui-settings.json` | interface settings |
+| `~/.local/share/dmusic/` | library, playlists and history |
+| `~/.local/state/dmusic/` | logs and the last queue |
+| `~/.cache/dmusic/` | cached tracks and covers |
+
+The `XDG_*` directories are used when set. Logins are in the system keyring.

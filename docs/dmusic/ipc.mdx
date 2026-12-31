@@ -1,0 +1,216 @@
+---
+title: CLI & IPC
+description: Control Dux Music from compositor keybinds, status bars and scripts
+sidebar_position: 7
+---
+
+import Hero from '@site/src/components/Hero';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+<Hero hideTitle={true} />
+
+# CLI & IPC
+
+`dmusic` commands talk to the player in the background. They start it without a window when it isn't running, so keybinds work at any time. `dmusic --help` lists them all, and `dmusic <command> --help` explains one.
+
+## Keybinds
+
+<Tabs groupId="compositor">
+<TabItem value="niri" label="niri" default>
+
+```kdl
+binds {
+    Mod+M { spawn "dmusic"; }
+    Mod+Shift+M { spawn "dmusic" "mini"; }
+    Mod+Alt+Space { spawn "dmusic" "toggle"; }
+    Mod+Alt+Right { spawn "dmusic" "next"; }
+    Mod+Alt+Left { spawn "dmusic" "previous"; }
+    Mod+Alt+F { spawn "dmusic" "shuffle" "favorites"; }
+}
+```
+
+</TabItem>
+<TabItem value="hyprland" label="Hyprland">
+
+```ini
+bind = SUPER, M, exec, dmusic
+bind = SUPER SHIFT, M, exec, dmusic mini
+bind = SUPER ALT, Space, exec, dmusic toggle
+bind = SUPER ALT, Right, exec, dmusic next
+bind = SUPER ALT, Left, exec, dmusic previous
+bind = SUPER ALT, F, exec, dmusic shuffle favorites
+```
+
+</TabItem>
+<TabItem value="mangowm" label="mangowm">
+
+```ini
+bind=SUPER,m,spawn,dmusic
+bind=SUPER+SHIFT,m,spawn,dmusic mini
+bind=SUPER+ALT,space,spawn,dmusic toggle
+bind=SUPER+ALT,Right,spawn,dmusic next
+bind=SUPER+ALT,Left,spawn,dmusic previous
+bind=SUPER+ALT,f,spawn,dmusic shuffle favorites
+```
+
+</TabItem>
+</Tabs>
+
+Media keys that go through MPRIS, as in DMS or with `playerctl`, work without these. The MPRIS name is `org.mpris.MediaPlayer2.dmusic`. Shortcuts inside the window are in [Keyboard](./keyboard.mdx).
+
+## Commands
+
+### Window
+
+| Command | Action |
+| --- | --- |
+| `dmusic`, `dmusic show` | Open or raise the window |
+| `dmusic mini` | Open or raise the mini player |
+| `dmusic restart` | Restart the player, for example after an update; playback carries on |
+| `dmusic quit` | Quit the player and stop the music |
+
+### Playback
+
+| Command | Action |
+| --- | --- |
+| `dmusic play [path...]` | Play files and folders, or resume without a path |
+| `dmusic toggle` | Play or pause |
+| `dmusic pause`, `dmusic stop` | Pause, or stop and unload the track |
+| `dmusic next`, `dmusic previous` | Skip. `previous` restarts the track first, unless it just started |
+| `dmusic resume` | Play the last queue from where it stopped |
+| `dmusic seek <time>` | Go to `90` or `1:30`, or move by `+10` or `-10` seconds |
+| `dmusic volume [level]` | Show the volume, set it (`0` to `100`), or change it by `+5` or `-5` |
+| `dmusic mute [on\|off]` | Mute, unmute, or toggle |
+| `dmusic repeat <off\|all\|one>` | Set the repeat mode |
+| `dmusic shuffle <on\|off\|toggle>` | Shuffle the queue, or restore its order |
+| `dmusic shuffle <what>` | Play `tracks`, `favorites`, `library NAME` or `playlist NAME` shuffled |
+| `dmusic speed <0.5-2>` | Set the playback speed (needs mpv) |
+| `dmusic output [name]` | Play on an output, by name or id. Without a name, list them |
+| `dmusic sleep <when>` | Stop after a number of minutes, at the `end` of the track, or `after <number>` in the queue. `off` cancels |
+
+### Queue
+
+| Command | Action |
+| --- | --- |
+| `dmusic queue` | List the queue |
+| `dmusic queue save <name>` | Save it as a local playlist |
+| `dmusic queue take` | Continue the queue another device left on a Subsonic server |
+| `dmusic continue <similar\|random\|off>` | What this queue does when it runs out |
+| `dmusic keep-playing <on\|off>` | The **Keep playing** setting |
+
+### Music
+
+| Command | Action |
+| --- | --- |
+| `dmusic favorite [on\|off]` | Add the playing song to the favorites, remove it, or toggle |
+| `dmusic open <path or link>` | Play files, folders and playlist files, or open a YouTube Music link, and show the window. With a link, `--play` or `--queue` skips the window |
+| `dmusic link <kind> <source> <id>` | Print the web link of a YouTube Music `track`, `album`, `artist` or `playlist` |
+| `dmusic import <file>` | Import playlists. `--yes` takes certain matches without asking |
+| `dmusic keep <library:id>`, `dmusic unkeep <library:id>` | Add a server track to the cache, or release it |
+| `dmusic lyrics offset <seconds>` | Shift the lyrics of this song by `+0.5` or `-0.5`, or set the offset. `0` resets it |
+| `dmusic equalizer import <file>` | Import a headphone correction |
+| `dmusic block`, `dmusic block artist <name>` | Block the playing song, or an artist |
+| `dmusic block list` | List what is blocked |
+| `dmusic unblock song <source> <id>`, `dmusic unblock artist <name>` | Take a block back |
+| `dmusic suggestions refresh` | Draw new suggestions for Home |
+| `dmusic searches` | List recent searches. `clear` removes them |
+
+### Backup
+
+| Command | Action |
+| --- | --- |
+| `dmusic backup <file>` | Write a backup |
+| `dmusic restore <file>` | Restore one. `--only playlists,favorites` picks parts, `--add` adds to what is there |
+| `dmusic restore --undo` | Take the last restore back |
+
+## Status Bars and Scripts
+
+`dmusic status` shows what is playing. `--format` prints one line from a template, and `--json` everything as JSON.
+
+```bash
+dmusic status --format '%artist% - %title%'
+```
+
+`dmusic watch` prints a line on every change of the track or play state. `watch` and `status --format` don't start the player: they fail while it isn't running, so a bar can retry. A Waybar module:
+
+```json
+"custom/dmusic": {
+    "exec": "dmusic watch --format '[%artist% - %title%]'",
+    "restart-interval": 5
+}
+```
+
+### Text Templates
+
+These also work for the Discord lines in **Settings → Integrations**.
+
+| Syntax | Result |
+| --- | --- |
+| `%field%` | The value of the field |
+| `%a\|b%` | The first of these fields that has a value |
+| `[ … ]` | Shown only when a field inside has a value: `%album%[ (%year%)]` |
+| `'…'` | Literal text, for `%`, `[`, `]` and `\|` |
+
+Fields: `title`, `artist`, `artists`, `album`, `albumartist`, `composer`, `genre`, `year`, `tracknumber`, `discnumber`, `duration`, `rating`, `playcount`, `library`, `format`, `bitrate`, `added`. The command line also has `state` (`playing`, `paused` or `stopped`) and `playingfrom`.
+
+## IPC
+
+Everything the window does goes over a unix socket. `dmusic ipc` calls a method with `key=value` params, for actions that have no command of their own:
+
+```bash
+dmusic ipc settings.set fadeOnPause=true
+dmusic ipc queue.clear keepCurrent=true
+dmusic ipc queue.add paths=/music/album next=true
+```
+
+List every method and its params. This works without a running player:
+
+```bash
+dmusic ipc list
+```
+
+Results print JSON. Params marked `*` are required. A key given twice, or a JSON array, is sent as a list. `password=-` reads the password from stdin, which keeps it out of your shell history. Method and param names complete with the shell (see `dmusic completion`). Set `DMUSIC_SOCKET` to talk to a specific socket.
+
+The methods most useful for scripts:
+
+| Method | Params |
+| --- | --- |
+| `player.status` | Playback state, position, volume, modes and current track |
+| `player.play` | `paths`, `tracks` (`library:id`), `album`, `playlist`, `favorites`, `index`, `shuffle`: replace the queue and play |
+| `player.shuffle` | `on*`: shuffle the running queue, or restore its order |
+| `player.sleep` | `minutes` (1-1440), `endOfTrack`, `off` |
+| `queue.list` | The queue and the current index |
+| `queue.add` | `paths`, `tracks`, `album`, `playlist`, `next` (after the current track) |
+| `queue.jump` | `index*` |
+| `queue.clear` | `keepCurrent`: drop the rest and play on |
+| `localPlaylists.list` | Local playlists with their ids |
+| `localPlaylists.play` | `id*`, `shuffle` |
+| `marks.setFavorite` | `library*`, `kind*` (`track\|album\|artist`), `id*`, `favorite*` |
+| `devices.list` | Playback devices |
+| `devices.select` | `outputs*`: one device id, or several |
+| `libraries.list` | Sources with their ids |
+| `libraries.scan` | `library*`: rescan or sync a source |
+| `history.stats` | `days` (1-366, default 7): plays, top artists and genres |
+| `settings.get` | Playback settings |
+| `settings.set` | `speed` (0.5-2, needs mpv), `crossfade`, `equalizer` and more |
+
+Objects are passed as JSON:
+
+```bash
+dmusic ipc settings.set crossfade='{"enabled":true,"seconds":5}'
+dmusic ipc settings.set equalizer='{"preset":"bass"}'
+```
+
+## Live Updates
+
+`dmusic watch --topics` follows events as JSON lines instead of polling. Topics include `player`, `position`, `queue`, `playerError`, `libraries`, `localPlaylists`, `devices`, `cache` and `settings`:
+
+```bash
+dmusic watch --topics player,queue
+```
+
+## Next Steps
+
+- [Usage](./usage.mdx) - What these actions do in the app
+- [Settings](./settings.mdx) - Set the same options in the window

@@ -1,0 +1,92 @@
+---
+title: Dux Music
+description: music player for Linux with local files, Subsonic, Jellyfin and YouTube Music, in the look and feel of Dux Modular Shell
+sidebar_position: 1
+image: img/dmusic-hero-dark.png
+---
+
+import Hero from '@site/src/components/Hero';
+import ThemedImage from '@theme/ThemedImage';
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+<Hero hideTitle={false} />
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<title>Dux Music, music player for Linux</title>
+<meta property="og:title" content="Dux Music" />
+<meta property="og:site_name" content="Dux Music" />
+<meta name="application-name" content="Dux Music" />
+<meta name="description" content="Dux Music is a free, open-source music player for Linux. It plays local files, Navidrome, Subsonic, Jellyfin and YouTube Music in one library, with synced lyrics, offline copies and a command line for keybinds." />
+<script type="application/ld+json">{JSON.stringify({
+'@context': 'https://schema.org',
+'@type': 'SoftwareApplication',
+name: 'Dux Music',
+operatingSystem: 'Linux',
+applicationCategory: 'MultimediaApplication',
+url: 'https://duxlabs.dev/docs/dmusic/',
+description: 'Dux Music is a free, open-source music player for Linux. It plays local folders, Subsonic and Jellyfin servers and YouTube Music, with playlists across sources, synced lyrics, an offline cache, scrobbling, casting and a full command line.',
+offers: {'@type': 'Offer', price: '0', priceCurrency: 'USD'},
+})}</script>
+</Head>
+
+# Dux Music
+
+Dux Music is a standalone music player for Linux. It plays folders on disk, Navidrome and other Subsonic servers, Jellyfin, and YouTube Music side by side. It follows the [(DMS)Dux Modular Shell](https://github.com/duxlabs-dev/dux-shell) theme when available, and also works without DMS on other Linux desktops. Run it with `dmusic`, or open **Music** from your launcher.
+
+Built with Qt and [Go](https://go.dev/), using [dux-qt-runtime](../qtruntime/index.mdx) for the UI. A background service plays the music, so it keeps going when the window is closed. Audio goes through [mpv](https://mpv.io) when it is installed, and through a built-in player otherwise.
+
+<figure style={{ textAlign: 'center' }}>
+  <ThemedImage
+    alt="Dux Music with synced lyrics in the full view, the YouTube Music page, and a playlist in a narrow window"
+    sources={{
+      light: useBaseUrl('/img/dmusic-hero-light.png'),
+      dark: useBaseUrl('/img/dmusic-hero-dark.png'),
+    }}
+    style={{ maxWidth: '1080px', width: '100%', borderRadius: '12px' }}
+  />
+  <figcaption>The full view with lyrics, the YouTube Music page, and a playlist in a narrow window.</figcaption>
+</figure>
+
+## Features
+
+- **Several Sources**: Local folders, (Open)Subsonic, Jellyfin and YouTube Music in one library. A song that exists in more than one source plays from the best copy. See [Sources](./sources.mdx).
+- **Playback**: Gapless playback, crossfade, volume normalization, a ten-band equalizer, sleep timer, and several outputs at once.
+- **Keep Playing**: Similar or random tracks continue the queue when it runs out.
+- **Playlists**: Local playlists mix tracks from any source, next to the playlists on your servers. Import from M3U, PLS, CSV and Spotify exports.
+- **Offline Copies**: Cache server and YouTube Music tracks inside the app, or download them as files into a folder.
+- **Lyrics**: Synced by line, word or syllable, from files beside the track, its tags, your server or online providers, with a karaoke view.
+- **Home and Pages**: Arrange Home's shelves, the navigation, and the columns of each page. Add pages of your own.
+- **Mini Player**: A small window with the cover, lyrics or queue.
+- **Casting**: Chromecast, DLNA and Sonos through [cast-helper](https://github.com/Conava/cast-helper).
+- **Scrobbling**: ListenBrainz, Last.fm and your server.
+- **Desktop Integration**: MPRIS media controls, a tray icon, and optional Discord Rich Presence.
+- **Command Line**: Control the player from compositor keybinds and scripts without opening the window. See [CLI & IPC](./ipc.mdx).
+- **Backup**: One file with settings, sources, favorites, playlists and history. Logins are left out.
+- **Localized**: English and German.
+
+<figure style={{ textAlign: 'center' }}>
+  <img src={useBaseUrl('/img/dmusic-home.png')} alt="Home in Dux Music with its shelves" style={{ maxWidth: '900px', width: '100%', borderRadius: '12px' }} />
+  <figcaption>Home, with shelves you can add, remove and reorder.</figcaption>
+</figure>
+
+## Documentation
+
+- [Installation](./installation.mdx) - Packages, optional dependencies, Nix, building from source, and upgrading from 0.1
+- [Sources](./sources.mdx) - Add local folders, Subsonic, Jellyfin and YouTube Music
+- [Usage](./usage.mdx) - Playback, playlists, offline copies, lyrics, casting and backup
+- [Keyboard](./keyboard.mdx) - Every shortcut
+- [Settings](./settings.mdx) - Every settings page with its defaults
+- [CLI & IPC](./ipc.mdx) - Commands for keybinds, status bars and scripts
+
+## Contributing
+
+- **Source Code**: [GitHub Repository](https://github.com/duxlabs-dev/dux-music)
+- **Issues**: Report bugs and request features on GitHub
+
+Dux Music was created by [Marlon Kranz](https://github.com/Conava), who maintains it with the Dux Labs team.
+
+## License
+
+`dux-music` is released under the MIT License. See the [LICENSE](https://github.com/duxlabs-dev/dux-music/blob/master/LICENSE) file for details.

@@ -1,0 +1,78 @@
+---
+title: Sources
+description: Add local folders, Subsonic and Jellyfin servers, and YouTube Music to Dux Music
+sidebar_position: 3
+---
+
+import Hero from '@site/src/components/Hero';
+
+<Hero hideTitle={true} />
+
+# Sources
+
+A source is a place your music comes from: folders on this computer, a server, or YouTube Music. Add them in the first-run setup or with **Add source** in **Settings → Sources**. You can have several local and server sources, and one YouTube Music source. They share one library, search and queue.
+
+## Local Folders
+
+Choose **Music folder** and pick a folder with **Browse** or enter its path. One source can hold several folders. They are watched, so new and changed files show up by themselves; **Rescan** on the source's page checks at once.
+
+Files with these extensions are indexed: `.flac`, `.mp3`, `.ogg`, `.oga`, `.opus`, `.m4a`, `.m4b`, `.mp4`, `.aac`, `.wav`, `.aif`, `.aiff`, `.wv`, `.ape`, `.mpc`, `.webm`, `.weba`, `.mka`. Some need mpv to play, see [Without mpv](./installation.mdx#without-mpv).
+
+- **Album grouping** follows the album artist tag. Files without one are grouped by album title within their folder.
+- **Covers** come from the file itself, else from a `cover`, `folder` or `front` image next to it.
+- **Include subfolders** covers everything below the chosen folders.
+- **Write ratings and favorites to files** stores them in the files' tags.
+
+## Subsonic and Navidrome
+
+Choose **Server** and enter its address, user name and password. Any server with the Subsonic or OpenSubsonic API works, such as Navidrome. An address without `https://` or `http://` is tried with both.
+
+The catalog is kept on this device after the first sync, so browsing is instant and works while the server is away. It is checked every 15 minutes; **Sync now** checks at once. Favorites, ratings and playlist edits go to the server.
+
+**Sync play queue** (on by default) saves the queue and position on the server. When another device left a different queue there, Home offers it with a **Continue** button, and `dmusic queue take` does the same.
+
+## Jellyfin
+
+Choose **Server** as well. Sign in with user name and password, or with **Quick Connect**, which shows a code to approve in Jellyfin, so no password is stored. Jellyfin keeps no play queue, so **Sync play queue** is not available.
+
+## YouTube Music
+
+:::warning
+YouTube Music support uses the same private interface as its web app. Google's terms don't allow other clients, so an account could be restricted. Use it at your own risk.
+:::
+
+Choose **YouTube Music**, then how to sign in:
+
+| Option | What it does |
+| --- | --- |
+| Sign in to YouTube Music | Opens your browser with a temporary profile and takes the login from there. Close the window afterwards without logging out |
+| Share a browser's login | Copies the login of a browser profile that is already signed in. Logging out there signs out the app too |
+| Paste cookies | Takes a `Cookie` header or the contents of a `cookies.txt` |
+| Without account | Search, artist pages, radio, Explore and playback. Favorites stay in the app |
+
+The first two work with Firefox, Chromium, and most browsers based on them.
+
+With an account, saved songs, albums, artists and playlists sync like a server source. **Sync favorites** keeps the likes of the account and the favorites in the app the same.
+
+- **Hide known AI songs** (on by default) leaves songs and artists known to be AI-generated out of search and suggestions. Saved songs and playlists still show them. Change it in **Settings → Privacy**.
+- **Prefer songs over videos** plays the song in place of its music video in radios and autoplay.
+- Age-restricted tracks can't be played or downloaded.
+- When YouTube refuses the connection, which is common on a VPN, the app says so, waits, and tries again later.
+
+## The Same Song in Several Sources
+
+A song that exists in more than one source plays from the best copy: a file on this device first, then a server, then a stream. Pick another one under **Also in** in the song's menu, or choose a fixed **Preferred source** in **Settings → Sources**.
+
+## Server Connections
+
+The **Connection** row on a server source's page is for servers that need more than an address:
+
+- **Second address**, used when the first can't be reached, for example outside your home network. It has to be the same server and account, over `https`.
+- **Client certificate** (`.p12` or `.pfx`) for servers behind mutual TLS.
+- **Add header** for proxies that expect extra request headers.
+
+A server with a self-signed certificate is offered with its fingerprint to accept. Servers that use their own certificate, a client certificate or headers can't be cast from.
+
+## Logins
+
+Passwords, tokens and cookies are stored in the system keyring, not in the settings files. Without a running keyring, such as GNOME Keyring or KWallet, logins can't be saved.

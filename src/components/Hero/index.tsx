@@ -14,6 +14,7 @@ const projects: Record<string, string> = {
   dms: 'Dux Modular Shell',
   'dms-greeter': 'Dux Greeter',
   dcal: 'Dux Calendar',
+  dmusic: 'Dux Music',
   dsearch: 'Dux Search',
   dgop: 'dgop',
   duxinstall: 'Dux Install',

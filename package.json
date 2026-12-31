@@ -79,5 +79,10 @@
     "katex": "^0.18.2",
     "satori": "^0.33.5",
     "fflate": "^0.7.5"
+  },
+  "allowScripts": {
+    "@swc/core": false,
+    "core-js": false,
+    "core-js-pure": false
   }
 }

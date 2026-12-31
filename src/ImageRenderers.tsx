@@ -87,6 +87,7 @@ const projectCategories: Record<string, string> = {
   'dms-greeter': 'DMS Greeter',
   dankgreeter: 'DMS Greeter',
   dcal: 'Dux Calendar',
+  dmusic: 'Dux Music',
   dankcalendar: 'Dux Calendar',
   duxinstall: 'Dux Install',
   dankinstall: 'Dux Install',

@@ -1,0 +1,280 @@
+---
+title: Installation
+description: Install Dux Music from packages, Nix, a release tarball or source
+sidebar_position: 2
+---
+
+import Hero from '@site/src/components/Hero';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+<Hero hideTitle={true} />
+
+# Dux Music Installation
+
+Dux Music installs a single `dmusic` binary with the UI embedded, a desktop entry, AppStream metadata, and an icon. The launcher shows it as **Music**.
+
+## Requirements
+
+- dux-qt-runtime, Dux's build of [Quickshell](https://quickshell.org) that runs the UI: `dux-qt-runtime` on Arch, Fedora and Void, `libdux-qt-runtime0` on openSUSE, Debian and Ubuntu, from the [Dux repositories](../repo/index.mdx). A source build embeds the runtime when it is not installed.
+- Go 1.27.5 or newer (build from source only; the binary is pure Go with no cgo)
+
+Optional:
+
+| Package | Enables |
+| --- | --- |
+| `mpv` 0.38 or newer | every audio format, crossfade, playback speed, the equalizer and several outputs at once |
+| `ffmpeg` | loudness measurement, skipping silence, and matching lyrics to the audio |
+| `yt-dlp` and `deno` | a fallback for YouTube Music tracks that don't stream directly |
+| PipeWire tools (`pw-cli`, `pw-play`) | the equalizer and several outputs at once, together with mpv |
+| `wireplumber` (`wpctl`) | controlling the system volume, and several outputs |
+| A keyring such as `gnome-keyring` | storing server and account logins |
+| Qt image formats | WebP covers and artist pictures |
+| Noto CJK fonts | Chinese, Japanese and Korean titles and lyrics |
+| [cast-helper](https://github.com/Conava/cast-helper) 0.5.0 or newer | casting to Chromecast, DLNA and Sonos |
+
+**Settings → About** lists which of these were found. Package names differ between distributions.
+
+### Without mpv
+
+A built-in player takes over. It plays FLAC, MP3, Ogg Vorbis, Opus, WAV, AIFF, AAC, and WebM or MKA with Opus, through PulseAudio or PipeWire (`pipewire-pulse`). It does not play ALAC, WavPack, APE or Musepack, and has no crossfade, speed control, equalizer or multiple outputs.
+
+## Distribution Packages
+
+The stable package follows tagged releases (`dux-music`, or `dux-music-bin` on Arch). The `dux-music-git` package builds from upstream `master`; Void carries only the stable package. Where both are available, they conflict, so install one. They pull in dux-qt-runtime automatically. On Fedora, openSUSE, Debian and Ubuntu they also recommend mpv and ffmpeg; on Arch and Void, install those yourself.
+
+### Arch Linux
+
+```bash
+paru -S mpv dux-music-bin        # or dux-music-git for the latest development build
+```
+
+`dux-music` builds the latest release from source instead.
+
+### Fedora & CentOS
+
+```bash
+sudo dnf copr enable duxlabs/dux-repo
+sudo dnf install dux-music        # or dux-music-git for the latest development build
+```
+
+### Debian
+
+Packages are published on OBS for **Debian 13 (Trixie)**, **Debian Testing**, and **Debian Sid**.
+
+<Tabs groupId="debian-release">
+<TabItem value="trixie" label="Debian 13 (Trixie)" default>
+
+```bash
+curl -fsSL https://download.opensuse.org/repositories/home:duxlabs-dev:dux-repo/Debian_13/Release.key | \
+  sudo gpg --dearmor -o /etc/apt/keyrings/home-duxlabs-dev-dux-repo.gpg
+echo "deb [signed-by=/etc/apt/keyrings/home-duxlabs-dev-dux-repo.gpg] https://download.opensuse.org/repositories/home:/duxlabs-dev:/dux-repo/Debian_13/ /" | \
+  sudo tee /etc/apt/sources.list.d/home-duxlabs-dev-dux-repo.list
+sudo apt update
+sudo apt install dux-music        # or dux-music-git for the latest development build
+```
+
+</TabItem>
+<TabItem value="testing" label="Debian Testing">
+
+```bash
+curl -fsSL https://download.opensuse.org/repositories/home:duxlabs-dev:dux-repo/Debian_Testing/Release.key | \
+  sudo gpg --dearmor -o /etc/apt/keyrings/home-duxlabs-dev-dux-repo.gpg
+echo "deb [signed-by=/etc/apt/keyrings/home-duxlabs-dev-dux-repo.gpg] https://download.opensuse.org/repositories/home:/duxlabs-dev:/dux-repo/Debian_Testing/ /" | \
+  sudo tee /etc/apt/sources.list.d/home-duxlabs-dev-dux-repo.list
+sudo apt update
+sudo apt install dux-music        # or dux-music-git for the latest development build
+```
+
+</TabItem>
+<TabItem value="sid" label="Debian Sid">
+
+```bash
+curl -fsSL https://download.opensuse.org/repositories/home:duxlabs-dev:dux-repo/Debian_Unstable/Release.key | \
+  sudo gpg --dearmor -o /etc/apt/keyrings/home-duxlabs-dev-dux-repo.gpg
+echo "deb [signed-by=/etc/apt/keyrings/home-duxlabs-dev-dux-repo.gpg] https://download.opensuse.org/repositories/home:/duxlabs-dev:/dux-repo/Debian_Unstable/ /" | \
+  sudo tee /etc/apt/sources.list.d/home-duxlabs-dev-dux-repo.list
+sudo apt update
+sudo apt install dux-music        # or dux-music-git for the latest development build
+```
+
+</TabItem>
+</Tabs>
+
+### Ubuntu
+
+Ubuntu 26.04 LTS+ (Resolute Raccoon) is supported via Launchpad PPA.
+
+```bash
+sudo add-apt-repository ppa:duxlabs/dux-repo
+sudo apt update
+sudo apt install dux-music        # or dux-music-git for the latest development build
+```
+
+### openSUSE
+
+Dux Music is available through the Open Build Service (OBS) for openSUSE Tumbleweed, Leap 16/16.1, and Slowroll.
+
+<Tabs groupId="opensuse-distro">
+<TabItem value="tumbleweed" label="Tumbleweed" default>
+
+```bash
+sudo zypper addrepo https://download.opensuse.org/repositories/home:duxlabs-dev:dux-repo/openSUSE_Tumbleweed/home:duxlabs-dev:dux-repo.repo
+sudo zypper refresh
+sudo zypper install dux-music        # or dux-music-git for the latest development build
+```
+
+</TabItem>
+<TabItem value="leap16" label="Leap 16">
+
+```bash
+sudo zypper addrepo https://download.opensuse.org/repositories/home:duxlabs-dev:dux-repo/16.0/home:duxlabs-dev:dux-repo.repo
+sudo zypper refresh
+sudo zypper install dux-music        # or dux-music-git for the latest development build
+```
+
+</TabItem>
+<TabItem value="leap161" label="Leap 16.1">
+
+```bash
+sudo zypper addrepo https://download.opensuse.org/repositories/home:duxlabs-dev:dux-repo/16.1/home:duxlabs-dev:dux-repo.repo
+sudo zypper refresh
+sudo zypper install dux-music        # or dux-music-git for the latest development build
+```
+
+</TabItem>
+<TabItem value="slowroll" label="Slowroll">
+
+```bash
+sudo zypper addrepo https://download.opensuse.org/repositories/home:duxlabs-dev:dux-repo/openSUSE_Slowroll/home:duxlabs-dev:dux-repo.repo
+sudo zypper refresh
+sudo zypper install dux-music        # or dux-music-git for the latest development build
+```
+
+</TabItem>
+</Tabs>
+
+### Void Linux
+
+Void carries only the stable `dux-music` package.
+
+```bash
+echo "repository=https://void.duxlabs.dev/dux-repo/current" | sudo tee /etc/xbps.d/dux.conf
+sudo xbps-install -Su
+sudo xbps-install -S dux-music mpv
+```
+
+On the first sync, `xbps-install` shows the Dux Labs signing key fingerprint and asks you to trust it.
+
+Distribution packages install `dmusic` to `/usr/bin`, plus the desktop entry, icon, AppStream metadata and shell completions.
+
+## Nix
+
+Try it without installing:
+
+```bash
+nix run github:duxlabs-dev/dux-music
+```
+
+For NixOS, add the flake as an input and put its package in your configuration:
+
+```nix
+# flake.nix
+{
+  inputs.dux-music.url = "github:duxlabs-dev/dux-music";
+}
+```
+
+```nix
+# configuration.nix
+{ inputs, pkgs, ... }:
+{
+  environment.systemPackages = [
+    inputs.dux-music.packages.${pkgs.stdenv.hostPlatform.system}.default
+  ];
+}
+```
+
+`inputs` has to reach your modules, for example through `specialArgs`. The flake builds for `x86_64-linux` and `aarch64-linux`, and also has `overlays.default`, which adds `pkgs.dux-music`. It has no NixOS or Home Manager module.
+
+The package embeds dux-qt-runtime and includes mpv, ffmpeg, yt-dlp, Deno and the PipeWire tools. Override `withMpv`, `withFfmpeg`, `withYtDlp`, `withDeno` or `withPipewireTools` to leave one out:
+
+```nix
+inputs.dux-music.packages.${pkgs.stdenv.hostPlatform.system}.default.override { withDeno = false; }
+```
+
+The flake offers the Dux Labs binary cache, `https://nix-cache.duxlabs.dev`, which saves building dux-qt-runtime. Nix asks before using it.
+
+## Release Tarball
+
+Each release publishes `dmusic-<version>-x86_64.tar.gz` and `dmusic-<version>-aarch64.tar.gz` on the [GitHub releases page](https://github.com/duxlabs-dev/dux-music/releases). Unpack one for your user:
+
+```bash
+mkdir -p ~/.local
+tar -xzf dmusic-<version>-x86_64.tar.gz -C ~/.local --strip-components=1 --no-overwrite-dir
+```
+
+`~/.local/bin` has to be in your `PATH`. To install for all users, unpack into `/usr/local` with `sudo` and add `--no-same-owner`.
+
+The tarball does not embed dux-qt-runtime, so install it first (see [Requirements](#requirements)).
+
+## Build from Source
+
+```bash
+git clone --recurse-submodules https://github.com/duxlabs-dev/dux-music.git
+cd dux-music
+make
+sudo make install
+```
+
+`make` builds `core/bin/dmusic` with the UI embedded. When no dux-qt-runtime is installed, it also builds dux-qt-runtime from the submodule (needs CMake, Ninja and its [build dependencies](../qtruntime/installation.mdx#build-from-source)) and embeds it; `QTRUNTIME=0` or `QTRUNTIME=1` forces either way. `make install` puts these under `/usr/local` (change it with `PREFIX`, and stage with `DESTDIR`):
+
+| File | Location |
+| --- | --- |
+| `dmusic` | `$PREFIX/bin` |
+| `dev.duxlabs.music.desktop` | `$PREFIX/share/applications` |
+| `dev.duxlabs.music.svg` | `$PREFIX/share/icons/hicolor/scalable/apps` |
+| `dev.duxlabs.music.metainfo.xml` | `$PREFIX/share/metainfo` |
+| `LICENSE`, `THIRD_PARTY_LICENSES` | `$PREFIX/share/licenses/dux-music` |
+
+`make install PREFIX=$HOME/.local` installs for your user without `sudo`. `sudo make uninstall`, with the same `PREFIX`, removes everything.
+
+### Try It Without Installing
+
+```bash
+make run
+```
+
+Builds without the embedded UI and loads `quickshell/` from the repo with hot reload.
+
+## Run It
+
+```bash
+dmusic                  # show the window, starting the player first if needed
+dmusic toggle           # play or pause, without opening the window
+```
+
+The first start walks through adding a source, privacy, the look, and playback. To bind keys, see [CLI & IPC](./ipc.mdx#keybinds).
+
+After an update, `dmusic restart` switches to the new version and carries on where playback was.
+
+## Make It the Default Player
+
+```bash
+xdg-mime default dev.duxlabs.music.desktop audio/flac
+xdg-mime default dev.duxlabs.music.desktop audio/mpeg
+```
+
+## Upgrading from 0.1
+
+The app id changed from `io.github.conava.DuxMusic` to `dev.duxlabs.music`.
+
+- **Carried over**: settings, sources, playlists, history, saved logins, and start at login.
+- **Update by hand**: window rules you wrote for the old id, and default-app choices made for `io.github.conava.DuxMusic.desktop`. See [Window rules](./usage.mdx#window-rules).
+
+If a panel or dock has Music pinned, pin it again.
+
+## Next Steps
+
+- [Sources](./sources.mdx) - Add your music
+- [Usage](./usage.mdx) - Playback, playlists and offline copies

@@ -1,0 +1,180 @@
+---
+title: Usage
+description: Playback, playlists, offline copies, lyrics, casting and backup in Dux Music
+sidebar_position: 4
+---
+
+import Hero from '@site/src/components/Hero';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+<Hero hideTitle={true} />
+
+# Usage
+
+```bash
+dmusic                              # show the window
+dmusic play ~/Music/Album           # play files or folders
+dmusic mini                         # show the mini player
+dmusic toggle                       # play or pause
+```
+
+All commands are in [CLI & IPC](./ipc.mdx).
+
+## The Window
+
+The navigation is a rail on the side, or a bar at the bottom in a narrow window. **Home** shows shelves such as Recently added and Most played; its pen button adds, removes and reorders them. The other pages have a pen button too, for their columns, layout and sections. Choose the navigation entries, or add pages of your own, in **Settings → Pages**.
+
+`F` or a click on the player opens the full view with the cover, lyrics and queue.
+
+<figure style={{ textAlign: 'center' }}>
+  <img src={useBaseUrl('/img/dmusic-now-playing.png')} alt="The full view of Dux Music with the player and the queue" style={{ maxWidth: '900px', width: '100%', borderRadius: '12px' }} />
+  <figcaption>The full view with the queue open.</figcaption>
+</figure>
+
+`Ctrl+M` switches to the mini player, a small window with the cover, lyrics or queue.
+
+### Running in the Background
+
+Closing the window does not stop the music. The player stays in the background, with a tray icon and MPRIS controls, until you quit it from the tray menu, with **Quit Dux Music** at the bottom of **Settings → General**, or with `dmusic quit`. Turn off **Keep running in the background** in **Settings → General** to quit with the window.
+
+## Search
+
+`Ctrl+Shift+F` searches everything, `Ctrl+F` the open page. Search ignores case and accents, and words can match in different fields: `daft lose` finds "Lose Yourself to Dance" by Daft Punk. App search also covers settings and, with a YouTube Music source, songs outside your library.
+
+Paste a YouTube or YouTube Music link into the search field to open or play it.
+
+## Queue and Playback
+
+- **Play next** puts a track right after the current one, **Add to queue** at the end.
+- **Shuffle** on a list of tracks mixes the tracks. On a list of albums it mixes the albums and keeps each in order.
+- **Keep playing** adds similar tracks when the queue runs out. Change it to random, or turn it off, in **Settings → Playback**.
+- **Clear queue** removes everything but the current track and can be undone.
+- **Sleep timer** stops after a number of minutes, at the end of the track, or after a chosen queue entry.
+- **Block song** and **Block artist** keep music out of queues and suggestions. **Settings → Privacy** lists what is blocked.
+
+Crossfade, playback speed, the equalizer and several outputs need mpv. **Settings → Playback device** picks where the sound goes.
+
+## Playlists
+
+Local playlists can hold tracks from any source. Playlists on a server or on YouTube Music are edited there, so changes show up on your other devices.
+
+- **Reorder** by dragging the track number while the playlist is in its own order, or with `Ctrl+Up` and `Ctrl+Down`.
+- **Folders** group playlists, one level deep. Use **Move to folder…** in a playlist's menu.
+- **Export** a local playlist as `.m3u8` or `.pls`.
+- **Save the queue** as a local playlist from the queue's menu, or with `dmusic queue save <name>`.
+
+<figure style={{ textAlign: 'center' }}>
+  <img src={useBaseUrl('/img/dmusic-playlist.png')} alt="A playlist page in Dux Music" style={{ maxWidth: '900px', width: '100%', borderRadius: '12px' }} />
+  <figcaption>A playlist, with colors from its cover.</figcaption>
+</figure>
+
+### Import
+
+**Import** is on the Playlists tab of the Library. `dmusic import <file>` does the same in a terminal. It reads:
+
+| From | File |
+| --- | --- |
+| Other players | `.m3u`, `.m3u8`, `.pls` |
+| Spotify | the account data export (`.zip`), `Playlist1.json` or `YourLibrary.json` |
+| Exportify, TuneMyMusic, Soundiiz | `.csv` |
+| Metrolist | a backup, or `.csv` |
+
+Songs from other services are looked up in your sources and, when online search is on, on YouTube Music. A check page lists the ones to confirm and those that were not found.
+
+## Offline Copies
+
+There are two ways to keep music from a server or YouTube Music:
+
+| | Cache | Download to folder |
+| --- | --- | --- |
+| Where | inside the app | a folder you choose |
+| Format | as the source sends it | the server's original files, or tagged Opus or AAC from YouTube Music |
+| Use | offline playback in Dux Music | files for any player or device |
+| Size | limited, 10 GB by default | no limit |
+
+**Cache** an album, playlist or artist with the button on its page, or a single song from its menu. A new install caches recently played songs by itself. **Download to folder** is in the ⋮ menu, and saves files as `Artist/Album/NN Title`.
+
+Rules in **Settings → Downloads** do either automatically, for favorites, playlists, albums, artists and more. Automatic caching and downloads wait on a metered connection.
+
+## Lyrics
+
+Lyrics come from, in this order, a `.ttml` or `.lrc` file beside the track, the file's own tags, then the server and online providers. The lyrics menu switches to another source.
+
+- **Timing**: lyrics are matched to the audio when `ffmpeg` is installed. Shift them for a song with `dmusic lyrics offset +0.5`.
+- **Karaoke**: the microphone button in the full view fills the window with the lyrics. It needs synced lyrics.
+- **Latin letters** adds a reading below lines in Korean, Mandarin Chinese, Cyrillic and Greek. It is off by default.
+
+## Casting
+
+Casting to Chromecast, DLNA devices and Sonos speakers needs [cast-helper](https://github.com/Conava/cast-helper) 0.5.0 or newer in your `PATH`. The devices then show up with the playback devices in the player.
+
+- Chromecast discovery needs a running Avahi daemon.
+- With a firewall, open TCP port 47830 and UDP port 47831 for your local network.
+- The computer has to stay on while casting to DLNA and Sonos. The music stops when Dux Music quits.
+
+## Scrobbling
+
+Connect ListenBrainz or Last.fm in **Settings → Scrobbling**. Servers can record plays too; each source has its own switches. A track counts after half its length or four minutes. If the server already forwards its plays to the same account, turn one of the two off.
+
+## Backup
+
+**Settings → General → Backup** writes one `.dmbackup` file with settings, sources, favorites, ratings, playlists, history and blocked music, and restores all or parts of it. Automatic daily or weekly backups are off by default and keep the newest five.
+
+```bash
+dmusic backup ~/music.dmbackup
+dmusic restore ~/music.dmbackup --only playlists,favorites --add
+dmusic restore --undo
+```
+
+Music files and logins are not in it, so servers ask you to sign in again on a new machine.
+
+## Window Rules
+
+The app id is `dev.duxlabs.music`. With DMS, **Settings → General → Floating windows** adds a floating rule for you. Otherwise add one yourself; the mini player's window title is `Mini player`.
+
+<Tabs groupId="compositor">
+<TabItem value="niri" label="niri" default>
+
+```kdl
+window-rule {
+    match app-id=r#"^dev\.duxlabs\.music$"#
+    open-floating true
+}
+```
+
+</TabItem>
+<TabItem value="hyprland" label="Hyprland">
+
+```ini
+windowrule = float, class:^(dev\.duxlabs\.music)$
+windowrule = pin, class:^(dev\.duxlabs\.music)$, title:^(Mini player)$
+```
+
+</TabItem>
+<TabItem value="mangowm" label="mangowm">
+
+```ini
+windowrule=isfloating:1,appid:^dev\.duxlabs\.music$
+windowrule=isfloating:1,isoverlay:1,appid:^dev\.duxlabs\.music$,title:^Mini player$
+```
+
+</TabItem>
+</Tabs>
+
+## Privacy
+
+On a new install nothing is sent to online services until you answer the Privacy step of the setup. **Settings → Privacy** has a switch for each service and one for all of them. Listening history stays on the device. The [privacy page](https://github.com/duxlabs-dev/dux-music/blob/master/docs/PRIVACY.md) in the repository lists every service and what it receives.
+
+## Troubleshooting
+
+- **A track doesn't play**: check **Settings → About** for missing components. ALAC, WavPack, APE and Musepack need mpv.
+- **A YouTube Music track doesn't play**: install `yt-dlp` and `deno`, and try without a VPN.
+- **Logins aren't saved**: start a keyring such as GNOME Keyring or KWallet.
+- **Logs** are in `~/.local/state/dmusic/`: `daemon.log` for the player and `ui.log` for the window.
+
+## Next Steps
+
+- [Keyboard](./keyboard.mdx) - Every shortcut
+- [Settings](./settings.mdx) - Every page with its defaults
