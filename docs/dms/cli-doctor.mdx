@@ -310,6 +310,34 @@ The `org.freedesktop.login1` D-Bus service, available on systems using `systemd`
 
 Adds fingerprint authentication support to the lock screen.
 
+### systemd-coredump
+
+Required for crash reports, used to react to application crashes and to show what happened.
+
+Doctor warns with `Installed but not usable` when:
+
+- Another program, such as Apport on Ubuntu, is set in processing crashes.
+- `Storage=` is set to something other than `external`, the default. DMS watches for new dump files, so it can't see crashes that are only stored in the journal. Remove the override, or set it back in `/etc/systemd/coredump.conf`:
+
+```ini
+[Coredump]
+Storage=external
+```
+
+Files in `/etc/systemd/coredump.conf.d/` take priority over `coredump.conf`. Restart DMS after changing this.
+
+### eu-stack
+
+Optional, adds function names and source lines to crash reports by downloading debug symbols. Install the `elfutils` package.
+
+It also needs a debuginfod server. `No debuginfod server configured` means that `DEBUGINFOD_URLS` is not set and there are no servers in `/etc/debuginfod/*.urls`. Some distributions configure one for you; otherwise, add your distribution's server to a `.urls` file and restart DMS:
+
+```text title="/etc/debuginfod/example.urls"
+https://debuginfod.example.org
+```
+
+The server sees which programs and libraries a report is about.
+
 ---
 
 ## Configuration Files {/* #config-files */}
