@@ -56,6 +56,7 @@ const sidebars: SidebarsConfig = {
         },
         'dms/calendar-integration',
         'dms/lock-screen-authentication',
+        'dms/lock-screen-background',
         'dms/network',
         'dms/vpn',
         'dms/users',
