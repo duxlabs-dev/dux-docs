@@ -1,6 +1,6 @@
 ---
 title: Bar
-description: Configure bar scroll wheel actions, per-widget scroll overrides, empty-bar click actions and widget colors
+description: Configure bar scroll wheel actions, per-widget scroll overrides, empty-bar click actions, widget colors and system tray tooltips
 sidebar_position: 6
 ---
 
@@ -63,3 +63,9 @@ Alert colors are not affected. A low battery, the privacy indicator and update e
 The **System Tray** and **Workspace switcher** widgets have their own color options under **Settings → Bar → Widgets**.
 
 Plugin widgets follow these settings when they use the widget color tokens. See [Widget Colors](./plugin-development#widget-colors).
+
+## System tray tooltips
+
+**Show tooltips** (off by default) in the **System Tray** widget's settings under **Settings → Bar → Widgets** shows an app's own tooltip when you hover its tray icon. It covers icons in the bar, including those revealed by inline expansion, but not icons inside the overflow popup.
+
+Icons whose app provides no tooltip show nothing. Tooltips stay hidden while a tray menu or the overflow popup is open.
