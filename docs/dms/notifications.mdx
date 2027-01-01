@@ -1,0 +1,30 @@
+---
+title: Notifications
+description: Mute, block and clear notifications from the popup and the notification center
+sidebar_position: 5.5
+---
+
+# Notifications
+
+Popups and the notification center have a menu to mute or block an app without opening Settings. To send notifications from a script, see [Notifications (CLI)](./cli-notify).
+
+## Header Buttons
+
+Hover a popup, or look at a card in the notification center, for **⋯** and **X**. **X** closes the popup or removes the card from the center and keeps it in history. An expanded group header has **⋯** and **Close all**. On the History tab, the broom button (**Clear from history**) deletes an entry. Keys are in [Keyboard Navigation](./keyboard-navigation#notification-center).
+
+## Menu
+
+**⋯** and right-click open the same menu.
+
+| Entry | Effect |
+| --- | --- |
+| **Mute Popups** | For 1 hour, For 4 hours, Forever or Custom (days, hours, minutes). Notifications still reach the center and history |
+| **Block** the app | Click twice to confirm. Drops all notifications from the app |
+| **Clear from history** | Popups only. Removes the notification from the center and history |
+| **Allow** the app **during Do Not Disturb** | Lets the app's popups through while Do Not Disturb is on |
+| **Set notification rules** | Opens **Settings, Notifications, Rules** |
+| **Copy** | Copies the summary and body |
+
+## Rules
+
+Each menu action adds its own simple per-app rule, and undoing it removes only that rule. The **Muted apps** and **Blocked apps** cards in **Settings, Notifications, Rules** list them. The rule action `ignore` is shown as **Block**. The first matching rule sets the action and urgency; mute and Do Not Disturb come from any matching rule.
