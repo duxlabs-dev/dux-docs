@@ -290,6 +290,98 @@ exclude_dirs = [
 ]
 ```
 
+## Semantic Search
+
+Optional local embedding-based search is configured under the `[semantic]` table. It is **off by default**: while `enabled = false`, `dsearch` runs no helper process, opens no vector database, and makes no network requests.
+
+### Requirements
+
+- **ONNX Runtime 1.22 or newer** (`libonnxruntime.so`) installed on the system (for example `onnxruntime` on Arch/Fedora or `pkgs.onnxruntime` on Nix). `dsearch` loads it at run time without CGO.
+- **Model files** downloaded with `dsearch model download` (text tower ~300 MB; optional image ~190 MB and audio ~340 MB). Only the text tower is required to run semantic searches.
+- For GPU acceleration on NVIDIA hardware, provide an ONNX Runtime build with CUDA (plus matching CUDA/cuDNN libraries) via `onnxruntime_lib` and leave `device = "auto"` or set `device = "cuda"`.
+
+Restart `dsearch` after changing anything under `[semantic]`. All values are validated at startup.
+
+### Example
+
+```toml
+[semantic]
+enabled = true
+# model_dir = "~/.local/share/dsearch/models/embeddinggemma-2"
+onnxruntime_lib = ""
+threads = 0
+device = "auto"
+idle_unload_minutes = 10
+index_text = true
+index_images = true
+index_audio = true
+max_chunks_per_file = 8
+pause_on_battery = true
+```
+
+### `[semantic]` Options
+
+#### `enabled`
+Enables semantic search, the background embedding queue, and the local vector store (`semantic.db` next to the index).
+
+**Default:** `false`
+
+#### `model_dir`
+Directory containing the downloaded `embeddinggemma-2` model files. Must be non-empty and resolve to an absolute path (`~` and environment variables are expanded).
+
+**Default:** `$XDG_DATA_HOME/dsearch/models/embeddinggemma-2` (typically `~/.local/share/dsearch/models/embeddinggemma-2`; `%LOCALAPPDATA%\dsearch\models\embeddinggemma-2` on Windows)
+
+#### `onnxruntime_lib`
+Path to `libonnxruntime.so`. When empty, `dsearch` searches standard system library directories. Must be an absolute path or empty.
+
+**Default:** `""`
+
+#### `threads`
+Number of CPU threads used for inference. `0` selects automatically (`min(4, CPU count)`).
+
+**Limits:** `0` to `256`  
+**Default:** `0`
+
+#### `device`
+Execution device for the embedding model:
+- `"auto"` - Uses an NVIDIA GPU when ONNX Runtime is built with CUDA and the GPU/driver are usable; otherwise falls back to CPU (and retries on CPU if a run does not fit in free GPU memory).
+- `"cpu"` - Never uses the GPU.
+- `"cuda"` - Requires a working CUDA-enabled ONNX Runtime and NVIDIA GPU.
+
+**Default:** `"auto"`
+
+#### `idle_unload_minutes`
+How many idle minutes the model helper process (`dsearch-embed`) stays loaded in memory without use before unloading. The model is reloaded automatically on the next semantic query.
+
+**Limits:** `1` to `1440` (24 hours)  
+**Default:** `10`
+
+#### `index_text`
+Embed text files in the background.
+
+**Default:** `true`
+
+#### `index_images`
+Embed image files in the background (requires the image model tower).
+
+**Default:** `true`
+
+#### `index_audio`
+Embed audio files in the background (requires the audio model tower).
+
+**Default:** `true`
+
+#### `max_chunks_per_file`
+Maximum number of text chunks embedded per file.
+
+**Limits:** `1` to `1000`  
+**Default:** `8`
+
+#### `pause_on_battery`
+Pause background file embedding while running on battery power.
+
+**Default:** `true`
+
 ## Troubleshooting
 
 **Indexing is slow:**
