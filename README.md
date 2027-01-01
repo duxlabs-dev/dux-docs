@@ -1,42 +1,40 @@
-# Dux
+# Dux Labs documentation
 
-<div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="static/img/dux-labs-logo-dark.svg">
-    <img src="static/img/dux-labs-logo-light.svg" alt="Dux Labs Logo" width="160">
-  </picture>
-  
-  ### A desktop suite for Wayland
-  
-  For any Wayland compositor with layer-shell support
-</div>
+Source for [duxlabs.dev](https://duxlabs.dev).
 
----
+Found a typo? The URL usually tells you where to fix it. For instance, [installing Dux Files](https://duxlabs.dev/docs/dfiles/installation) lives in [docs/dfiles/installation.mdx](docs/dfiles/installation.mdx).
 
-Dux is a Linux desktop suite built with Qt and Go, using [dux-qt-runtime](https://github.com/duxlabs-dev/dux-qt-runtime) for the UI. Dux Modular Shell (DMS) provides the bar, launcher, notifications, lock screen, system controls, and theming.
+The [release posts](blog), [site components](src) and [screenshots](static/img) live here too.
 
-https://github.com/user-attachments/assets/1200a739-7770-4601-8b85-695ca527819a
+## Install
 
-## The Suite
+### Dependencies
 
-- **[Dux Modular Shell](https://duxlabs.dev/docs/dms/overview)** - Wayland desktop shell built with Qt and Go
-- **[Dux Greeter](https://duxlabs.dev/docs/dms-greeter/)** - A login screen for greetd
-- **[Dux GOP](https://duxlabs.dev/docs/dgop/)** - Stateless, cursor-based system and process monitoring tool
-- **[Dux Search](https://duxlabs.dev/docs/dsearch/)** - An indexed filesystem search service
-- **[Dux Installer](https://duxlabs.dev/docs/duxinstall)** - Installer for the Dux suite
-- **[Dux Calendar](https://duxlabs.dev/docs/dcal/)** - Standalone calendar app unifying online and local calendars
-- **[Dux Files](https://duxlabs.dev/docs/dfiles/)** - Standalone file manager with tabs, split view, search, trash, devices and network shares
-- **[Dux Music](https://duxlabs.dev/docs/dmusic/)** - Standalone music player for local files, Subsonic, Jellyfin and YouTube Music
-- **[Dux Labs](https://duxlabs.dev/docs/packaging/)** - Pre-built package repositories for major Linux distributions
+Use Node.js 20 or newer and npm. From the root of the repo, run
 
----
+```sh
+npm ci
+```
 
-## Documentation
+## Usage
 
-[Install and configure Dux](https://duxlabs.dev/docs/getting-started).
+```sh
+npm start
+```
 
-## Community
+Open the address Docusaurus prints. Save an MDX file and the page reloads. Edit [docs](docs) for the current docs. The copies in [versioned_docs](versioned_docs) are for older releases.
 
-- **Website**: [duxlabs.dev](https://duxlabs.dev)
-- **GitHub**: [duxlabs-dev](https://github.com/duxlabs-dev)
-- **Support**: [Ko-fi](https://ko-fi.com/duxlabs)☕ 
+Before opening a PR, check the production build.
+
+```sh
+npm run build
+npm run serve
+```
+
+## Contributing
+
+Ask about the site in [Issues](https://github.com/duxlabs-dev/dux-docs/issues). For an app bug, use the app’s repo. PRs are welcome, including small fixes. Link to the page you changed and include a screenshot if the layout changed.
+
+## License
+
+MIT · Copyright © 2027 Dux Labs. See the [site footer](docusaurus.config.ts).
