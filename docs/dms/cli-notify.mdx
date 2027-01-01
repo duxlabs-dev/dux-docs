@@ -127,6 +127,9 @@ dms notify -h int:value:42 "Downloading"
 
 # Show as coming from a desktop entry
 dms notify -h string:desktop-entry:org.mozilla.firefox "Firefox"
+
+# Open the DMS popup already expanded, ignored in privacy mode
+dms notify -h boolean:x-dms-expanded:true "Build failed" "$(tail -n 5 build.log)"
 ```
 
 Hints given with `--hint` override the ones set by other flags. `-h` is the hint flag like in notify-send, so use `--help` for help.
