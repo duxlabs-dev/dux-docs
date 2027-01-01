@@ -58,6 +58,7 @@ const sidebars: SidebarsConfig = {
         'dms/lock-screen-authentication',
         'dms/network',
         'dms/vpn',
+        'dms/users',
         'dms/autostart',
         'dms/system-monitor',
         'dms/battery',

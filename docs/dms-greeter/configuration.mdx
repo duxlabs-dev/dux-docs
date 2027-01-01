@@ -189,13 +189,13 @@ On a shared PC, each account can have its own greeter theme and profile photo on
 |-----|---------|-------------|
 | Main admin (first setup) | `dms-greeter sync` | Yes |
 | All other users (including other admins) | `dms-greeter sync --profile` | No |
-| Add users to greeter group | **Settings → Users** (toggle) or `sudo usermod -aG greeter <user>` | Yes (Polkit or sudo) |
+| Add users to greeter group | **Settings → Users & accounts** (**Allow greeter login access**) or `sudo usermod -aG greeter <user>` | Yes (Polkit or sudo) |
 
 Full `dms-greeter sync` only adds **the user running the command** to the `greeter` group. You must add other accounts explicitly.
 
 #### Adding users to the greeter group (admin)
 
-**GUI (recommended):** In DMS, open **Settings → Users**. Use the greeter access toggle (login icon) on each account, or enable **Allow greeter login access** when creating a user. DMS runs `usermod -aG` for granting administrator access to the user.
+**GUI (recommended):** In DMS, open **Settings → Users & accounts**, select an account and enable **Allow greeter login access**, or enable it when creating a user. See [Users & accounts](../dms/users.mdx).
 
 :::note[Re-login after group changes]
 
@@ -222,7 +222,7 @@ dms-greeter sync --profile
 dms-greeter sync
 ```
 
-Then add every other account - either in **Settings → Users** (greeter toggle) or from a terminal:
+Then add every other account - either with **Allow greeter login access** in **Settings → Users & accounts** or from a terminal:
 
 ```bash
 sudo usermod -aG greeter alice bob charlie
@@ -392,7 +392,7 @@ dms-greeter sync
 
 **Secondary user cannot run full sync (not in sudoers):**
 ```bash
-# Admin: Settings → Users → enable greeter access for that account
+# Admin: Settings → Users & accounts → enable Allow greeter login access for that account
 # Or: sudo usermod -aG greeter <username>
 # User logs out/in, then:
 dms-greeter sync --profile
