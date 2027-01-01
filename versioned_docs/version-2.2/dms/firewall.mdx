@@ -1,0 +1,82 @@
+---
+title: Firewall
+description: Manage firewalld zones and ufw rules from DMS settings
+sidebar_position: 4.95
+---
+
+import Hero from '@site/src/components/Hero';
+
+<Hero
+  asciiArt={`██████╗ ███╗   ███╗███████╗
+██╔══██╗████╗ ████║██╔════╝
+██║  ██║██╔████╔██║███████╗
+██║  ██║██║╚██╔╝██║╚════██║
+██████╔╝██║ ╚═╝ ██║███████║
+╚═════╝ ╚═╝     ╚═╝╚══════╝`}
+  hideTitle={true}
+/>
+
+**Settings → Network → Firewall** manages [firewalld](https://firewalld.org) or
+[ufw](https://launchpad.net/ufw). The page is hidden when neither is installed.
+
+When both are installed, DMS uses firewalld if it is running and ufw otherwise. Only run one of them: they can
+override each other.
+
+DMS doesn't start the firewall itself. If the page says it is inactive, turn it on from a terminal:
+
+```bash
+sudo systemctl enable --now firewalld
+
+# or, for ufw
+sudo systemctl enable --now ufw
+sudo ufw enable
+```
+
+## Unlocking
+
+Rules are hidden until you press **Unlock** and authenticate. ufw locks again after 5 minutes without changes, and after
+30 minutes at most. With firewalld, polkit decides how long the authorization lasts.
+
+## firewalld
+
+firewalld groups rules into zones, and each network interface belongs to one zone. Selecting a zone shows its
+interfaces and rules. A zone is essentially a just a group of interfaces, all sharing the same rules.
+
+- Zones lists the zones in use, the default zone, and the ones you created. **Show all zones** adds the unused
+  zones that come with firewalld.
+- Interfaces without a zone of their own use the default zone.
+- Interfaces can be moved to another zone.
+- Renaming an interface only changes its label in DMS.
+- Only zones you created can be renamed or deleted, and only while they have no interfaces and aren't the default.
+- Zones managed by Docker, libvirt or NetworkManager's connection sharing are read-only.
+
+:::warning
+The `trusted` zone accepts all incoming connections. Only move an interface there if you trust everything on that network.
+:::
+
+## ufw
+
+ufw has no zones, so its rules apply to every interface. Defaults sets what happens to incoming and outgoing
+traffic that no rule matches.
+:::warning
+Setting the outgoing rule to deny or reject will block you from sending requests (including your browser) to any address
+or port that isn't enabled by a rule. By default, this means you will not be able to reach any websites.
+:::
+:::warning
+Ports published by Docker containers bypass ufw rules. The page shows a note when Docker is present.
+:::
+
+## Rules
+
+| Field | Notes |
+| --- | --- |
+| Name | ufw only. Saved as the rule's comment. |
+| Type | Pick a service or a port range |
+| Service (service type only)| For example KDE Connect, samba, or factorio |
+| Port or range (port type only)| For example `8080` or `6000-6007`. |
+| Protocol (port type only) | TCP, UDP, or both. |
+| Action | Allow, Drop (ignore the connection), or Reject (refuse it and tell the sender). |
+| Source | Optional address or subnet, such as `192.168.1.0/24`. Empty matches any source. |
+
+Rules that don't fit these fields are listed as a custom rule. They can be deleted but not edited; use
+`firewall-cmd` or `ufw` to change them.
