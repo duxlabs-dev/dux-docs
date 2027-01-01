@@ -426,7 +426,7 @@ export default function Home() {
                     <ChevronRight size={16} className={styles.preconfiguredArrow} />
                   </a>
                   <a
-                    href="https://rakuos.org/"
+                    href="https://rakuos.org/editions/niri"
                     target="_blank"
                     rel="noopener noreferrer"
                     className={styles.preconfiguredCard}
