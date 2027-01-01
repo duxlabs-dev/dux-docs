@@ -18,7 +18,7 @@
     "postinstall": "patch-package"
   },
   "dependencies": {
-    "@acid-info/docusaurus-og": "^1.0.3",
+    "@acid-info/docusaurus-og": "^1.0.4",
     "@actinc/docusaurus-plugin-panzoom": "^1.0.1",
     "@dipakparmar/docusaurus-plugin-umami": "^3.0.0",
     "@docusaurus/core": "^3.10.2",
