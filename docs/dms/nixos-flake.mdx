@@ -54,6 +54,22 @@ dms.url = "github:duxlabs-dev/dux-shell";
 However, be aware that the documentation here may not be updated for the latest changes. You're advised to check the Nix modules source code in the repository directly, and keep in mind that it may not work properly.
 :::
 
+#### Using tack
+
+If you pin your inputs with [tack](https://docs.manic.systems/tack) instead of `flake.nix`, add DMS to `.tack/pins.toml` and run `tack update`:
+
+```toml title=".tack/pins.toml"
+[inputs.dms]
+url = "github:duxlabs-dev/dux-shell/stable"
+follows = { nixpkgs = "nixpkgs" }
+```
+
+This expects a pin named `nixpkgs`. With `inputs = import ./.tack;`, the `inputs.dms` examples on this page work unchanged.
+
+:::warning[Only share nixpkgs]
+Don't override the `dank-qml-common` input with `follows`, tack's `[all_follow]` or a pin of your own. Each DMS commit needs the exact version it pins, and a different one can break the shell. See [Cannot assign to non-existent property](#cannot-assign-to-non-existent-property).
+:::
+
 ### 2. Import the NixOS or home-manager Module
 
 Add the relevant Dux Modular Shell module to your configuration imports:
@@ -453,6 +469,23 @@ sudo nixos-rebuild switch
 Make sure you have either:
 - `systemd.enable = true` for systemd-based startup, or
 - `niri.enableSpawn = true` for niri-managed startup
+
+### Cannot assign to non-existent property
+
+An error like this after an update usually means DMS was built with a different `dux-qml-common` than the one it pins:
+
+```text
+Failed to parse session.json
+Cannot assign to non-existent property "regionLocationAuto"
+```
+
+Your `session.json` is fine, so don't delete it. To fix the build:
+
+1. Remove any `dank-qml-common` override from your DMS input. In tack, check `follows` and `[all_follow]` in `.tack/pins.toml`.
+2. Update DMS with `nix flake update dms` or `tack update dms`, using your own input name.
+3. Rebuild, then run `dms restart`.
+
+Rolling back only DMS doesn't help while the override is in place, because `dux-qml-common` stays on the newer version.
 
 ### Missing dependencies
 
